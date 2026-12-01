@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下一代 AI 产品设计 · 产品老A</title>
+<meta name="description" content="从 Chat 到 Task：下一代 AI 产品的信息架构、工作体验、设计能力与核心指标。">
+<style>body{margin:0;background:#F3F4F6;padding:32px 24px;}@media(max-width:600px){body{padding:12px 8px;}body>section{padding:24px 8px!important;}}</style>
+</head>
+<body>
+<section style="max-width:721px;padding:34px 22px;margin:0 auto;background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#374151;font-size:15px;line-height:1.8;letter-spacing:0.5px;overflow-wrap:anywhere;box-sizing:border-box;">
+  <h3 style="margin:0;padding:28px 20px 22px;text-align:center;font-size:24px;font-weight:800;color:#1C1917;line-height:1.5;letter-spacing:0.5px;"><span leaf="">下一代 AI 产品设计</span></h3>
+  <section style="margin:10px 10px 32px;background:#ffffff;border-radius:12px;box-shadow:0 4px 24px -4px rgba(220,38,38,0.15);padding:28px 24px 22px;overflow:hidden;">
+    <p style="font-size:42px;color:#DC2626;font-weight:900;margin:0;line-height:0.6;"><span leaf="">“</span></p>
+    <p style="font-size:16px;font-weight:800;color:#1C1917;margin:12px 0 8px;line-height:1.8;padding-left:4px;"><span leaf="">随着 AI 从内容生成工具走向自主执行 Agent，产品的核心交互单元也会</span><span style="background:#DC2626;color:#FFFFFF;padding:2px 8px;border-radius:4px;"><span leaf="">从 Message 逐渐转向 Task</span></span><span leaf="">。</span></p>
+  </section>
+  <section style="padding:0 10px;">
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">先说我的核心判断：Chat 是以</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">「对话」为中心</span></span><span leaf="">的交互方式，Task 是以</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">「完成工作」为中心</span></span><span leaf="">的交互方式。</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">但我想强调：这</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">不意味着 Chat 会消失</span></span><span leaf="">，而是 Chat 的角色可能发生变化——从产品的核心工作界面，变成用户发起任务、提供信息、干预执行和验收结果的</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">交互入口</span></span><span leaf="">。</span></p>
+  </section>
+
+  <section style="margin-top:16px;margin-bottom:28px;padding:0 10px;">
+    <section style="display:flex;align-items:center;min-width:0;margin-bottom:20px;padding-bottom:14px;border-bottom:3px solid #DC2626;">
+      <span style="display:inline-block;background:#DC2626;color:#FFFFFF;font-size:18px;font-weight:900;padding:4px 14px;border-radius:6px;margin-right:14px;line-height:1.3;flex-shrink:0;"><span leaf="">01</span></span>
+      <section style="min-width:0;"><p style="font-size:10px;color:#DC2626;font-weight:700;letter-spacing:3px;margin:0 0 2px;"><span leaf="">THE CHAT DILEMMA</span></p><h3 style="font-size:18px;font-weight:800;color:#1C1917;margin:0;letter-spacing:0.5px;"><span leaf="">Chat 的困境</span></h3></section>
+    </section>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">先回到过去几年</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">AI 产品的发展</span></span><span leaf="">。</span></p>
+    <!-- 图卡 1：三阶段交互演进，原截图改为概念示意 -->
+    <section style="background:#fff;border-radius:12px;padding:18px 16px;box-shadow:0 4px 16px rgba(220,38,38,0.10);margin-bottom:24px;border:1px solid #FEE2E2;">
+      <p style="font-size:15px;font-weight:800;color:#1C1917;margin:0 0 8px;"><span leaf="">AI 产品交互形态的演进</span></p>
+      <p style="font-size:12px;color:#9CA3AF;margin:0 0 18px;"><span leaf="">交互演进示意：问答 → 协作 → 执行。</span></p>
+      <section style="display:flex;min-width:0;margin-bottom:18px;">
+        <section style="display:flex;flex-direction:column;align-items:center;margin-right:12px;flex-shrink:0;"><section style="width:10px;height:10px;border-radius:50%;border:3px solid #FECACA;background:#fff;margin-top:4px;"><span leaf=""><br></span></section><section style="width:2px;background:#FEE2E2;flex:1;margin-top:4px;min-height:44px;"><span leaf=""><br></span></section></section>
+        <section style="flex:1;min-width:0;padding-bottom:12px;">
+          <p style="margin:0 0 8px;font-size:15px;font-weight:800;color:#1C1917;"><span leaf="">第一阶段：Chatbot（问答式）</span></p>
+          <section style="background:#FAFAFA;border-left:4px solid #D6D3D1;border-radius:0 8px 8px 0;padding:12px 14px;margin-bottom:10px;"><p style="font-size:14px;margin:0 0 6px;"><span leaf="">用户：帮我总结今天的会议纪要。</span></p><p style="font-size:14px;margin:0;"><span leaf="">AI：以下是会议的关键要点。</span></p></section>
+          <p style="font-size:14px;margin:0 0 6px;line-height:1.8;"><span leaf="">用户提问 → AI 回答。核心价值：</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">降低获取知识和信息的成本</span></span><span leaf="">。</span></p>
+          <span style="display:inline-block;background:#FEE2E2;color:#991B1B;font-size:12px;font-weight:700;padding:2px 10px;border-radius:4px;"><span leaf="">以 Message 为核心</span></span>
+        </section>
+      </section>
+      <section style="display:flex;min-width:0;margin-bottom:18px;">
+        <section style="display:flex;flex-direction:column;align-items:center;margin-right:12px;flex-shrink:0;"><section style="width:10px;height:10px;border-radius:50%;border:3px solid #FECACA;background:#fff;margin-top:4px;"><span leaf=""><br></span></section><section style="width:2px;background:#FEE2E2;flex:1;margin-top:4px;min-height:44px;"><span leaf=""><br></span></section></section>
+        <section style="flex:1;min-width:0;padding-bottom:12px;">
+          <p style="margin:0 0 8px;font-size:15px;font-weight:800;color:#1C1917;"><span leaf="">第二阶段：Copilot（协作式）</span></p>
+          <section style="background:#FAFAFA;border-left:4px solid #D6D3D1;border-radius:0 8px 8px 0;padding:12px 14px;margin-bottom:10px;"><p style="font-size:14px;margin:0 0 6px;"><span leaf="">用户提出需求，AI 辅助修改代码或总结季度报告。</span></p><p style="font-size:14px;margin:0;"><span leaf="">用户继续追问、修改并确认成果。</span></p></section>
+          <p style="font-size:14px;margin:0 0 6px;line-height:1.8;"><span leaf="">用户提出需求 → AI 辅助完成 → 用户修改和确认。核心价值：</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">提升个人工作效率</span></span><span leaf="">。</span></p>
+          <span style="display:inline-block;background:#FEE2E2;color:#991B1B;font-size:12px;font-weight:700;padding:2px 10px;border-radius:4px;"><span leaf="">以 Conversation + Artifact 为核心</span></span>
+        </section>
+      </section>
+      <section style="display:flex;min-width:0;">
+        <section style="margin-right:12px;flex-shrink:0;"><section style="width:10px;height:10px;border-radius:50%;border:3px solid #FECACA;background:#fff;margin-top:4px;"><span leaf=""><br></span></section></section>
+        <section style="flex:1;min-width:0;">
+          <p style="margin:0 0 8px;font-size:15px;font-weight:800;color:#1C1917;"><span leaf="">第三阶段：Agent（执行式）</span></p>
+          <section style="background:#FAFAFA;border-left:4px solid #D6D3D1;border-radius:0 8px 8px 0;padding:12px 14px;margin-bottom:10px;"><p style="font-size:14px;margin:0;"><span leaf="">目标交给 AI，任务卡承载规划、工具调用、执行与交付。</span></p></section>
+          <p style="font-size:14px;margin:0 0 6px;line-height:1.8;"><span leaf="">用户交代目标 → AI 自主规划 → 调用工具 → 执行任务 → 交付结果。核心价值：</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">让 AI 承担完整的工作</span></span><span leaf="">。</span></p>
+          <span style="display:inline-block;background:#FEE2E2;color:#991B1B;font-size:12px;font-weight:700;padding:2px 10px;border-radius:4px;"><span leaf="">以 Task 为核心</span></span>
+        </section>
+      </section>
+    </section>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">这里发生了一个很重要的变化：早期 AI 的工作单位是</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">一轮对话（Turn）</span></span><span leaf="">；后来变成了一段协作过程（Conversation）；而 Agent 时代，真正重要的工作单位变成了</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">一项完整任务（Task）</span></span><span leaf="">。</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">为什么？因为 Chat 的设计初衷是</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">信息交换</span></span><span leaf="">，而 Agent 的目标是</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">完成工作</span></span><span leaf="">。</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">举个例子。过去，你问 AI：「帮我分析一下</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">国内 AI 助手市场</span></span><span leaf="">。」AI 输出一份分析，你读完后结束对话。</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">现在，你希望 AI：「帮我分析国内 AI 助手市场，</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">研究 20 个竞品</span></span><span leaf="">，收集最新数据，形成一份报告，并</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">持续跟踪行业变化</span></span><span leaf="">。」这时候，一个对话框就不够了。</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">你会自然地产生新的需求：这项任务现在</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">执行到哪一步</span></span><span leaf="">了？已经收集了多少数据？哪些信息还没有找到？哪些步骤需要我确认？能不能先暂停，明天继续？最终报告在哪里？能不能在原任务上继续更新？</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">这些都不是</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">传统 Chat UI 擅长</span></span><span leaf="">解决的问题。</span></p>
+    <section style="background:#FEF2F2;border-radius:0 10px 10px 0;border-left:4px solid #DC2626;padding:18px 22px;margin-bottom:24px;"><p style="font-size:16px;font-weight:800;color:#991B1B;margin:0;line-height:1.8;"><span leaf="">「Chat 擅长管理交流，Task 擅长管理工作。」</span></p></section>
+  </section>
+
+  <section style="padding:0 10px;"><section style="height:1px;background:linear-gradient(to right,transparent,#FCA5A5,#DC2626,#FCA5A5,transparent);margin:0;"><span leaf=""><br></span></section></section>
+  <section style="margin-top:48px;margin-bottom:28px;padding:0 10px;">
+    <section style="display:flex;align-items:center;min-width:0;margin-bottom:20px;padding-bottom:14px;border-bottom:3px solid #DC2626;">
+      <span style="display:inline-block;background:#DC2626;color:#FFFFFF;font-size:18px;font-weight:900;padding:4px 14px;border-radius:6px;margin-right:14px;line-height:1.3;flex-shrink:0;"><span leaf="">02</span></span>
+      <section style="min-width:0;"><p style="font-size:10px;color:#DC2626;font-weight:700;letter-spacing:3px;margin:0 0 2px;"><span leaf="">THE RISE OF TASK</span></p><h3 style="font-size:18px;font-weight:800;color:#1C1917;margin:0;letter-spacing:0.5px;"><span leaf="">Task 崛起</span></h3></section>
+    </section>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">为什么 Task 会成为</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">新的核心交互单元</span></span><span leaf="">？我认为主要有五个原因。</span></p>
+    <p style="font-size:15px;font-weight:800;color:#1C1917;margin:28px 0 14px;padding-left:10px;border-left:3px solid #DC2626;line-height:1.4;"><span leaf="">１．从「回答问题」转向「交付结果」</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">这是</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">最根本的变化</span></span><span leaf="">。传统 Chat 产品的价值衡量方式是：回答是否准确？内容是否有帮助？用户是否满意？用户是否愿意继续对话？</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">而 Agent 产品的价值衡量方式会发生变化：</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">任务是否完成</span></span><span leaf="">？完成质量如何？花费了多少时间和资源？是否需要用户介入？</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">最终交付物是否可用</span></span><span leaf="">？看一个对比：</span></p>
+    <!-- 原文表格 1 -->
+    <section style="margin-bottom:24px;">
+      <table style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:14px;line-height:1.8;overflow-wrap:anywhere;">
+        <thead><tr><th style="width:42%;background:#FEF2F2;color:#1C1917;font-weight:700;padding:8px;text-align:left;border-bottom:2px solid #FECACA;"><span leaf="">传统 Chat</span></th><th style="background:#FEF2F2;color:#1C1917;font-weight:700;padding:8px;text-align:left;border-bottom:2px solid #FECACA;"><span leaf="">Task-centric Agent</span></th></tr></thead>
+        <tbody>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">帮我分析竞品</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">完成一份竞品研究报告</span></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">帮我写 PRD</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">交付一份完整 PRD</span></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">帮我分析数据</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">完成数据分析并生成 Dashboard</span></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">帮我找工作</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">持续搜索、筛选并跟踪招聘机会</span></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">帮我整理新闻</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">每天自动生成行业研究简报</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">两者看起来只是表达方式不同，实际上</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">产品目标已经发生变化</span></span><span leaf="">。传统 Chat 的核心交付物是 Answer，Task-centric Agent 的核心交付物是 Outcome。</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">AI 产品的价值正在从 Token 和 Answer，转向</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">Work 和 Outcome</span></span><span leaf="">。</span></p>
+    <p style="font-size:15px;font-weight:800;color:#1C1917;margin:28px 0 14px;padding-left:10px;border-left:3px solid #DC2626;line-height:1.4;"><span leaf="">２．复杂任务需要持续状态，而不是一段对话历史</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">这是 Task 相比 Chat 最重要的产品优势之一。假设你让 Agent</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">研究 20 家 AI 公司</span></span><span leaf="">，整个过程持续了两个小时。</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">期间可能发生：已完成 12 家公司的调研；</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">3 家公司的数据还没有找到</span></span><span leaf="">；5 家公司的商业模式分析尚未开始；用户临时要求增加 3 家竞品；某个数据源调用失败，需要重试。</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">如果采用传统 Chat，你只能通过对话历史来理解目前发生了什么。但</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">对话历史不等于任务状态</span></span><span leaf="">。Task 则可以把这些信息变成独立、结构化的数据：</span></p>
+    <!-- 图卡 2：任务状态与中间产物 -->
+    <section style="background:#fff;border-radius:12px;padding:18px 16px;box-shadow:0 4px 16px rgba(220,38,38,0.10);margin-bottom:8px;border:1px solid #FEE2E2;">
+      <p style="font-size:12px;color:#9CA3AF;margin:0 0 4px;"><span leaf="">TASK-20261201-001</span></p>
+      <p style="font-size:15px;font-weight:800;color:#1C1917;margin:0 0 8px;"><span leaf="">AI 公司竞品研究</span></p>
+      <p style="font-size:13px;margin:0 0 14px;"><span style="display:inline-block;background:#FEE2E2;color:#991B1B;padding:2px 10px;border-radius:4px;"><span leaf="">执行中</span></span></p>
+      <p style="font-size:14px;margin:0 0 6px;"><span leaf="">总体进度：60%</span></p>
+      <section style="height:8px;background:#F3F4F6;border-radius:8px;margin-bottom:18px;"><section style="width:60%;height:8px;background:#FCA5A5;border-radius:8px;"><span leaf=""><br></span></section></section>
+      <section style="display:flex;min-width:0;margin-bottom:20px;">
+        <section style="flex:1;min-width:0;background:#FEF2F2;border:1px solid #FEE2E2;border-radius:10px;padding:14px 10px;margin-right:8px;text-align:center;"><p style="font-size:24px;font-weight:900;color:#1C1917;margin:0 0 4px;line-height:1.2;"><span leaf="">12/20</span></p><p style="font-size:12px;color:#9CA3AF;margin:0;"><span leaf="">已完成调研</span></p></section>
+        <section style="flex:1;min-width:0;background:#FEF2F2;border:1px solid #FEE2E2;border-radius:10px;padding:14px 10px;text-align:center;"><p style="font-size:24px;font-weight:900;color:#1C1917;margin:0 0 4px;line-height:1.2;"><span leaf="">3</span></p><p style="font-size:12px;color:#9CA3AF;margin:0;"><span leaf="">待解决问题</span></p></section>
+      </section>
+      <p style="font-size:14px;font-weight:800;color:#1C1917;margin:0 0 10px;"><span leaf="">执行步骤</span></p>
+      <p style="font-size:14px;margin:0 0 8px;"><span leaf="">１．收集公司名单　｜　完成</span></p>
+      <p style="font-size:14px;margin:0 0 8px;"><span leaf="">２．收集公司信息　｜　完成</span></p>
+      <p style="font-size:14px;margin:0 0 8px;"><span leaf="">３．竞品能力分析　｜　执行中</span></p>
+      <p style="font-size:14px;margin:0 0 8px;"><span leaf="">４．市场格局分析　｜　待执行</span></p>
+      <p style="font-size:14px;margin:0 0 14px;"><span leaf="">５．生成研究报告　｜　待执行</span></p>
+      <section style="border-top:1px solid #E5E7EB;padding-top:12px;"><p style="font-size:14px;margin:0 0 8px;"><span leaf="">中间产物：公司调研数据表　｜　已保存</span></p><p style="font-size:14px;margin:0;"><span leaf="">待处理：3 家公司数据缺失</span></p></section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;"><span leaf="">示意图：Task 不仅有对话内容，还拥有独立的状态、进度、问题和中间产物。</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">这就引出了一个重要的产品设计理念：</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">Conversation 是上下文</span></span><span leaf="">，</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">Task 是状态</span></span><span leaf="">。</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">对话可以帮助 AI 理解用户的意图，但真正管理一项工作，需要有</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">独立的任务状态</span></span><span leaf="">。</span></p>
+    <p style="font-size:15px;font-weight:800;color:#1C1917;margin:28px 0 14px;padding-left:10px;border-left:3px solid #DC2626;line-height:1.4;"><span leaf="">３．从一次性交互转向长期工作关系</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">Chat 产品通常是：用户发起一次问题 → AI 回答 → 用户结束对话。但</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">现实工作不是这样</span></span><span leaf="">。</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">比如你让 AI 帮你持续研究 AI 行业：今天收集行业新闻，明天跟踪重点公司，下周更新市场格局，下个月生成行业趋势报告。这不是四次互不相关的对话，而是</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">一个长期研究任务</span></span><span leaf="">。</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">Task 能够让工作拥有持续性：任务可以</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">暂停和恢复</span></span><span leaf="">，可以修改目标，可以持续积累资料，可以定时或由事件触发，也可以有</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">多个执行版本和历史记录</span></span><span leaf="">。</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">OpenAI 在 2026 年推出的 ChatGPT Work 就体现了这一思路：它强调跨应用和文件完成多步骤工作，用户可以</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">跟踪进度、回答问题</span></span><span leaf="">、调整方向、审批关键操作，还可以通过 Scheduled Tasks 推进持续性工作。</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">这意味着 AI 不再只是一个随时可以提问的助手，而开始成为一个可以</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">持续委托工作的伙伴</span></span><span leaf="">。</span></p>
+    <p style="font-size:15px;font-weight:800;color:#1C1917;margin:28px 0 14px;padding-left:10px;border-left:3px solid #DC2626;line-height:1.4;"><span leaf="">４．从单一 AI 回答转向多 Agent 协作</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">复杂工作通常不适合由一个 AI 从头做到尾。例如，完成一份行业研究报告，可以拆成</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">多个专业 Agent</span></span><span leaf="">：</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">研究 Agent</span></span><span leaf="">负责收集行业信息；数据 Agent 负责分析市场数据；竞品 Agent 负责分析产品功能；分析 Agent 负责提炼行业趋势；</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">写作 Agent</span></span><span leaf="">负责生成报告。</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">这些 Agent 可以并行工作，也可以相互交接结果。这时候，如果产品仍然只展示一个 Chat 窗口，用户很难理解整个工作是怎么进行的。Task 则可以作为</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">多个 Agent 的协作容器</span></span><span leaf="">。</span></p>
+    <!-- 图卡 3：ORCHESTRA 多 Agent 协作概念重绘 -->
+    <section style="background:#fff;border-radius:12px;padding:18px 16px;box-shadow:0 4px 16px rgba(220,38,38,0.10);margin-bottom:24px;border:1px solid #FEE2E2;">
+      <p style="font-size:15px;font-weight:800;color:#1C1917;margin:0 0 6px;"><span leaf="">ORCHESTRA｜多 Agent 协作</span></p>
+      <p style="font-size:12px;color:#9CA3AF;margin:0 0 16px;"><span leaf="">协作概念示意：专业分工、成果交接与过程透明；数值仅为界面示例。</span></p>
+      <section style="display:flex;min-width:0;margin-bottom:12px;">
+        <section style="display:flex;flex-direction:column;align-items:center;margin-right:12px;flex-shrink:0;"><section style="width:10px;height:10px;border-radius:50%;border:3px solid #FECACA;background:#fff;margin-top:4px;"><span leaf=""><br></span></section><section style="width:2px;background:#FEE2E2;flex:1;margin-top:4px;min-height:44px;"><span leaf=""><br></span></section></section>
+        <section style="flex:1;min-width:0;background:#FEF2F2;border:1px solid #FEE2E2;border-radius:10px;padding:14px 12px;">
+          <p style="font-size:14px;font-weight:800;color:#1C1917;margin:0 0 6px;"><span leaf="">RESEARCH AGENT｜研究</span></p>
+          <p style="font-size:12px;color:#6B7280;margin:0 0 8px;"><span leaf="">Active｜SCANNING SOURCES：87%</span></p>
+          <section style="height:6px;background:#E5E7EB;border-radius:6px;margin-bottom:10px;"><section style="width:87%;height:6px;background:#FCA5A5;border-radius:6px;"><span leaf=""><br></span></section></section>
+          <p style="font-size:14px;line-height:1.8;margin:0 0 6px;"><span leaf="">处理 14 份文档；来源包括 Documents、Web Links、Articles。工具入口：音频、链接、网页、文档。</span></p>
+          <p style="font-size:14px;line-height:1.8;margin:0 0 6px;"><span leaf="">Key Topics：AI Market、Competitor Analysis。</span></p>
+          <p style="font-size:14px;line-height:1.8;margin:0;"><span leaf="">文档先分支处理，再逐步交接至分析 Agent。</span></p>
+        </section>
+      </section>
+      <p style="font-size:13px;color:#9CA3AF;text-align:center;margin:0 0 12px;"><span leaf="">研究资料与中间文档 ↓ 交接</span></p>
+      <section style="display:flex;min-width:0;margin-bottom:12px;">
+        <section style="display:flex;flex-direction:column;align-items:center;margin-right:12px;flex-shrink:0;"><section style="width:10px;height:10px;border-radius:50%;border:3px solid #FECACA;background:#fff;margin-top:4px;"><span leaf=""><br></span></section><section style="width:2px;background:#FEE2E2;flex:1;margin-top:4px;min-height:44px;"><span leaf=""><br></span></section></section>
+        <section style="flex:1;min-width:0;background:#FEF2F2;border:1px solid #FEE2E2;border-radius:10px;padding:14px 12px;">
+          <p style="font-size:14px;font-weight:800;color:#1C1917;margin:0 0 6px;"><span leaf="">ANALYSIS AGENT｜分析</span></p>
+          <p style="font-size:12px;color:#6B7280;margin:0 0 10px;"><span leaf="">Processing｜SYNTHESIZING DATA</span></p>
+          <section style="border-left:3px solid #D6D3D1;background:#ffffff;padding:10px 12px;border-radius:0 8px 8px 0;"><p style="font-size:13px;font-weight:700;margin:0 0 4px;"><span leaf="">数据趋势与关键洞察</span></p><p style="font-size:14px;line-height:1.8;margin:0;"><span leaf="">接收研究资料，分析数据变化，以图表和阶段性结论交接给写作 Agent。</span></p></section>
+        </section>
+      </section>
+      <p style="font-size:13px;color:#9CA3AF;text-align:center;margin:0 0 12px;"><span leaf="">数据与趋势洞察 ↓ 交接</span></p>
+      <section style="display:flex;min-width:0;margin-bottom:12px;">
+        <section style="display:flex;flex-direction:column;align-items:center;margin-right:12px;flex-shrink:0;"><section style="width:10px;height:10px;border-radius:50%;border:3px solid #FECACA;background:#fff;margin-top:4px;"><span leaf=""><br></span></section><section style="width:2px;background:#FEE2E2;flex:1;margin-top:4px;min-height:44px;"><span leaf=""><br></span></section></section>
+        <section style="flex:1;min-width:0;background:#FEF2F2;border:1px solid #FEE2E2;border-radius:10px;padding:14px 12px;">
+          <p style="font-size:14px;font-weight:800;color:#1C1917;margin:0 0 6px;"><span leaf="">WRITING AGENT｜写作</span></p>
+          <p style="font-size:12px;color:#6B7280;margin:0 0 10px;"><span leaf="">Composing｜DRAFTING REPORT</span></p>
+          <section style="border-left:3px solid #D6D3D1;background:#ffffff;padding:10px 12px;border-radius:0 8px 8px 0;"><p style="font-size:13px;font-weight:700;margin:0 0 6px;"><span leaf="">Text Editor｜v2.1</span></p><p style="font-size:14px;line-height:1.8;margin:0 0 6px;"><span leaf="">把研究资料与分析结论组织成报告草稿，支持编辑、保存和版本管理。</span></p><p style="font-size:12px;line-height:1.8;margin:0;"><span leaf="">Draft：v2.1；编辑区附展开、链接、保存入口。</span></p></section>
+        </section>
+      </section>
+      <p style="font-size:13px;color:#9CA3AF;text-align:center;margin:0 0 12px;"><span leaf="">报告草稿 ↓ 交接与审核</span></p>
+      <section style="display:flex;min-width:0;margin-bottom:16px;">
+        <section style="margin-right:12px;flex-shrink:0;"><section style="width:10px;height:10px;border-radius:50%;border:3px solid #FECACA;background:#fff;margin-top:4px;"><span leaf=""><br></span></section></section>
+        <section style="flex:1;min-width:0;background:#FEF2F2;border:1px solid #FEE2E2;border-radius:10px;padding:14px 12px;">
+          <p style="font-size:14px;font-weight:800;color:#1C1917;margin:0 0 6px;"><span leaf="">DECISION AGENT｜决策</span></p>
+          <p style="font-size:12px;color:#6B7280;margin:0 0 10px;"><span leaf="">Finalizing｜MAKING SELECTION</span></p>
+          <p style="font-size:14px;line-height:1.8;margin:0 0 6px;"><span leaf="">检查清单与决策标准：审核交付物，记录判断依据。</span></p>
+          <p style="font-size:13px;line-height:1.8;margin:0;"><span leaf="">审核结果：Approved（通过）或 Review Required（需要复核）。</span></p>
+        </section>
+      </section>
+      <section style="border-left:4px solid #D6D3D1;padding:12px 14px;background:#FAFAFA;border-radius:0 8px 8px 0;"><p style="font-size:13px;line-height:1.8;margin:0 0 6px;"><span leaf="">连接关系：研究 → 分析 → 写作 → 决策。研究与分析、写作与决策有独立交接通路，下方回路体现阶段间持续协作。</span></p><p style="font-size:12px;color:#9CA3AF;line-height:1.8;margin:0;"><span leaf="">各 Agent 的状态与中间成果对用户可见。</span></p></section>
+    </section>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">Anthropic 对 Claude Code Subagents 的介绍也体现了这种趋势：主 Agent 可以把独立工作交给具有</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">独立上下文的子 Agent</span></span><span leaf="">并行处理，最后汇总结果。</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">这里有一个值得注意的变化：以前，用户关注的是 AI 怎么思考；以后，用户可能更关注 AI 如何</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">组织工作、分配资源</span></span><span leaf="">和完成交付。</span></p>
+    <p style="font-size:15px;font-weight:800;color:#1C1917;margin:28px 0 14px;padding-left:10px;border-left:3px solid #DC2626;line-height:1.4;"><span leaf="">５．从被动等待回答转向主动管理工作</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">传统 Chat 的交互模式是：用户问一句，AI 回答一句。Agent 的交互模式则可能是：用户下达目标，</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">AI 自主执行</span></span><span leaf="">，必要时再请求用户介入。这意味着用户的角色也在变化：</span></p>
+    <!-- 原文表格 2 -->
+    <section style="margin-bottom:24px;">
+      <table style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:14px;line-height:1.8;overflow-wrap:anywhere;">
+        <thead><tr><th style="width:46%;background:#FEF2F2;color:#1C1917;font-weight:700;padding:8px;text-align:left;border-bottom:2px solid #FECACA;"><span leaf="">传统 Chat 用户</span></th><th style="background:#FEF2F2;color:#1C1917;font-weight:700;padding:8px;text-align:left;border-bottom:2px solid #FECACA;"><span leaf="">Task-centric 用户</span></th></tr></thead>
+        <tbody>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">提问者</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">任务委托者</span></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">信息消费者</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">工作管理者</span></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">逐轮指导 AI</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">设置目标和边界</span></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">阅读回答</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">验收交付物</span></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">决定下一轮问什么</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">决定是否介入、调整或继续</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">这里还有一个很重要的 UX 问题：用户不应该为了知道 AI 有没有工作，而不断发送「现在进度怎么样了？」。AI 应该</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">主动暴露任务进度</span></span><span leaf="">、异常、关键决策和需要用户介入的节点。这才是 Agent 产品真正需要解决的交互问题。</span></p>
+  </section>
+
+  <section style="padding:0 10px;"><section style="height:1px;background:linear-gradient(to right,transparent,#FCA5A5,#DC2626,#FCA5A5,transparent);margin:0;"><span leaf=""><br></span></section></section>
+  <section style="margin-top:48px;margin-bottom:28px;padding:0 10px;">
+    <section style="display:flex;align-items:center;min-width:0;margin-bottom:20px;padding-bottom:14px;border-bottom:3px solid #DC2626;">
+      <span style="display:inline-block;background:#DC2626;color:#FFFFFF;font-size:18px;font-weight:900;padding:4px 14px;border-radius:6px;margin-right:14px;line-height:1.3;flex-shrink:0;"><span leaf="">03</span></span>
+      <section style="min-width:0;"><p style="font-size:10px;color:#DC2626;font-weight:700;letter-spacing:3px;margin:0 0 2px;"><span leaf="">THE NEXT INTERFACE</span></p><h3 style="font-size:18px;font-weight:800;color:#1C1917;margin:0;letter-spacing:0.5px;"><span leaf="">下一代 AI 产品界面</span></h3></section>
+    </section>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">我不认为未来的 AI 产品会简单地把 Chat 输入框换成 Task 列表。更可能发生的是：整个产品的</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">信息架构都围绕 Task</span></span><span leaf="">重新组织。可以想象一种新的 AI 产品形态：</span></p>
+    <!-- 图卡 4：Task-first Workspace 概念原型 -->
+    <section style="background:#fff;border-radius:12px;padding:18px 16px;box-shadow:0 4px 16px rgba(220,38,38,0.10);margin-bottom:24px;border:1px solid #FEE2E2;">
+      <p style="font-size:15px;font-weight:800;color:#1C1917;margin:0 0 10px;"><span leaf="">AI Workspace</span></p>
+      <p style="font-size:12px;color:#9CA3AF;margin:0 0 12px;"><span leaf="">概念原型：Task-first AI Workspace，并非现有产品截图；以下入口仅为示意，不可点击。</span></p>
+      <p style="font-size:13px;margin:0 0 18px;line-height:2.2;"><span style="display:inline-block;background:#FEE2E2;color:#991B1B;padding:2px 8px;border-radius:4px;margin-right:4px;"><span leaf="">Overview</span></span><span style="display:inline-block;background:#FEE2E2;color:#991B1B;padding:2px 8px;border-radius:4px;margin-right:4px;"><span leaf="">Tasks</span></span><span style="display:inline-block;background:#FEE2E2;color:#991B1B;padding:2px 8px;border-radius:4px;"><span leaf="">Workspace</span></span></p>
+      <p style="font-size:15px;font-weight:700;color:#1C1917;margin:0 0 4px;"><span leaf="">Good morning</span></p>
+      <p style="font-size:13px;color:#6B7280;margin:0 0 18px;"><span leaf="">今天有 3 项工作正在进行</span></p>
+      <section style="background:#FAFAFA;border:1px solid #E5E7EB;border-radius:10px;padding:14px 12px;margin-bottom:14px;">
+        <p style="font-size:14px;font-weight:800;color:#1C1917;margin:0 0 14px;"><span leaf="">正在执行的任务｜3 Running</span></p>
+        <p style="font-size:14px;font-weight:700;margin:0 0 4px;"><span leaf="">AI 行业研究报告</span></p>
+        <p style="font-size:12px;color:#6B7280;margin:0 0 6px;"><span leaf="">分析全球 AI Agent 市场竞争格局｜72%</span></p>
+        <section style="height:6px;background:#E5E7EB;border-radius:6px;margin-bottom:14px;"><section style="width:72%;height:6px;background:#FCA5A5;border-radius:6px;"><span leaf=""><br></span></section></section>
+        <section style="border-top:1px solid #E5E7EB;padding:12px 0;"><p style="font-size:14px;font-weight:700;margin:0 0 4px;"><span leaf="">竞品数据收集｜等待确认</span></p><p style="font-size:12px;color:#6B7280;margin:0;"><span leaf="">需要确认是否将两家新公司加入分析范围</span></p></section>
+        <section style="border-top:1px solid #E5E7EB;padding:12px 0 0;"><p style="font-size:14px;font-weight:700;margin:0;"><span leaf="">每日 AI 早报｜已完成</span></p></section>
+      </section>
+      <section style="background:#FAFAFA;border:1px solid #E5E7EB;border-radius:10px;padding:14px 12px;margin-bottom:18px;">
+        <p style="font-size:14px;font-weight:800;color:#1C1917;margin:0 0 12px;"><span leaf="">最近交付｜查看全部 →</span></p>
+        <p style="font-size:14px;font-weight:700;margin:0 0 4px;"><span leaf="">AI 行业趋势分析 ↗</span></p>
+        <p style="font-size:12px;color:#6B7280;margin:0 0 12px;"><span leaf="">研究报告·今天 09：30</span></p>
+        <section style="border-top:1px solid #E5E7EB;padding-top:12px;"><p style="font-size:14px;font-weight:700;margin:0 0 4px;"><span leaf="">20 家 AI 公司对比表 ↗</span></p><p style="font-size:12px;color:#6B7280;margin:0;"><span leaf="">数据表·昨天 16：20</span></p></section>
+      </section>
+      <p style="font-size:14px;font-weight:800;color:#1C1917;margin:0 0 8px;"><span leaf="">告诉 AI，你想完成什么</span></p>
+      <section style="background:#FEF2F2;border:1px solid #FECACA;border-radius:10px;padding:14px 12px;"><p style="font-size:13px;color:#6B7280;line-height:1.8;margin:0 0 12px;"><span leaf="">例如：帮我调研国内 AI Agent 创业公司，输出一份行业报告……</span></p><p style="font-size:12px;color:#6B7280;margin:0;"><span leaf="">附件｜创建新任务｜提交目标</span></p></section>
+      <p style="font-size:12px;color:#9CA3AF;margin:12px 0 0;"><span leaf="">搜索、通知、账户入口位于工作区顶栏。</span></p>
+    </section>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">我会把它拆成</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">四个核心模块</span></span><span leaf="">：</span></p>
+    <!-- 原文表格 3 -->
+    <section style="margin-bottom:24px;">
+      <table style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:14px;line-height:1.8;overflow-wrap:anywhere;">
+        <thead><tr><th style="width:24%;background:#FEF2F2;color:#1C1917;font-weight:700;padding:8px;text-align:left;border-bottom:2px solid #FECACA;"><span leaf="">模块</span></th><th style="width:38%;background:#FEF2F2;color:#1C1917;font-weight:700;padding:8px;text-align:left;border-bottom:2px solid #FECACA;"><span leaf="">核心作用</span></th><th style="background:#FEF2F2;color:#1C1917;font-weight:700;padding:8px;text-align:left;border-bottom:2px solid #FECACA;"><span leaf="">用户关注点</span></th></tr></thead>
+        <tbody>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">Chat</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">发起任务、沟通、补充信息</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">我想让 AI 做什么？</span></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">Task</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">管理任务和执行状态</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">AI 做到哪了？</span></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">Workspace</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">管理上下文、文件和知识</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">AI 在什么环境下工作？</span></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">Artifact</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">管理最终交付物</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">AI 最终交付了什么？</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">这四者不是平行的功能入口，而是围绕一项工作形成的</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">完整体验</span></span><span leaf="">。</span></p>
+  </section>
+
+  <section style="padding:0 10px;"><section style="height:1px;background:linear-gradient(to right,transparent,#FCA5A5,#DC2626,#FCA5A5,transparent);margin:0;"><span leaf=""><br></span></section></section>
+  <section style="margin-top:48px;margin-bottom:28px;padding:0 10px;">
+    <section style="display:flex;align-items:center;min-width:0;margin-bottom:20px;padding-bottom:14px;border-bottom:3px solid #DC2626;">
+      <span style="display:inline-block;background:#DC2626;color:#FFFFFF;font-size:18px;font-weight:900;padding:4px 14px;border-radius:6px;margin-right:14px;line-height:1.3;flex-shrink:0;"><span leaf="">04</span></span>
+      <section style="min-width:0;"><p style="font-size:10px;color:#DC2626;font-weight:700;letter-spacing:3px;margin:0 0 2px;"><span leaf="">CHAT AND TASK</span></p><h3 style="font-size:18px;font-weight:800;color:#1C1917;margin:0;letter-spacing:0.5px;"><span leaf="">Task、Chat 如何共存</span></h3></section>
+    </section>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">这里我想纠正一个可能产生的误解：未来不是 Chat 被 Task 取代，而是 Chat 从主交互界面转变为</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">Task 的控制界面</span></span><span leaf="">。两者各有适用场景。</span></p>
+    <!-- 原文表格 4 -->
+    <section style="margin-bottom:24px;">
+      <table style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:14px;line-height:1.8;overflow-wrap:anywhere;">
+        <thead><tr><th style="width:62%;background:#FEF2F2;color:#1C1917;font-weight:700;padding:8px;text-align:left;border-bottom:2px solid #FECACA;"><span leaf="">用户需求</span></th><th style="background:#FEF2F2;color:#1C1917;font-weight:700;padding:8px;text-align:left;border-bottom:2px solid #FECACA;"><span leaf="">更适合的交互</span></th></tr></thead>
+        <tbody>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">随便聊聊、头脑风暴</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">Chat</span></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">临时问一个知识问题</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">Chat</span></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">探索一个模糊的产品方向</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">Chat</span></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">完成一份竞品研究报告</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">Task</span></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">持续跟踪行业变化</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">Task</span></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">运行一个多步骤自动化流程</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">Task</span></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">在任务执行中补充要求</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">Chat + Task</span></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">审核、修改和验收结果</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">Task + Artifact</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">OpenAI 的官方 Agent 使用指南也强调，Chat 和 Agent 并不是互斥的：用户可以通过对话引导 Agent 工作，Agent 则可以在多轮消息之间</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">自主完成多个步骤</span></span><span leaf="">。</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">另外，MIT 的 2025 AI Agent Index 研究显示，面向最终用户的 Agent 产品中，Chat 仍然是非常普遍的交互形式（</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">30 个产品中有 14 个采用 Chat</span></span><span leaf="">）。因此，Task-first 更应该理解为产品能力和信息架构的演进，而不是 Chat UI 必然消亡。</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">我更倾向于这样理解它们的</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">交互关系</span></span><span leaf="">：</span></p>
+    <!-- 图卡 5：Chat 与 Task 及 Artifact 的关系 -->
+    <section style="background:#fff;border-radius:12px;padding:18px 16px;box-shadow:0 4px 16px rgba(220,38,38,0.10);margin-bottom:24px;border:1px solid #FEE2E2;">
+      <p style="font-size:15px;font-weight:800;color:#1C1917;margin:0 0 16px;"><span leaf="">未来 AI 产品的交互关系</span></p>
+      <section style="background:#FEF2F2;border:1px solid #FEE2E2;border-radius:10px;padding:16px 12px;text-align:center;"><p style="font-size:15px;font-weight:800;color:#1C1917;margin:0 0 6px;"><span leaf="">Chat</span></p><p style="font-size:14px;margin:0;line-height:1.8;"><span leaf="">意图表达、沟通、反馈、调整方向</span></p></section>
+      <p style="font-size:20px;color:#6B7280;text-align:center;margin:6px 0;"><span leaf="">⇅</span></p>
+      <section style="background:#FEF2F2;border:1px solid #FECACA;border-radius:10px;padding:16px 12px;text-align:center;"><p style="font-size:15px;font-weight:800;color:#1C1917;margin:0 0 6px;"><span leaf="">Task</span></p><p style="font-size:14px;margin:0;line-height:1.8;"><span leaf="">目标、计划、执行、状态、协作、验收</span></p></section>
+      <p style="font-size:20px;color:#6B7280;text-align:center;margin:6px 0;"><span leaf="">↓</span></p>
+      <section style="background:#FAFAFA;border-left:4px solid #D6D3D1;border-radius:0 8px 8px 0;padding:16px 12px;text-align:center;"><p style="font-size:15px;font-weight:800;color:#1C1917;margin:0 0 6px;"><span leaf="">Artifact</span></p><p style="font-size:14px;margin:0;line-height:1.8;"><span leaf="">文档、代码、表格、报告、应用</span></p></section>
+    </section>
+  </section>
+
+  <section style="padding:0 10px;"><section style="height:1px;background:linear-gradient(to right,transparent,#FCA5A5,#DC2626,#FCA5A5,transparent);margin:0;"><span leaf=""><br></span></section></section>
+  <section style="margin-top:48px;margin-bottom:28px;padding:0 10px;">
+    <section style="display:flex;align-items:center;min-width:0;margin-bottom:20px;padding-bottom:14px;border-bottom:3px solid #DC2626;">
+      <span style="display:inline-block;background:#DC2626;color:#FFFFFF;font-size:18px;font-weight:900;padding:4px 14px;border-radius:6px;margin-right:14px;line-height:1.3;flex-shrink:0;"><span leaf="">05</span></span>
+      <section style="min-width:0;"><p style="font-size:10px;color:#DC2626;font-weight:700;letter-spacing:3px;margin:0 0 2px;"><span leaf="">PRODUCT DESIGN</span></p><h3 style="font-size:18px;font-weight:800;color:#1C1917;margin:0;letter-spacing:0.5px;"><span leaf="">Task 产品设计</span></h3></section>
+    </section>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">Task-centric AI 产品绝不是增加一个任务列表就可以了。至少需要考虑</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">六个核心问题</span></span><span leaf="">。</span></p>
+    <!-- 原文表格 5 -->
+    <section style="margin-bottom:24px;">
+      <table style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:14px;line-height:1.8;overflow-wrap:anywhere;">
+        <thead><tr><th style="width:25%;background:#FEF2F2;color:#1C1917;font-weight:700;padding:8px;text-align:left;border-bottom:2px solid #FECACA;"><span leaf="">产品能力</span></th><th style="width:35%;background:#FEF2F2;color:#1C1917;font-weight:700;padding:8px;text-align:left;border-bottom:2px solid #FECACA;"><span leaf="">需要解决的问题</span></th><th style="background:#FEF2F2;color:#1C1917;font-weight:700;padding:8px;text-align:left;border-bottom:2px solid #FECACA;"><span leaf="">设计重点</span></th></tr></thead>
+        <tbody>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">任务创建</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">用户如何把目标交给 AI？</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">自然语言、模板、任务配置</span></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">任务规划</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">AI 如何拆解工作？</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">Plan、Subtask、依赖关系</span></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">任务执行</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">AI 如何自主推进？</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">Agent、工具调用、并行执行</span></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">任务管理</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">用户如何掌握进展？</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">状态、进度、日志、异常</span></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">人机协作</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">用户如何介入？</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">确认、审批、暂停、修改</span></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">结果交付</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">如何证明任务完成？</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">Artifact、质量评估、版本管理</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">尤其是下面三个问题，我认为是未来</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">产品体验竞争的关键</span></span><span leaf="">。</span></p>
+    <p style="font-size:15px;font-weight:800;color:#1C1917;margin:28px 0 14px;padding-left:10px;border-left:3px solid #DC2626;line-height:1.4;"><span leaf="">１．任务可控性（Controllability）</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">AI 不能只是告诉用户「我正在努力」，而应该让用户知道：</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">当前在做什么</span></span><span leaf="">？为什么这么做？下一步准备做什么？哪些操作需要我授权？我能不能随时修改目标？</span></p>
+    <p style="font-size:15px;font-weight:800;color:#1C1917;margin:28px 0 14px;padding-left:10px;border-left:3px solid #DC2626;line-height:1.4;"><span leaf="">２．任务连续性（Continuity）</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">任务不能因为一次对话结束就失去上下文。需要有独立的任务记录、执行状态、中间成果和历史版本，支持</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">暂停、恢复、重新执行</span></span><span leaf="">。</span></p>
+    <p style="font-size:15px;font-weight:800;color:#1C1917;margin:28px 0 14px;padding-left:10px;border-left:3px solid #DC2626;line-height:1.4;"><span leaf="">３．结果可信度（Trustworthiness）</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">AI 完成任务不代表任务完成得好。需要有：</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">信息来源和证据</span></span><span leaf="">、执行日志、关键决策记录、结果质量检查，以及</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">人工审核和确认机制</span></span><span leaf="">。</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">这些能力决定了用户是否敢把</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">真正重要的工作</span></span><span leaf="">交给 AI。</span></p>
+  </section>
+
+  <section style="padding:0 10px;"><section style="height:1px;background:linear-gradient(to right,transparent,#FCA5A5,#DC2626,#FCA5A5,transparent);margin:0;"><span leaf=""><br></span></section></section>
+  <section style="margin-top:48px;margin-bottom:28px;padding:0 10px;">
+    <section style="display:flex;align-items:center;min-width:0;margin-bottom:20px;padding-bottom:14px;border-bottom:3px solid #DC2626;">
+      <span style="display:inline-block;background:#DC2626;color:#FFFFFF;font-size:18px;font-weight:900;padding:4px 14px;border-radius:6px;margin-right:14px;line-height:1.3;flex-shrink:0;"><span leaf="">06</span></span>
+      <section style="min-width:0;"><p style="font-size:10px;color:#DC2626;font-weight:700;letter-spacing:3px;margin:0 0 2px;"><span leaf="">METRICS THAT MATTER</span></p><h3 style="font-size:18px;font-weight:800;color:#1C1917;margin:0;letter-spacing:0.5px;"><span leaf="">Task 产品指标</span></h3></section>
+    </section>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">还有一个很有意思的变化：产品的</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">核心指标也需要重新设计</span></span><span leaf="">。</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">传统 Chat 产品比较关注：DAU / MAU、人均对话轮次、消息发送量、用户留存率和回答满意度。但 Task-centric 产品需要增加</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">另一套指标体系</span></span><span leaf="">：</span></p>
+    <!-- 原文表格 6 -->
+    <section style="margin-bottom:24px;">
+      <table style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:14px;line-height:1.8;overflow-wrap:anywhere;">
+        <thead><tr><th style="width:46%;background:#FEF2F2;color:#1C1917;font-weight:700;padding:8px;text-align:left;border-bottom:2px solid #FECACA;"><span leaf="">指标</span></th><th style="background:#FEF2F2;color:#1C1917;font-weight:700;padding:8px;text-align:left;border-bottom:2px solid #FECACA;"><span leaf="">衡量什么</span></th></tr></thead>
+        <tbody>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">Task Creation Rate</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">用户是否愿意把工作交给 AI</span></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">Task Completion Rate</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">AI 是否真正完成任务</span></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">Task Success Rate</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">交付结果是否满足用户目标</span></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">Time to Outcome</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">从发起任务到获得结果花了多久</span></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">Human Intervention Rate</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">任务执行中需要多少人工介入</span></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">Rework Rate</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">结果需要返工或重新执行的比例</span></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">Cost per Successful Task</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;"><span leaf="">成功完成一项任务的平均成本</span></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">Repeat Task Rate</span></td><td style="padding:8px;border-bottom:1px solid #FEE2E2;background:#FEF2F2;"><span leaf="">用户是否愿意持续把同类工作交给 AI</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">我尤其看重</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">三个指标</span></span><span leaf="">：</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">Task Success Rate</span></span><span leaf="">：AI 到底能不能把事情做成？</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">Time to Outcome</span></span><span leaf="">：AI 到底帮用户节省了多少时间？</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">Repeat Task Rate</span></span><span leaf="">：用户是否愿意把更多工作长期交给 AI？</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">这三个指标比单纯增加对话轮次，更能体现 Agent 产品创造的</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">实际价值</span></span><span leaf="">。</span></p>
+  </section>
+
+  <section style="padding:0 10px;"><section style="height:1px;background:linear-gradient(to right,transparent,#FCA5A5,#DC2626,#FCA5A5,transparent);margin:0;"><span leaf=""><br></span></section></section>
+  <section style="margin-top:48px;margin-bottom:28px;padding:0 10px;">
+    <section style="display:flex;align-items:center;min-width:0;margin-bottom:20px;padding-bottom:14px;border-bottom:3px solid #DC2626;">
+      <span style="display:inline-block;background:#DC2626;color:#FFFFFF;font-size:18px;font-weight:900;padding:4px 14px;border-radius:6px;margin-right:14px;line-height:1.3;flex-shrink:0;"><span leaf="">∞</span></span>
+      <section style="min-width:0;"><p style="font-size:10px;color:#DC2626;font-weight:700;letter-spacing:3px;margin:0 0 2px;"><span leaf="">THE END</span></p><h3 style="font-size:18px;font-weight:800;color:#1C1917;margin:0;letter-spacing:0.5px;"><span leaf="">最终判断</span></h3></section>
+    </section>
+    <p style="font-size:15px;margin:0 0 24px;text-align:center;color:#DC2626;font-weight:700;letter-spacing:1px;border-top:1px solid #FEE2E2;border-bottom:1px solid #FEE2E2;padding:14px 10px;"><span leaf="">AI 产品正在从 Conversation Economy 走向 Task Economy。</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">如果把这次变化放到</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">更大的产业视角</span></span><span leaf="">，我会这样理解：</span></p>
+    <!-- 图卡 6：对话经济到任务经济 -->
+    <section style="background:#fff;border-radius:12px;padding:18px 16px;box-shadow:0 4px 16px rgba(220,38,38,0.10);margin-bottom:24px;border:1px solid #FEE2E2;">
+      <section style="background:#FAFAFA;border-left:4px solid #D6D3D1;border-radius:0 8px 8px 0;padding:16px 14px;">
+        <p style="font-size:12px;color:#9CA3AF;margin:0 0 6px;"><span leaf="">过去</span></p>
+        <p style="font-size:15px;font-weight:800;color:#1C1917;margin:0 0 4px;"><span leaf="">Conversation Economy</span></p>
+        <p style="font-size:14px;font-weight:700;margin:0 0 8px;"><span leaf="">对话经济</span></p>
+        <p style="font-size:14px;margin:0 0 8px;line-height:1.8;"><span leaf="">用户通过 AI 获取信息、知识和内容。</span></p>
+        <p style="font-size:14px;margin:0;line-height:1.8;"><span leaf="">核心竞争力：模型能力、回答质量、交互体验。</span></p>
+      </section>
+      <p style="font-size:20px;color:#9CA3AF;text-align:center;margin:10px 0;"><span leaf="">↓</span></p>
+      <section style="background:#FEF2F2;border:1px solid #FEE2E2;border-radius:10px;padding:16px 14px;">
+        <p style="font-size:12px;color:#6B7280;margin:0 0 6px;"><span leaf="">未来趋势</span></p>
+        <p style="font-size:15px;font-weight:800;color:#1C1917;margin:0 0 4px;"><span leaf="">Task Economy</span></p>
+        <p style="font-size:14px;font-weight:700;margin:0 0 8px;"><span leaf="">任务经济</span></p>
+        <p style="font-size:14px;margin:0 0 8px;line-height:1.8;"><span leaf="">用户通过 AI 委托工作、获得结果和交付物。</span></p>
+        <p style="font-size:14px;margin:0;line-height:1.8;"><span leaf="">核心竞争力：任务完成能力、工具生态、执行效率、结果可信度。</span></p>
+      </section>
+    </section>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">这背后其实是</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">AI 产品价值链的变化</span></span><span leaf="">：</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">模型</span></span><span leaf="">决定 AI 能力的上限；</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">Skill</span></span><span leaf="">决定 AI 是否具备专业方法；</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">MCP</span></span><span leaf="">决定 AI 能否连接外部世界。</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">Agent</span></span><span leaf="">决定 AI 能否自主规划和执行；</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">Task</span></span><span leaf="">决定工作如何被组织、管理和交付；</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">Workspace</span></span><span leaf="">决定用户如何持续与 AI 协作。</span></p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.8;text-align:justify;"><span leaf="">我认为，未来真正有竞争力的 AI 产品，不一定是对话体验最好的产品，而是能够让用户</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">放心地把一项完整工作交出去</span></span><span leaf="">，并且</span><span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">稳定地拿回高质量结果</span></span><span leaf="">的产品。</span></p>
+  </section>
+  <section style="padding:0 10px;">
+    <section style="text-align:center;margin:0 0 32px;">
+      <section style="display:flex;align-items:center;justify-content:center;min-width:0;">
+        <span style="height:2px;width:60px;background:linear-gradient(to right,transparent,#DC2626);margin-right:12px;"><span leaf=""><br></span></span>
+        <span style="font-size:11px;color:#DC2626;letter-spacing:3px;font-weight:700;"><span leaf="">END</span></span>
+        <span style="height:2px;width:60px;background:linear-gradient(to left,transparent,#DC2626);margin-left:12px;"><span leaf=""><br></span></span>
+      </section>
+    </section>
+  </section>
+</section>
+</body>
+</html>
