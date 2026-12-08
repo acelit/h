@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI搜索与浏览器行业研究 · 暖米色PPT</title><style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #F5F0EB;
+  --bg-box: #FFFFFF;
+  --bg-box-2: #FBF7F3;
+  --accent: #1A1A1A;
+  --accent-soft: #333333;
+  --hl: #d4380d;            /* dark red for highlight */
+  --hl-soft: rgba(212,56,13,0.08);
+  --text: #2B2B2B;
+  --text-sec: #666666;
+  --text-mute: #999999;
+  --border: #E0D8D0;
+  --border-strong: #C8BEB4;
+  --slide-w: 720px;
+  --slide-h: 960px;
+  --pad: 56px;
+  --font-title: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --font-body: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+}
+
+body {
+  background: var(--page-bg);
+  background-image:
+    radial-gradient(circle at 20% 0%, var(--radial-warm), transparent 40%),
+    radial-gradient(circle at 80% 100%, var(--radial-ink), transparent 40%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding: 40px 12px;
+  font-family: var(--font-body);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* === SLIDE CONTAINER === */
+.slide {
+  width: var(--slide-w);
+  height: var(--slide-h);
+  background: var(--bg);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  padding: var(--pad);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 4px 32px var(--shadow), 0 0 0 1px var(--border);
+  border-radius: 4px;
+}
+.slide::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--hl) 0%, #1A1A1A 30%, transparent 70%);
+  opacity: 0.85;
+}
+
+/* === HEADER === */
+.slide-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--text-sec);
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+  flex-shrink: 0;
+  letter-spacing: 0.5px;
+}
+.slide-header .topic { font-weight: 500; text-transform: uppercase; }
+.slide-header .topic .sep { color: var(--text-mute); margin: 0 8px; }
+.slide-header .page-num {
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 17px;
+  font-family: var(--font-mono);
+}
+.slide-header .page-num .total { color: var(--text-mute); }
+
+/* === SECTION LABEL === */
+.section-label {
+  font-size: 18px;
+  color: var(--hl);
+  font-weight: 600;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-label::before {
+  content: "";
+  width: 24px;
+  height: 2px;
+  background: var(--hl);
+  display: inline-block;
+}
+
+/* === TITLES === */
+.slide-title {
+  font-family: var(--font-title);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 20px;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+.slide-title .hl {
+  color: var(--hl);
+  position: relative;
+}
+.slide-title .hl::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -2px;
+  height: 2px;
+  background: var(--hl);
+  opacity: 0.4;
+}
+
+.cover-subtitle {
+  font-size: 21px;
+  color: var(--hl);
+  text-align: center;
+  margin-bottom: 10px;
+  letter-spacing: 4px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.cover-title {
+  font-family: var(--font-title);
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1.25;
+  text-align: center;
+  margin: 14px 0;
+  color: var(--accent);
+  letter-spacing: 1px;
+}
+.cover-title .hl { color: var(--hl); }
+
+/* === CONTENT AREA === */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow: hidden;
+}
+
+/* === BODY TEXT === */
+.body-text {
+  font-size: 19px;
+  line-height: 1.75;
+  color: var(--accent-soft);
+  font-weight: 400;
+}
+.body-text .hl { color: var(--hl); font-weight: 600; }
+.body-text strong { font-weight: 600; color: var(--accent); }
+
+/* === QUOTE BLOCK === */
+.quote-block {
+  position: relative;
+  padding: 28px 28px 24px 40px;
+  border-left: 3px solid var(--hl);
+  background: var(--hl-soft);
+  margin: 8px 0;
+  border-radius: 0 4px 4px 0;
+}
+.quote-block::before {
+  content: "\201C";
+  position: absolute;
+  top: -6px;
+  left: 12px;
+  font-size: 72px;
+  color: var(--hl);
+  opacity: 0.3;
+  font-family: var(--font-title);
+  line-height: 1;
+}
+.quote-text {
+  font-size: 19px;
+  line-height: 1.7;
+  color: var(--accent);
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-title);
+  font-weight: 500;
+}
+.quote-attr {
+  font-size: 16px;
+  color: var(--text-sec);
+  text-align: right;
+  margin-top: 12px;
+  font-family: var(--font-mono);
+}
+
+/* === VS COMPARISON === */
+.vs-row {
+  display: flex;
+  gap: 14px;
+  align-items: stretch;
+  margin: 10px 0;
+}
+.vs-box {
+  flex: 1;
+  background: var(--bg-box);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 24px 22px;
+  transition: border-color .2s;
+}
+.vs-box .vs-icon { font-size: 30px; margin-bottom: 10px; }
+.vs-box .vs-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--accent);
+}
+.vs-box .vs-desc {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text-sec);
+}
+.vs-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--hl);
+  width: 44px;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  letter-spacing: 1px;
+}
+
+/* === STATS ROW === */
+.stats-row {
+  display: flex;
+  gap: 16px;
+  margin: 14px 0;
+}
+.stat-card {
+  flex: 1;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-box);
+  border-radius: 6px;
+  padding: 24px 14px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.stat-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--hl), transparent);
+  opacity: 0.6;
+}
+.stat-num {
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--hl);
+  font-family: var(--font-mono);
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+.stat-label {
+  font-size: 16px;
+  color: var(--text-sec);
+  margin-top: 8px;
+  letter-spacing: 0.5px;
+}
+
+/* === CALLOUT === */
+.callout {
+  background: linear-gradient(135deg, #2B2B2B 0%, #1A1A1A 100%);
+  color: #F5F0EB;
+  padding: 22px 28px;
+  border-radius: 4px;
+  font-size: 18px;
+  line-height: 1.65;
+  font-weight: 500;
+  margin: 8px 0;
+  position: relative;
+}
+.callout-label {
+  display: inline-block;
+  background: var(--hl);
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 3px;
+  margin-right: 12px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.5px;
+}
+
+/* === CALLOUT LIGHT === */
+.callout-light {
+  background: var(--bg-box);
+  border-left: 3px solid var(--hl);
+  padding: 22px 28px;
+  border-radius: 0 4px 4px 0;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--accent-soft);
+  margin: 8px 0;
+}
+
+/* === GRID 2x2 === */
+.grid-2x2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 10px 0;
+}
+.grid-item {
+  background: var(--bg-box);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 20px 22px;
+  position: relative;
+}
+.grid-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: var(--hl);
+  color: #FFFFFF;
+  border-radius: 4px;
+  font-size: 17px;
+  font-weight: 800;
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+}
+.grid-title {
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--accent);
+}
+.grid-desc {
+  font-size: 16px;
+  color: var(--text-sec);
+  line-height: 1.55;
+}
+
+/* === NUMBERED LIST === */
+.num-list { margin: 10px 0; }
+.num-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 12px 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--accent-soft);
+  border-bottom: 1px solid var(--border);
+}
+.num-list-item:last-child { border-bottom: none; }
+.num-bullet {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: transparent;
+  border: 2px solid var(--hl);
+  color: var(--hl);
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+}
+
+/* === TWO COLUMN === */
+.two-col {
+  display: flex;
+  gap: 28px;
+  margin: 10px 0;
+}
+.two-col .col { flex: 1; }
+.col-title {
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--accent);
+}
+.col-text {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text-sec);
+}
+
+/* === COMPARISON LABEL === */
+.strength-label {
+  font-size: 26px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+  letter-spacing: 1px;
+}
+.strength-label.weak { color: var(--text-mute); }
+.strength-label.strong { color: var(--hl); }
+
+/* === TAG === */
+.tag {
+  display: inline-block;
+  background: var(--hl);
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 3px;
+  margin-right: 6px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.5px;
+}
+
+/* === DIVIDER === */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 14px 0;
+}
+
+/* === COVER VISUAL === */
+.cover-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 24px 0;
+  width: 100%;
+}
+
+.cover-desc {
+  font-size: 19px;
+  line-height: 1.8;
+  text-align: center;
+  color: var(--text-sec);
+  margin: 12px 0;
+  max-width: 540px;
+  align-self: center;
+}
+
+/* === FOOTER === */
+.slide-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: var(--text-mute);
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  letter-spacing: 0.5px;
+}
+
+.footnote {
+  font-size: 16px;
+  color: var(--text-sec);
+  line-height: 1.6;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+/* === Mobile Responsiveness === */
+@media (max-width: 800px) {
+  body { padding: 16px 8px; gap: 20px; }
+  .slide {
+    width: 100%;
+    max-width: var(--slide-w);
+    height: auto;
+    aspect-ratio: 3 / 4;
+    padding: 6%;
+  }
+}
+
+@media print {
+  body { background: none; gap: 0; padding: 0; }
+  .slide {
+    box-shadow: none;
+    page-break-after: always;
+    page-break-inside: avoid;
+    border-radius: 0;
+  }
+}
+
+:root {
+  --page-bg:#EDE7E0; --grid-line:rgba(0,0,0,.018); --shadow:rgba(0,0,0,.08);
+  --radial-warm:rgba(212,56,13,.03); --radial-ink:rgba(0,0,0,.02); --white:#FFFFFF;
+  --ease-out:cubic-bezier(.18,.7,.3,1);
+}
+html,body { overflow-x:clip; }
+body { padding-bottom:40px; }
+.deck { width:min(720px,100%); display:flex; flex-direction:column; gap:32px; container-type:inline-size; }
+.slide { width:100%; height:133.3333cqw; aspect-ratio:3/4; padding:7.7778cqw; overflow:clip; flex-shrink:0; }
+.slide-header { font-size:2.2222cqw; padding-bottom:2.5cqw; margin-bottom:4.4444cqw; }
+.slide-header .page-num { font-size:2.3611cqw; white-space:nowrap; }
+.slide-header .topic { min-width:0; }
+.section-label { font-size:2.5cqw; margin-bottom:1.6667cqw; gap:1.3889cqw; letter-spacing:.1389cqw; }
+.section-label::before { width:3.3333cqw; }
+h1,h2 { min-width:0; overflow-wrap:anywhere; font-style:normal; }
+.slide-title { font-size:5.2778cqw; line-height:1.35; margin-bottom:1.6cqw; letter-spacing:.07cqw; }
+.cover-title { font-size:8.8889cqw; margin:1.9444cqw 0; line-height:1.27; }
+.cover-title .hl { text-decoration:underline; text-decoration-color:var(--hl-soft); text-underline-offset:.14em; text-decoration-thickness:2px; }
+.content { min-height:0; flex:1; gap:2.7778cqw; overflow:visible; padding-bottom:3.3cqw; }
+.content > * { flex-shrink:0; }
+.center-content { justify-content:center; }
+.cover .content { align-items:center; text-align:center; }
+.body-text { font-size:2.7778cqw; line-height:1.75; }
+.quote-block { padding:3.8889cqw 3.8889cqw 3.3333cqw 5.5556cqw; margin:1.1111cqw 0; }
+.quote-block::before { font-size:10cqw; top:-.8333cqw; left:1.6667cqw; font-family:var(--font-title); }
+.quote-text { font-size:2.7778cqw; line-height:1.7; }
+.quote-attr { font-size:2.2222cqw; margin-top:1.6667cqw; }
+.vs-row { gap:1.9444cqw; margin:1.3889cqw 0; }
+.vs-box { min-width:0; padding:3.3333cqw 3.0556cqw; }
+.vs-title { font-size:2.7778cqw!important; margin-bottom:1.3889cqw!important; }
+.vs-desc { font-size:2.3611cqw!important; line-height:1.6; }
+.vs-divider { width:4.4cqw; font-size:2.5cqw; }
+.strength-label { font-size:3.2cqw; margin-bottom:.8333cqw; letter-spacing:.07cqw; }
+.stats-row { width:100%; gap:2.2222cqw; margin:1.9444cqw 0; }
+.stat-card { min-width:0; padding:3.3333cqw 1.9444cqw; }
+.stat-num { font-size:6.6667cqw; letter-spacing:-.1389cqw; }
+.stat-label { white-space:pre-line; font-size:2.2222cqw; margin-top:1.1111cqw; letter-spacing:.07cqw; }
+.callout,.callout-light { font-size:2.5cqw; line-height:1.65; padding:3.0556cqw 3.8889cqw; margin:1.1111cqw 0; }
+.callout-label { display:inline-block; font-size:2.2222cqw; padding:.5556cqw 1.6667cqw; margin-right:1.6667cqw; }
+.callout .callout-label { margin-bottom:.5556cqw; }
+.formula { font:500 3.5cqw/1.7 var(--font-mono); letter-spacing:-.1cqw; color:var(--hl); }
+.grid-2x2 { grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.2222cqw; margin:1.3889cqw 0; }
+.grid-item { padding:2.7778cqw 3.0556cqw; min-width:0; }
+.grid-num { width:4.4444cqw; height:4.4444cqw; font-size:2.3611cqw; margin-bottom:1.3889cqw; }
+.grid-title { font-size:2.6389cqw; margin-bottom:.8333cqw; line-height:1.5; }
+.grid-desc { font-size:2.3611cqw; line-height:1.6; }
+.num-list { margin:1.3889cqw 0; }
+.num-list-item { gap:2.2222cqw; padding:1.6667cqw 0; font-size:2.6389cqw; line-height:1.6; }
+.num-list-item > span:last-child { min-width:0; }
+.num-bullet { width:4.1667cqw; height:4.1667cqw; font-size:2.2222cqw; margin-top:.2778cqw; }
+.cover-visual { margin:3.3333cqw 0; }
+.cover-desc { font-size:2.7778cqw; line-height:1.8; margin:1.6667cqw 0; }
+.cover-visual svg { height:8.3333cqw; }
+.slide-footer { font-size:1.9444cqw; padding-top:2.5cqw; letter-spacing:.07cqw; justify-content:flex-end; }
+.slide-footer .brand { display:inline-flex; align-items:center; gap:1.1111cqw; white-space:nowrap; color:var(--text-sec); }
+.brand-logo { display:block; width:3.3333cqw; height:3.3333cqw; object-fit:cover; border-radius:50%; flex-shrink:0; }
+.footnote { margin-top:auto; padding-top:1.3889cqw; font-size:2.2222cqw; line-height:1.65; }
+.dense .content { gap:1.3889cqw; }
+.dense .quote-block { padding:2.7778cqw 3.8889cqw 2.7778cqw 5.5556cqw; margin:.5556cqw 0; }
+.dense .callout-light { padding:2.5cqw 3.8889cqw; }
+.dense .grid-2x2 { gap:1.6667cqw; margin:0; }
+.dense .grid-item { padding:1.9444cqw 2.5cqw; }
+.dense .grid-desc { font-size:2.2222cqw; }
+.dense .stats-row { margin:1.1111cqw 0; }
+.dense .stat-num { font-size:5.45cqw; }
+.dense .stat-card { padding:2.5cqw 1.3889cqw; }
+.dense .callout { margin-bottom:3.3333cqw; }
+.dense .num-list-item { padding:1.25cqw 0; }
+#toolbar { position:fixed; inset:auto 0 0; z-index:10; background:var(--bg-box); border-top:1px solid var(--border); padding:10px 16px; display:flex; justify-content:center; align-items:center; gap:12px; font:500 12px/1.4 var(--font-mono); }
+#toolbar button { appearance:none; border:1px solid var(--border-strong); border-radius:4px; background:var(--bg-box-2); color:var(--accent); font:600 12px/1.4 var(--font-body); padding:8px 12px; cursor:pointer; white-space:nowrap; }
+#toolbar button:hover:not(:disabled) { border-color:var(--hl); color:var(--hl); }
+#toolbar button:active:not(:disabled) { transform:translateY(1px); }
+#toolbar button:disabled { opacity:.42; cursor:default; }
+#toolbar :focus-visible { outline:2px solid var(--hl); outline-offset:3px; }
+#toolbar #current { min-width:5ch; text-align:center; color:var(--text-sec); }
+@media (max-width:800px) {
+  body { padding:16px 8px; gap:20px; }
+  .deck { gap:20px; }
+  .slide { padding:6cqw; }
+}
+@media (max-width:360px) { #toolbar { gap:6px; padding-inline:8px; } #toolbar button { padding:8px; } }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; animation:none!important; scroll-behavior:auto!important; } }
+@media print {
+  @page { size:7.5in 10in; margin:0; }
+  body { display:block; background:var(--bg); padding:0; print-color-adjust:exact; }
+  .deck { width:100%; max-width:none; display:block; }
+  .slide { width:100%; height:9.99in; padding:7.7778cqw; break-inside:avoid; break-after:page; box-shadow:none; border-radius:0; }
+  .slide:last-child { break-after:auto; }
+  #toolbar { display:none!important; }
+}
+</style></head><body><main class="deck" aria-label="AI搜索与浏览器研究报告"><div aria-label="第 1 页：AI搜索与AI浏览器入口之争" class="slide cover" id="slide-1">
+<div class="slide-header">
+<span class="topic">AI 行业研究</span>
+<span class="page-num">01<span class="total">/12</span></span>
+</div>
+<div class="content center-content"><h1 class="cover-title">AI搜索<br/>与AI浏览器<br/><span class="hl">入口之争</span></h1><div class="cover-visual">
+<svg fill="none" height="60" viewbox="0 0 624 60" width="100%">
+<line stroke="var(--border-strong)" stroke-width="1.5" x1="0" x2="240" y1="30" y2="30"></line>
+<polyline points="240,30 270,10 290,50 310,18 330,42 360,30 624,30" stroke="var(--accent)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></polyline>
+<circle cx="240" cy="30" fill="var(--hl)" r="4"></circle>
+<circle cx="360" cy="30" fill="var(--hl)" r="4"></circle>
+<line stroke="var(--hl)" stroke-width="2.5" x1="360" x2="624" y1="30" y2="30"></line>
+</svg>
+</div><p class="cover-desc">从“找到网页”到“获得答案”，<br/>从“访问网页”到“完成任务”。</p><div class="quote-block">
+<div class="quote-text">新的入口，不只要回答问题，<br/>还要在授权范围内交付结果。</div>
+
+</div></div>
+<div class="slide-footer"><span class="brand"><img alt="" class="brand-logo" src="data:image/webp;base64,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"/>产品老A</span></div>
+</div><div aria-label="第 2 页：两类产品，两种用户价值" class="slide" id="slide-2">
+<div class="slide-header">
+<span class="topic">行业全景 · 产品本质</span>
+<span class="page-num">02<span class="total">/12</span></span>
+</div>
+<div class="content"><h2 class="slide-title">两类产品，<br/>两种<span class="hl">用户价值</span></h2><p class="body-text">AI搜索与AI浏览器不是给旧产品加上聊天框，而是在接管原本由用户完成的认知和操作劳动。</p><div class="vs-row">
+<div class="vs-box">
+<div class="strength-label weak">SEARCH</div>
+<div class="vs-title">认知效率</div>
+<div class="vs-desc">理解复杂意图、整合来源、辅助判断；衡量答案质量与信息可信度。</div>
+</div>
+<div class="vs-divider">VS</div>
+<div class="vs-box">
+<div class="strength-label strong">BROWSER</div>
+<div class="vs-title">执行效率</div>
+<div class="vs-desc">理解网页上下文、跨页面操作；衡量成功率、省时与人工介入。</div>
+</div>
+</div><div class="quote-block">
+<div class="quote-text">AI搜索解决信息问题，AI浏览器解决信息与操作问题，Agent试图解决完整任务问题。</div>
+
+</div></div>
+<div class="slide-footer"><span class="brand"><img alt="" class="brand-logo" src="data:image/webp;base64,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"/>产品老A</span></div>
+</div><div aria-label="第 3 页：用户要的不是搜索，而是降低决策成本" class="slide dense" id="slide-3">
+<div class="slide-header">
+<span class="topic">用户需求 · 场景拆解</span>
+<span class="page-num">03<span class="total">/12</span></span>
+</div>
+<div class="content"><h2 class="slide-title">用户要的不是搜索，<br/>而是<span class="hl">降低决策成本</span></h2><div class="grid-2x2"><div class="grid-item">
+<div class="grid-num">01</div>
+<div class="grid-title">事实获取</div>
+<div class="grid-desc">价格、人物、政策时间。传统搜索已较成熟，AI增量相对有限。</div>
+</div><div class="grid-item">
+<div class="grid-num">02</div>
+<div class="grid-title">复杂理解</div>
+<div class="grid-desc">学习新领域、研究行业，建立框架并解释关系。</div>
+</div><div class="grid-item">
+<div class="grid-num">03</div>
+<div class="grid-title">比较与决策</div>
+<div class="grid-desc">结合预算、场景与约束，选择产品、供应商或技术方案。</div>
+</div><div class="grid-item">
+<div class="grid-num">04</div>
+<div class="grid-title">持续研究</div>
+<div class="grid-desc">追踪公司、竞品与政策，筛选变化并定期交付。</div>
+</div></div><div class="callout"><span class="callout-label">关键差异</span>搜索靠高价值问题被重新打开；浏览器要进入日常工作流。</div></div>
+<div class="slide-footer"><span class="brand"><img alt="" class="brand-logo" src="data:image/webp;base64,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"/>产品老A</span></div>
+</div><div aria-label="第 4 页：机会来自五个变化同时发生" class="slide" id="slide-4">
+<div class="slide-header">
+<span class="topic">时机判断 · 能力叠加</span>
+<span class="page-num">04<span class="total">/12</span></span>
+</div>
+<div class="content"><h2 class="slide-title">机会来自<span class="hl">五个变化</span><br/>同时发生</h2><div class="num-list"><div class="num-list-item">
+<span class="num-bullet">1</span>
+<span><strong>意图理解</strong>：从关键词匹配到自然语言与复杂条件。</span>
+</div><div class="num-list-item">
+<span class="num-bullet">2</span>
+<span><strong>推理与工具</strong>：规划、检索、执行，再检查结果。</span>
+</div><div class="num-list-item">
+<span class="num-bullet">3</span>
+<span><strong>多模态输入</strong>：图片、文件、语音和网页都可提供上下文。</span>
+</div><div class="num-list-item">
+<span class="num-bullet">4</span>
+<span><strong>浏览器上下文</strong>：理解用户正在看的页面和正在做的工作。</span>
+</div><div class="num-list-item">
+<span class="num-bullet">5</span>
+<span><strong>商业环境变化</strong>：AI答案改变点击路径，推动变现重设计。</span>
+</div></div><div class="callout">单独任何一项都不足以重构行业；能力与环境的叠加，才打开新产品空间。</div></div>
+<div class="slide-footer"><span class="brand"><img alt="" class="brand-logo" src="data:image/webp;base64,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"/>产品老A</span></div>
+</div><div aria-label="第 5 页：入口优势，也是迁移门槛" class="slide dense" id="slide-5">
+<div class="slide-header">
+<span class="topic">市场竞争 · 价值链位置</span>
+<span class="page-num">05<span class="total">/12</span></span>
+</div>
+<div class="content"><h2 class="slide-title">入口优势，<br/>也是<span class="hl">迁移门槛</span></h2><div class="grid-2x2"><div class="grid-item">
+<div class="grid-num">01</div>
+<div class="grid-title">既有搜索与分发</div>
+<div class="grid-desc">Google Search / Chrome、Copilot：索引、用户与广告／办公生态。</div>
+</div><div class="grid-item">
+<div class="grid-num">02</div>
+<div class="grid-title">AI原生搜索与助手</div>
+<div class="grid-desc">Perplexity、ChatGPT Search：研究体验、答案与工具生态。</div>
+</div><div class="grid-item">
+<div class="grid-num">03</div>
+<div class="grid-title">浏览器与Agent</div>
+<div class="grid-desc">Comet、Dia、Firefox：上下文、执行与隐私。</div>
+</div><div class="grid-item">
+<div class="grid-num">04</div>
+<div class="grid-title">搜索基础设施</div>
+<div class="grid-desc">Exa等：搜索、抓取与实时数据连接。</div>
+</div></div><div class="stats-row" style="width:100%;"><div class="stat-card">
+<div class="stat-num">69.63%</div>
+<div class="stat-label">Chrome 全球份额</div>
+</div><div class="stat-card">
+<div class="stat-num">16.24%</div>
+<div class="stat-label">Safari 全球份额</div>
+</div></div></div>
+<div class="slide-footer"><span class="brand"><img alt="" class="brand-logo" src="data:image/webp;base64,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"/>产品老A</span></div>
+</div><div aria-label="第 6 页：AI摘要，改变了点击链路" class="slide dense" id="slide-6">
+<div class="slide-header">
+<span class="topic">商业环境 · 点击行为</span>
+<span class="page-num">06<span class="total">/12</span></span>
+</div>
+<div class="content"><h2 class="slide-title">AI摘要，<br/>改变了<span class="hl">点击链路</span></h2><p class="body-text">在Google搜索样本中，AI摘要出现与否，对传统结果的点击比例存在明显差异。</p><div class="stats-row" style="width:100%;"><div class="stat-card">
+<div class="stat-num">8%</div>
+<div class="stat-label">有AI摘要时
+点击传统结果</div>
+</div><div class="stat-card">
+<div class="stat-num">15%</div>
+<div class="stat-label">无AI摘要时
+点击传统结果</div>
+</div><div class="stat-card">
+<div class="stat-num">1%</div>
+<div class="stat-label">直接点击
+摘要来源链接</div>
+</div></div><div class="quote-block">
+<div class="quote-text">内容网站流量减少，与搜索平台继续探索商业化，可能同时发生。</div>
+
+</div><div class="callout-light">这组比例不能被外推为所有搜索产品，更不能单凭它证明因果关系。</div></div>
+<div class="slide-footer"><span class="brand"><img alt="" class="brand-logo" src="data:image/webp;base64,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"/>产品老A</span></div>
+</div><div aria-label="第 7 页：用户为可验证回报付钱" class="slide dense" id="slide-7">
+<div class="slide-header">
+<span class="topic">付费意愿 · 价值估算</span>
+<span class="page-num">07<span class="total">/12</span></span>
+</div>
+<div class="content"><h2 class="slide-title">用户为<span class="hl">可验证回报</span><br/>付钱</h2><p class="body-text">不是AI有多聪明，而是能否在高频任务中稳定节省时间，并让结果价值超过产品价格。</p><div class="callout-light"><span class="formula">V = N × T × C × R</span><br/>任务频率 × 每次省时 × 时间价值 × 成功率</div><div class="stats-row" style="width:100%;"><div class="stat-card">
+<div class="stat-num">20</div>
+<div class="stat-label">每月工作天数</div>
+</div><div class="stat-card">
+<div class="stat-num">1h</div>
+<div class="stat-label">每天节省时间</div>
+</div><div class="stat-card">
+<div class="stat-num">100</div>
+<div class="stat-label">每小时价值／元</div>
+</div></div><div class="quote-block">
+<div class="quote-text">假设每月节省价值约2,000元、订阅费用200元，只有稳定交付，经济价值才清晰。</div>
+
+</div></div>
+<div class="slide-footer"><span class="brand"><img alt="" class="brand-logo" src="data:image/webp;base64,UklGRmgGAABXRUJQVlA4IFwGAADQIACdASpgAF4APjkWiUMiISEYfQ9IIAOEsgBkwAKl49y/Jn2gbG/Xf53+seXePf2SzovMA/S3pZeYr9p/2O96L0R/5HfF/QA8uP2Y5bv+QmVPfL/kzys7W/+R4IeDmlumRf+r/Leev53/5X+F+AX9QP+d/bvaZ9mvoZ/ql//16vRMIxaFlU7oUQGH1qy9swZ5P+UvSPpiGymlEZ95cy7XqT+CrM/1CyhMkl1U8s0svS4pQMLGWA/IjEd7F6kDAiKMVonmpFjt/DTm+qRDmZ06HBJycfXbWZWFW8GbgxDwxPtIav+rpJ72ALNKXIH7CIdSuWbibYh+ZlSltOgtjzT3NJrHB98knTeJzPI4rUAAAP7+3XhXYVnnIXFYOtsXe+HJAt6mu6aS7iPWJOJcTDbi9FN3F0GuUOw/HCgHv/fRTAtDXBrPcDmHAKrfbsN/ZB/QJTexgxuMFedPzB/k62wiiuQs0Bne+DmL4k438f6Q6mAqdEgFmrWNyj7fb43oGD2rrSQN+TEfoO+b100DuO0tVtsW3rOPCBZaKpkpoJx0sB97fcjw9kjE2Pnh0a5xfSyK19dRt9yqJqc+bhjmuoqHOufS/E3piRmHHGwlVpWkUaZbJh/iB+ucbySfPJvglX8c/ugJgPNkHk7U6HrYR/17E4BHTk/Teje3/gkuRTsgZ5s5jvcghTXnWM/zLtZ9xSuXi/a4yfYGmlGw+ihglPUyFya81hW/oEBxJGVDF6ooRucr72DxXgxMY9D++vjrzu13AtpwEGjxYqYaF+HK+QTgSMPtUMcwGySBpwARXrMSZGn+VB9LcvZekZPXBktFYHHsnD++51pgOrOPDTAGl4eY8PiAHeRgCMlQNIZkc7Wo8CkCrWwNLMfMCoJOBiGQ6UGIBw5VKolBuSFedgQgGG42Wo+ytqjhvHeJ9m7TNh1ze2ThZO/qemNvFpdZD5ag0cg/JV8ECs/qclX/TYUWjiDXQoMdIZ0GAeFo0CioCkboQyolowtgdkGZ/o9mFH86zKejZ/NRzI7Rt8U9Mo0G2VpBpZBlFYJFVucEtG+yBC2gwpvy/1DWK4JuKKlerWAVFDFAw3eHblXNG/itV45Vl3scFUS/JgSVTVoHrn7TtFe13USV6nefefFUVtrT0IsFN5QbI7z0qHXzy2MSg7HqIP57a6DmwhTpEgN9BK+5galRPrg11OQvuoFglBOZ+R7BFTghxKJUrO46D7LxLBnXck9Z/I06jOSCle1MXMxzanqjP/faNFm6Ru4syi8wyBLqahU09Rd2rz7ULkQ004mgpvR9ZCDrlQLlOAz3HNyQ3mUc1/7XX/A9i+CvB7ePYjDCx+b+5jDglSw4wrMTqAVNq/pWK/gK/7gVWyTInP3If2+yjHnZiTzt7X97SYA498NZBogCoD5d/++I39nfJsLO1i8fO1lED6ssklFRBtCJwvkTdPRG8jtPT/spq5+/Pm9eGBgh44AAEDcffYx5XyUeT8hLBZ9WD0a7bCWvdhbKYPe+3O5bWE5pYW7P/VPKTeRe09A5pQHNtV8learKc4aendL+3jJNbZwAQYQNViWZhkC4kV4nDUw8PI0wTljpWypHtPLo9JYRepua8j/4q+INy/8+6GNSOEYJgJL0654MeppR8q3jK15a7GmdwF5u+LLh/Jl6DLkmg+4tWXbZF1VjRnd1XvtTEoT8dkw1Zxi8zXPg94VMOUHlwWo3Wl0S5dsJ8V4uSiwKD9//wLv8GxMxsS6EWZqQ3lbHNt9FRfrP/sJEP/44t8j+Fog7pxdbNI50XRUG56O2Qzb9EiFvxgs6dAeOEwQwY23VEMQOosjTfUSV7mvu6b6JX/pV8+v9KTPgfY1F6O3lud1P9wzJMQ//wLtt9iDlMuEzhcFb6R15oDvjj+WwFRFOKghuKGAuLnwK4CIinoE3pkDPpe9612WO2zxM+OfXMofPyIQvEGr6/BxaYPrHyB0NVqu+7TfHFRbnLIa+7VSedxBc6lYGcrB9T5yjU+SU/PhxlSTaAy312j+/z7hnzKNoym8tlep+syDvoAL4blTxicSigGPCmfK22TCjmp7GHpQuOvJkn3xvsihVGgA38FVT63sllnJZ8xGhqBbebrOVI/z4y1ooEvJbnAKMdgn/chrrUKCyKU4fZ40ujHPRJnR8CSEAAAAAAA=="/>产品老A</span></div>
+</div><div aria-label="第 8 页：六种模式，六条价值链路" class="slide dense" id="slide-8">
+<div class="slide-header">
+<span class="topic">商业模式 · 付费主体</span>
+<span class="page-num">08<span class="total">/12</span></span>
+</div>
+<div class="content"><h2 class="slide-title">六种模式，<br/>六条<span class="hl">价值链路</span></h2><div class="num-list"><div class="num-list-item">
+<span class="num-bullet">1</span>
+<span><strong>广告</strong>：广告主支付，围绕搜索、推荐与商业意图。</span>
+</div><div class="num-list-item">
+<span class="num-bullet">2</span>
+<span><strong>个人订阅</strong>：用户为研究质量、更高额度与自动化付费。</span>
+</div><div class="num-list-item">
+<span class="num-bullet">3</span>
+<span><strong>企业SaaS</strong>：企业按席位、团队或业务成果付费。</span>
+</div><div class="num-list-item">
+<span class="num-bullet">4</span>
+<span><strong>API</strong>：开发者与企业按调用、Token或任务付费。</span>
+</div><div class="num-list-item">
+<span class="num-bullet">5</span>
+<span><strong>交易佣金</strong>：商家与服务商通过成交、导购佣金支付。</span>
+</div><div class="num-list-item">
+<span class="num-bullet">6</span>
+<span><strong>数据与服务</strong>：专业机构为授权数据与行业信息付费。</span>
+</div></div><div class="callout">模式不是先选出来的，而是由用户价值、成本结构与生态位置共同决定。</div></div>
+<div class="slide-footer"><span class="brand"><img alt="" class="brand-logo" src="data:image/webp;base64,UklGRmgGAABXRUJQVlA4IFwGAADQIACdASpgAF4APjkWiUMiISEYfQ9IIAOEsgBkwAKl49y/Jn2gbG/Xf53+seXePf2SzovMA/S3pZeYr9p/2O96L0R/5HfF/QA8uP2Y5bv+QmVPfL/kzys7W/+R4IeDmlumRf+r/Leev53/5X+F+AX9QP+d/bvaZ9mvoZ/ql//16vRMIxaFlU7oUQGH1qy9swZ5P+UvSPpiGymlEZ95cy7XqT+CrM/1CyhMkl1U8s0svS4pQMLGWA/IjEd7F6kDAiKMVonmpFjt/DTm+qRDmZ06HBJycfXbWZWFW8GbgxDwxPtIav+rpJ72ALNKXIH7CIdSuWbibYh+ZlSltOgtjzT3NJrHB98knTeJzPI4rUAAAP7+3XhXYVnnIXFYOtsXe+HJAt6mu6aS7iPWJOJcTDbi9FN3F0GuUOw/HCgHv/fRTAtDXBrPcDmHAKrfbsN/ZB/QJTexgxuMFedPzB/k62wiiuQs0Bne+DmL4k438f6Q6mAqdEgFmrWNyj7fb43oGD2rrSQN+TEfoO+b100DuO0tVtsW3rOPCBZaKpkpoJx0sB97fcjw9kjE2Pnh0a5xfSyK19dRt9yqJqc+bhjmuoqHOufS/E3piRmHHGwlVpWkUaZbJh/iB+ucbySfPJvglX8c/ugJgPNkHk7U6HrYR/17E4BHTk/Teje3/gkuRTsgZ5s5jvcghTXnWM/zLtZ9xSuXi/a4yfYGmlGw+ihglPUyFya81hW/oEBxJGVDF6ooRucr72DxXgxMY9D++vjrzu13AtpwEGjxYqYaF+HK+QTgSMPtUMcwGySBpwARXrMSZGn+VB9LcvZekZPXBktFYHHsnD++51pgOrOPDTAGl4eY8PiAHeRgCMlQNIZkc7Wo8CkCrWwNLMfMCoJOBiGQ6UGIBw5VKolBuSFedgQgGG42Wo+ytqjhvHeJ9m7TNh1ze2ThZO/qemNvFpdZD5ag0cg/JV8ECs/qclX/TYUWjiDXQoMdIZ0GAeFo0CioCkboQyolowtgdkGZ/o9mFH86zKejZ/NRzI7Rt8U9Mo0G2VpBpZBlFYJFVucEtG+yBC2gwpvy/1DWK4JuKKlerWAVFDFAw3eHblXNG/itV45Vl3scFUS/JgSVTVoHrn7TtFe13USV6nefefFUVtrT0IsFN5QbI7z0qHXzy2MSg7HqIP57a6DmwhTpEgN9BK+5galRPrg11OQvuoFglBOZ+R7BFTghxKJUrO46D7LxLBnXck9Z/I06jOSCle1MXMxzanqjP/faNFm6Ru4syi8wyBLqahU09Rd2rz7ULkQ004mgpvR9ZCDrlQLlOAz3HNyQ3mUc1/7XX/A9i+CvB7ePYjDCx+b+5jDglSw4wrMTqAVNq/pWK/gK/7gVWyTInP3If2+yjHnZiTzt7X97SYA498NZBogCoD5d/++I39nfJsLO1i8fO1lED6ssklFRBtCJwvkTdPRG8jtPT/spq5+/Pm9eGBgh44AAEDcffYx5XyUeT8hLBZ9WD0a7bCWvdhbKYPe+3O5bWE5pYW7P/VPKTeRe09A5pQHNtV8learKc4aendL+3jJNbZwAQYQNViWZhkC4kV4nDUw8PI0wTljpWypHtPLo9JYRepua8j/4q+INy/8+6GNSOEYJgJL0654MeppR8q3jK15a7GmdwF5u+LLh/Jl6DLkmg+4tWXbZF1VjRnd1XvtTEoT8dkw1Zxi8zXPg94VMOUHlwWo3Wl0S5dsJ8V4uSiwKD9//wLv8GxMxsS6EWZqQ3lbHNt9FRfrP/sJEP/44t8j+Fog7pxdbNI50XRUG56O2Qzb9EiFvxgs6dAeOEwQwY23VEMQOosjTfUSV7mvu6b6JX/pV8+v9KTPgfY1F6O3lud1P9wzJMQ//wLtt9iDlMuEzhcFb6R15oDvjj+WwFRFOKghuKGAuLnwK4CIinoE3pkDPpe9612WO2zxM+OfXMofPyIQvEGr6/BxaYPrHyB0NVqu+7TfHFRbnLIa+7VSedxBc6lYGcrB9T5yjU+SU/PhxlSTaAy312j+/z7hnzKNoym8tlep+syDvoAL4blTxicSigGPCmfK22TCjmp7GHpQuOvJkn3xvsihVGgA38FVT63sllnJZ8xGhqBbebrOVI/z4y1ooEvJbnAKMdgn/chrrUKCyKU4fZ40ujHPRJnR8CSEAAAAAAA=="/>产品老A</span></div>
+</div><div aria-label="第 9 页：能力提升10倍，入口走向持续任务" class="slide dense" id="slide-9">
+<div class="slide-header">
+<span class="topic">能力推演 · 产品演化</span>
+<span class="page-num">09<span class="total">/12</span></span>
+</div>
+<div class="content"><h2 class="slide-title">能力提升10倍，<br/>入口走向<span class="hl">持续任务</span></h2><div class="grid-2x2"><div class="grid-item">
+<div class="grid-num">01</div>
+<div class="grid-title">主动查询 → 持续感知</div>
+<div class="grid-desc">用户定义目标，AI持续追踪变化并主动提醒。</div>
+</div><div class="grid-item">
+<div class="grid-num">02</div>
+<div class="grid-title">浏览网页 → 执行任务</div>
+<div class="grid-desc">跨网站搜集信息、填写表单和整理结果。</div>
+</div><div class="grid-item">
+<div class="grid-num">03</div>
+<div class="grid-title">给人看 → 给Agent调用</div>
+<div class="grid-desc">结构化数据、接口、身份与权限机制变得更重要。</div>
+</div><div class="grid-item">
+<div class="grid-num">04</div>
+<div class="grid-title">获取信息 → 判断责任</div>
+<div class="grid-desc">人定义目标、授权关键步骤并承担决策责任。</div>
+</div></div><div class="callout">“10倍”是综合能力的情景假设，不等于所有任务成功率都提升10倍。</div></div>
+<div class="slide-footer"><span class="brand"><img alt="" class="brand-logo" src="data:image/webp;base64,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"/>产品老A</span></div>
+</div><div aria-label="第 10 页：模型之外，才有长期壁垒" class="slide" id="slide-10">
+<div class="slide-header">
+<span class="topic">行业壁垒 · 长期竞争</span>
+<span class="page-num">10<span class="total">/12</span></span>
+</div>
+<div class="content"><h2 class="slide-title">模型之外，<br/>才有<span class="hl">长期壁垒</span></h2><div class="num-list"><div class="num-list-item">
+<span class="num-bullet">1</span>
+<span><strong>数据</strong>：高质量、实时、独特，并有清晰授权。</span>
+</div><div class="num-list-item">
+<span class="num-bullet">2</span>
+<span><strong>上下文</strong>：真正理解用户、项目与历史决策。</span>
+</div><div class="num-list-item">
+<span class="num-bullet">3</span>
+<span><strong>工作流</strong>：连接高频业务，形成真实切换成本。</span>
+</div><div class="num-list-item">
+<span class="num-bullet">4</span>
+<span><strong>信任</strong>：答案可追溯，操作可控，失败可补救。</span>
+</div><div class="num-list-item">
+<span class="num-bullet">5</span>
+<span><strong>生态</strong>：低成本、高可靠地连接真实服务。</span>
+</div></div><div class="quote-block">
+<div class="quote-text">长期问题不是能否回答一次，而是用户是否愿意反复把真实任务交给它。</div>
+
+</div></div>
+<div class="slide-footer"><span class="brand"><img alt="" class="brand-logo" src="data:image/webp;base64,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"/>产品老A</span></div>
+</div><div aria-label="第 11 页：小团队，先验证窄场景" class="slide" id="slide-11">
+<div class="slide-header">
+<span class="topic">创业机会 · 切入方向</span>
+<span class="page-num">11<span class="total">/12</span></span>
+</div>
+<div class="content"><h2 class="slide-title">小团队，<br/>先验证<span class="hl">窄场景</span></h2><div class="num-list"><div class="num-list-item">
+<span class="num-bullet">1</span>
+<span><strong>第一梯队</strong>：垂直研究Agent、专业工作流浏览器Agent。目标清楚、省时可量化。</span>
+</div><div class="num-list-item">
+<span class="num-bullet">2</span>
+<span><strong>第二梯队</strong>：搜索基础设施、AI搜索可见性服务。需要验证门槛与市场规模。</span>
+</div><div class="num-list-item">
+<span class="num-bullet">3</span>
+<span><strong>第三梯队</strong>：通用知识管理、通用购物助手。面临平台整合与交易生态竞争。</span>
+</div></div></div>
+<div class="slide-footer"><span class="brand"><img alt="" class="brand-logo" src="data:image/webp;base64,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"/>产品老A</span></div>
+</div><div aria-label="第 12 页：先把任务做对，再谈成为入口" class="slide dense" id="slide-12">
+<div class="slide-header">
+<span class="topic">风险与结论 · 落地边界</span>
+<span class="page-num">12<span class="total">/12</span></span>
+</div>
+<div class="content center-content"><h2 class="slide-title">先把任务<span class="hl">做对</span>，<br/>再谈成为入口</h2><div class="callout"><span class="callout-label">可信性</span>答案可靠、执行可验证；隔离网页中的不可信指令。</div><div class="callout-light"><strong>安全与供给</strong>：保护隐私与权限，关键步骤需确认；关注内容供给与授权。</div><div class="callout-light"><strong>经济性</strong>：长链路搜索、推理和操作的成本，要与用户付费匹配。</div><div class="quote-block">
+<div class="quote-text">用一个真实任务，同时验证质量、成功率、省时、人工介入和单次成本。</div>
+
+</div></div>
+<div class="slide-footer"><span class="brand"><img alt="" class="brand-logo" src="data:image/webp;base64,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"/>产品老A</span></div>
+</div></main></body></html>
