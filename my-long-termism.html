@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="我的长期主义：写给十年后的自己。粗纤维纸纹与复古信函版式，完整保留原文。">
+  <title>我的长期主义：写给十年后的自己 · 复古信函版</title>
+  <style>
+    :root {
+      --ink: #433628;
+      --muted: #7b6851;
+      --rust: #854c37;
+      --paper: #e9dfcb;
+      --envelope: #554734;
+      --rule: #9b795641;
+      --serif: "Songti SC", "Noto Serif CJK SC", "STSong", "SimSun", serif;
+      --kai: "Kaiti SC", "STKaiti", "KaiTi", var(--serif);
+      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.76' numOctaves='4' seed='12' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='.42'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.72'/%3E%3C/svg%3E");
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 36px 22px 50px;
+      color: var(--ink);
+      background: #6b5b45;
+      background-image: var(--grain), radial-gradient(ellipse at top, #827158, #574934 80%);
+      background-blend-mode: multiply, normal;
+      font-family: var(--serif);
+      -webkit-font-smoothing: antialiased;
+    }
+    .letter { width: 100%; max-width: 870px; margin: 0 auto; filter: drop-shadow(0 10px 18px #1e160e38); }
+    .paper {
+      position: relative;
+      z-index: 2;
+      padding: 0 84px 49px;
+      background-color: var(--paper);
+      background-image: var(--grain), radial-gradient(ellipse at 10% 0, #f6eedc80, transparent 50%), linear-gradient(90deg, #b5a07813, transparent 16%, transparent 84%, #b5a07818);
+      background-blend-mode: multiply, normal, normal;
+    }
+    .facade { display: block; width: calc(100% + 168px); height: auto; margin: 0 -84px; color: #75674d; opacity: .74; }
+    header { padding: 43px 0 39px; text-align: center; }
+    .kicker { color: var(--rust); font-size: 12px; font-weight: 600; line-height: 1.9; letter-spacing: .24em; }
+    .english { display: block; margin-top: 5px; font-family: Georgia, "Times New Roman", serif; font-size: 9px; font-weight: 400; letter-spacing: .15em; }
+    .dedication { margin: 34px 0 19px; font-family: var(--kai); font-size: 19px; letter-spacing: .3em; }
+    h1 { margin: 0; font-size: 39px; font-weight: 600; line-height: 1.65; letter-spacing: .1em; text-wrap: balance; }
+    h1 span { display: block; margin-top: 15px; font-family: var(--kai); font-size: 23px; font-weight: 400; letter-spacing: .11em; }
+    .title-rule { display: block; width: 46px; height: 1px; margin: 29px auto 0; background: var(--rust); opacity: .55; }
+    p, li { font-size: 18px; line-height: 2; overflow-wrap: break-word; }
+    p { margin: 0 0 22px; text-align: justify; text-indent: 2em; }
+    strong { font-weight: 700; }
+    .opening { font-family: var(--kai); font-size: 21px; line-height: 1.9; text-align: center; text-indent: 0; margin: 3px 12px 33px; }
+    section { margin-top: 51px; }
+    h2 { margin: 0 0 30px; color: var(--rust); font-family: var(--kai); font-size: 25px; font-weight: 500; line-height: 1.7; text-align: center; text-wrap: balance; }
+    h2::before, h2::after { content: "/"; display: inline; margin: 0 11px; font-family: Georgia, serif; color: #9b7250; font-size: 16px; vertical-align: 2px; }
+    h3 { margin: 30px 0 15px; color: var(--rust); font-size: 19px; font-weight: 600; line-height: 1.8; }
+    ul { margin: 27px 0; padding: 0 0 0 25px; list-style-type: circle; }
+    li { margin-bottom: 13px; padding-left: 5px; }
+    li:last-child { margin-bottom: 0; }
+    li::marker { color: var(--rust); }
+    blockquote { margin: 32px 12px; padding: 23px 8px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    blockquote p { margin: 0; color: var(--rust); font-family: var(--kai); font-size: 23px; line-height: 1.85; font-weight: 500; text-align: center; text-indent: 0; }
+    .definition { margin: 28px 0; padding: 21px 0 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .definition p { text-indent: 0; }
+    .definition strong { color: var(--rust); }
+    .closing { margin-top: 29px; padding-top: 25px; border-top: 1px solid var(--rule); }
+    .closing p { font-family: var(--kai); font-size: 21px; }
+    .closing p:last-child { margin-bottom: 0; }
+    .writing { display: block; width: 185px; height: auto; margin: 38px auto 0; color: #716044; }
+    .tear {
+      position: relative;
+      z-index: 3;
+      height: 184px;
+      margin: -1px 0 -184px;
+      background: var(--grain), var(--paper);
+      background-blend-mode: multiply;
+      clip-path: polygon(0 0, 100% 0, 100% 3%, 98% 5%, 97% 8%, 95% 9%, 93% 13%, 91% 15%, 90% 18%, 88% 19%, 86% 23%, 84% 24%, 82% 28%, 80% 31%, 78% 33%, 76% 37%, 74% 40%, 72% 42%, 71% 46%, 69% 47%, 67% 52%, 65% 54%, 63% 58%, 61% 61%, 59% 65%, 57% 70%, 55% 72%, 53% 78%, 51% 80%, 50% 85%, 48% 83%, 47% 79%, 45% 77%, 43% 73%, 41% 71%, 39% 67%, 37% 65%, 35% 60%, 33% 58%, 31% 54%, 29% 51%, 27% 47%, 25% 43%, 23% 41%, 21% 37%, 19% 34%, 17% 29%, 15% 27%, 13% 22%, 11% 20%, 9% 15%, 7% 13%, 5% 8%, 3% 6%, 1% 3%);
+    }
+    .envelope {
+      position: relative;
+      min-height: 348px;
+      overflow: hidden;
+      background-color: var(--envelope);
+      background-image: var(--grain), radial-gradient(ellipse at 50% 85%, #69594160, transparent 65%);
+      background-blend-mode: multiply, normal;
+    }
+    .folds { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .85; pointer-events: none; }
+    .wax {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 82px;
+      height: 79px;
+      margin: 133px auto 0;
+      border: 3px solid #8f7a51;
+      border-radius: 46% 52% 48% 53%;
+      background-color: #493d29;
+      background-image: var(--grain), radial-gradient(ellipse at 32% 26%, #8b765650, transparent 68%);
+      background-blend-mode: multiply, normal;
+      box-shadow: 1px 3px 0 #2d251b, 0 5px 9px #1f180d6b, inset 0 0 0 3px #3a3021, inset 0 0 0 4px #a48a5866;
+      transform: rotate(-9deg);
+    }
+    .wax span { color: #b29b6b; font-family: var(--kai); font-size: 23px; letter-spacing: .14em; text-shadow: 0 1px 0 #21190f; }
+    footer { position: relative; z-index: 2; margin: 33px 25px 0; text-align: center; color: #e6d6b7; }
+    .footer-title { font-family: var(--kai); font-size: 18px; letter-spacing: .12em; line-height: 1.7; }
+    .footer-note { margin-top: 9px; font-family: Georgia, "Times New Roman", serif; font-size: 10px; letter-spacing: .14em; line-height: 1.6; color: #c9b695; }
+    ::selection { background: #b89d7370; color: #2e251a; }
+    @media (max-width: 900px) {
+      body { padding: 18px 14px 30px; }
+      .paper { padding-right: 55px; padding-left: 55px; }
+      .facade { width: calc(100% + 110px); margin-right: -55px; margin-left: -55px; }
+    }
+    @media (max-width: 600px) {
+      body { padding: 10px 8px 20px; }
+      .paper { padding: 0 25px 35px; }
+      .facade { width: calc(100% + 50px); margin: 0 -25px; }
+      header { padding: 29px 0 32px; }
+      .kicker { font-size: 11px; letter-spacing: .15em; }
+      .english { font-size: 8px; letter-spacing: .09em; }
+      .dedication { margin: 27px 0 16px; font-size: 17px; }
+      h1 { font-size: 30px; letter-spacing: .07em; }
+      h1 span { margin-top: 15px; font-size: 20px; letter-spacing: .07em; }
+      .title-rule { margin-top: 22px; }
+      p, li { font-size: 17px; line-height: 1.95; }
+      p { margin-bottom: 20px; }
+      .opening { margin: 0 2px 28px; font-size: 19px; }
+      section { margin-top: 40px; }
+      h2 { font-size: 22px; margin-bottom: 23px; }
+      h2::before, h2::after { margin: 0 6px; font-size: 13px; }
+      h3 { font-size: 18px; }
+      ul { padding-left: 22px; }
+      blockquote { margin: 27px 3px; padding: 20px 3px; }
+      blockquote p { font-size: 21px; }
+      .closing p { font-size: 19px; }
+      .writing { width: 150px; margin-top: 28px; }
+      .tear { height: 118px; margin-bottom: -118px; }
+      .envelope { min-height: 270px; }
+      .wax { width: 68px; height: 65px; margin-top: 89px; border-width: 2px; }
+      .wax span { font-size: 21px; }
+      footer { margin-top: 28px; }
+      .footer-title { font-size: 17px; }
+      .footer-note { font-size: 8px; letter-spacing: .08em; }
+    }
+    @media print {
+      @page { margin: 18mm; }
+      body { padding: 0; background: #fff; }
+      .letter { max-width: none; filter: none; }
+      .paper { padding: 0; background: none; }
+      .facade { width: 100%; margin: 0; max-height: 100px; }
+      header { padding: 20px 0; }
+      .dedication { margin-top: 15px; }
+      h1 { font-size: 27px; }
+      section { margin-top: 27px; }
+      h2 { font-size: 19px; }
+      h3 { font-size: 12pt; }
+      p, li { font-size: 11pt; line-height: 1.8; orphans: 3; widows: 3; }
+      h2, h3 { break-after: avoid; }
+      blockquote, .definition { break-inside: avoid; }
+      blockquote p, .closing p { font-size: 12pt; line-height: 1.8; }
+      .writing { width: 110px; }
+      .tear, .folds, .wax { display: none; }
+      .envelope { min-height: 0; overflow: visible; background: none; }
+      footer { margin-top: 20px; color: var(--ink); }
+      .footer-note { color: var(--muted); }
+    }
+  </style>
+</head>
+<body>
+  <main class="letter">
+    <div class="paper">
+      <svg class="facade" viewBox="0 0 900 214" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M0 189H900M0 197H900M0 206H900M0 31H900M0 39H900M0 45H900M0 61H900"/>
+        <path d="M34 28H859L866 33H28ZM40 45V185M52 47V184M51 184H846M842 47V184M857 46V189M45 49H52M842 49H851"/>
+        <path d="M70 57H486V179H70ZM78 65H478V170H78M93 72H463V160H93M274 73V159M281 73V159M93 116H464M93 121H464"/>
+        <path d="M116 86H120V109H116ZM124 83H130V109H124ZM136 87H139V109H136ZM143 82H151V109H143ZM156 86H161V109H156ZM167 81L175 82L172 109L164 108ZM183 91H205V107H183ZM188 86H210V90H188"/>
+        <path d="M310 82H317V109H310ZM323 86H326V109H323ZM331 80H339V109H331ZM346 85H350V109H346ZM356 83L364 81L371 109L363 111ZM381 93H420V99H381ZM376 101H424V107H376"/>
+        <path d="M113 135H148V141H113ZM118 144H153V151H118ZM163 130H167V153H163ZM173 132H180V153H173ZM187 128H193V153H187ZM203 131L211 130L215 153L208 154M319 135H356V141H319ZM313 145H351V152H313ZM370 133H376V154H370ZM382 129H390V154H382ZM398 132H403V154H398ZM411 130L419 129L423 152L415 153"/>
+        <path d="M512 57H538V179H512ZM518 65H532V169H518M516 174H535M520 71H531M520 87H531M520 108H531M520 131H531M520 153H531"/>
+        <path d="M565 181V95C565 55 611 46 648 46C688 46 731 55 731 95V181ZM575 178V96C575 63 613 56 648 56C684 56 721 63 721 96V178ZM577 178H720M648 61V176M577 101H720M577 108H719"/>
+        <path d="M587 115H638V168H587ZM658 115H709V168H658M593 122H632V160H593ZM664 122H703V160H664M644 127V143M652 127V143M603 102L615 75M625 102L634 60M669 101L660 60M693 102L681 74"/>
+        <path d="M555 181H741V188H555ZM550 188H746V194H550M759 62H827V171H759ZM767 70H819V162H767M793 71V161M768 113H819M771 168H823"/>
+        <path d="M65 27L67 23M491 29L494 24M543 30L546 25M853 29L855 24M80 56L88 58M221 57L230 55M375 58L381 59M449 175L454 173M594 184L604 183M714 187L721 185M790 59L796 57" opacity=".55"/>
+        <path d="M17 176C20 151 23 129 18 101M19 149C4 150 8 138 19 140M20 130C31 127 37 135 22 139M19 112C5 113 8 103 19 106M878 177C875 154 880 140 878 115M878 155C866 152 864 141 879 146M879 138C891 132 895 143 879 146" opacity=".6"/>
+      </svg>
+      <article aria-labelledby="article-title">
+        <header>
+          <div class="kicker">写给未来 · 十年之约<span class="english">A LETTER TO MY FUTURE SELF</span></div>
+          <div class="dedication" aria-hidden="true">诚寄</div>
+          <h1 id="article-title">我的长期主义：<span>写给十年后的自己</span></h1>
+          <span class="title-rule" aria-hidden="true"></span>
+        </header>
+        <div class="intro">
+          <p class="opening">最近一直在思考一个问题：未来五年、十年，我究竟应该把时间花在哪里？</p>
+          <p>工作9年，经历过不同的行业、公司和业务，也参与过一些从0到1的产品。但越往后走，越觉得一个人真正需要思考的，可能不是下一份工作去哪里，而是自己究竟想做什么，以及愿意为此投入多长时间。</p>
+          <p>我们总是在寻找机会，寻找更好的平台、更有前景的行业、更有成长性的岗位。但这些东西终究属于外部环境，可能随着组织调整、行业周期和技术变革而发生变化。</p>
+          <p><strong>真正能够留在自己身上的，是长期积累下来的能力、认知和创造价值的方式。</strong></p>
+          <p>这可能就是我理解的长期主义。</p>
+        </div>
+
+        <section aria-labelledby="section-1">
+          <h2 id="section-1">一、找到值得长期投入的事情</h2>
+          <p>怎么找到自己真正喜欢做，并且能够长期做成事业的事情？</p>
+          <p>我越来越觉得，这个问题不能单纯依靠思考来回答。</p>
+          <p>不要试图通过思考，直接找到自己一辈子最喜欢做的事情。应该通过持续行动，逐渐发现自己愿意为哪件事投入十年甚至更长时间。</p>
+          <p>这里其实有三个不同的问题：</p>
+          <ul>
+            <li><strong>喜欢做什么？</strong>这是兴趣，做这件事本身能否带来满足感。</li>
+            <li><strong>擅长做什么？</strong>这是能力，能否在这个领域建立自己的比较优势。</li>
+            <li><strong>值得长期做什么？</strong>这是事业，是否具有长期价值、成长空间和商业回报。</li>
+          </ul>
+          <p>三者有交集，但并不天然重合。</p>
+          <p>有些事情喜欢，却不擅长；有些事情擅长，却不喜欢；还有些事情喜欢也擅长，但市场并不愿意为它付费。</p>
+          <p><strong>真正值得长期投入的事情，是这三个维度逐渐重合的地方。</strong></p>
+          <p>我也开始意识到，兴趣并不只是那些让自己感到轻松和愉悦的事情。</p>
+          <p>喜欢创业，不代表喜欢承担经营压力；喜欢研究AI，不代表喜欢长期面对科研的不确定性；喜欢写作，不代表喜欢持续输出和接受批评；喜欢做产品，也不代表喜欢处理复杂的组织协作。</p>
+          <p>判断一件事是否值得长期做，不仅要看自己享受它的哪些部分，还要看是否愿意接受它所附带的那些不那么愉快的部分。</p>
+          <blockquote><p>真正的长期热爱，不是没有痛苦，而是认为这份痛苦值得。</p></blockquote>
+          <p>与其问自己喜欢什么，不如回顾过去十年：什么事情会让我主动产生好奇？什么事情让我持续探索？什么事情带来过强烈的成就感？即使没有短期回报，我依然愿意做什么？</p>
+          <p>人的长期兴趣，往往隐藏在反复出现的行为模式里。</p>
+        </section>
+
+        <section aria-labelledby="section-2">
+          <h2 id="section-2">二、未来十年，修炼一两项核心能力</h2>
+          <p>找到方向之后，更重要的是持续积累。</p>
+          <p>我不太认同把时间平均分配到各种能力上，也不认为一个人需要成为一个面面俱到的人。</p>
+          <p><strong>长板一定要足够长，而不是不断补齐短板。</strong></p>
+          <p>尤其是在AI快速发展的今天，很多过去需要长期训练才能掌握的技能，正在被AI快速覆盖。</p>
+          <p>如果只是不断学习那些AI也能够轻易完成的事情，很难建立真正的竞争优势。</p>
+          <p>我更愿意把未来五到十年的时间，用来修炼一到两项能够持续产生人生复利的能力。</p>
+          <p>这里有一个初步的思考：未来五年，我希望重点修炼的是「<strong>机会创造能力</strong>」（Opportunity Creation）。</p>
+          <p>它不是简单地发现机会，而是发现机会，并且让机会变成现实的能力。</p>
+          <p>我理解它至少包含四个部分：</p>
+          <h3>第一，趋势发现。</h3>
+          <p>能够比别人更早发现变化和机会。理解技术演进、用户需求和产业结构的变化，从变化中找到尚未被充分满足的需求。</p>
+          <h3>第二，机会判断。</h3>
+          <p>不是所有趋势都值得投入。能够判断哪些机会是真实的，哪些只是短期热点；哪些问题具有商业价值，哪些需求只是看起来很热闹。</p>
+          <h3>第三，表达与说服。</h3>
+          <p>能够把自己的判断清楚地表达出来，让别人理解并相信。</p>
+          <p>无论是让投资人理解一个产品为什么值得投资，让客户相信一个方案能够解决业务问题，还是让团队理解为什么要做一件事，本质上都是把自己的认知转化为别人的认知。</p>
+          <h3>第四，资源整合与价值创造。</h3>
+          <p>能够调动资源、组织协作，把一个想法变成真实的产品、业务或商业成果。</p>
+          <p><strong>从发现机会，到判断机会，再到说服别人、组织资源，最终把机会变成现实。</strong></p>
+          <p>这是一种跨越技术、产品和商业的综合能力。</p>
+        </section>
+
+        <section aria-labelledby="section-3">
+          <h2 id="section-3">三、让能力产生复利</h2>
+          <p>能力不会因为想清楚了就自然增长，需要刻意练习，更需要真实的实践。</p>
+          <p>围绕机会创造能力，我给自己设定了几个具体的方向。</p>
+          <h3>1. 建立行业观察系统。</h3>
+          <p>每周研究一个行业、一款新产品或者一种商业模式。</p>
+          <p>不只是了解它是什么，还要持续追问：</p>
+          <p>它解决了谁的什么问题？为什么这个问题现在才出现机会？用户为什么愿意付费？它的商业模式是什么？如果AI能力再提升十倍，这个行业会发生什么变化？</p>
+          <p>长期坚持下来，希望能够形成一套自己的行业认知和机会判断体系。</p>
+          <h3>2. 刻意练习表达与叙事能力。</h3>
+          <p>持续写作、公开表达、做分享、录制视频。</p>
+          <p>真正值得训练的，不只是舞台上的演讲技巧，而是把复杂问题讲清楚、把商业机会讲明白、让别人理解并认同自己的判断。</p>
+          <p>写作的价值也不只是输出观点，更重要的是逼迫自己思考，把模糊的认知变成清晰的表达。</p>
+          <h3>3. 尽可能接近真实交易。</h3>
+          <p>纸上得来终觉浅，绝知此事要躬行。</p>
+          <p>研究用户，不等于理解用户；用户说喜欢，不代表愿意付费；客户说有需求，也不代表愿意购买。</p>
+          <p><strong>只有真正接触市场、客户和付费决策，才能检验自己的判断。</strong></p>
+          <p>尝试做一次产品销售、商业合作，或者独立运营一个小项目，让自己从研究机会走向创造机会。</p>
+          <h3>4. 每年完成一个从0到1的项目。</h3>
+          <p>不一定要创业，也不一定要辞职。</p>
+          <p>可以做一个AI工具，获得第一批付费用户；运营一个有稳定读者的内容账号；为一家真实企业解决业务问题；或者在一个细分市场完成一次商业验证。</p>
+          <p>重要的不是项目规模，而是完整经历一次从发现问题、寻找机会到创造价值的过程。</p>
+        </section>
+
+        <section aria-labelledby="section-4">
+          <h2 id="section-4">四、建立自己的个人资本</h2>
+          <p>过去，我们很容易把职业发展理解为在一个组织中不断积累：更好的职级、更高的薪水、更重要的岗位，以及更大的业务责任。</p>
+          <p>这些当然有价值，但它们有一个共同的前提：依附于某个组织。</p>
+          <p>当组织发生变化，过去积累的一部分资源和优势，可能也会随之消失。</p>
+          <p>所以，我开始尝试区分两种资本。</p>
+          <div class="definition">
+            <p><strong>职业资本：</strong>AI技术、产品能力、行业经验和商业经验，让自己在就业市场中保持竞争力。</p>
+            <p><strong>个人资本：</strong>自己的行业认知、公开表达能力、个人影响力、人脉网络，以及独立创造价值的能力。</p>
+          </div>
+          <p>前者帮助自己在组织中获得更好的机会，后者则让自己不依赖于某一个组织，也能够持续创造价值。</p>
+          <p>我并不认为两者是对立的。</p>
+          <p>恰恰相反，好的职业经历能够帮助我们积累职业资本，而这些经验、认知和能力，也应该逐渐沉淀为自己的个人资本。</p>
+          <p>工作的意义，不应该只是完成一个又一个岗位上的任务，还应该让自己变得越来越有能力，能够独立发现问题、创造价值，并承担更大的责任。</p>
+          <blockquote><p>真正值得投资的，不是让自己成为某个岗位上不可替代的人，而是让自己离开任何一个岗位后，依然拥有创造价值的能力。</p></blockquote>
+        </section>
+
+        <section aria-labelledby="section-5">
+          <h2 id="section-5">五、穿越周期，超越AI</h2>
+          <p>回过头看，长期主义并不是一味坚持，也不是拒绝变化。</p>
+          <p>技术会变化，行业会变化，组织会变化，甚至我们自己对未来的判断也会变化。</p>
+          <p>需要坚持的不是某个具体岗位、某家公司，甚至不一定是某个固定的职业方向，而是那些能够持续积累、不断迁移，并且能够创造更大价值的核心能力。</p>
+          <p>未来五到十年，我希望自己能够专注修炼一两项真正有复利效应的能力。</p>
+          <p>不急于追逐每一个风口，也不因为短期的困难频繁更换方向；保持对新技术、新行业和新机会的好奇，同时用真实的实践检验自己的判断。</p>
+          <blockquote><p>穿越周期，超越AI。</p></blockquote>
+          <p>这就是我目前对长期主义的理解。</p>
+          <p>不是提前知道十年后的自己会在哪里，而是从今天开始，持续做那些值得积累的事情。</p>
+          <div class="closing">
+            <p>五年后，希望自己拥有更深的认知、更强的能力，以及独立创造价值的底气。</p>
+            <p>十年后，希望自己做的事情，已经不再只是谋生的职业，而是真正愿意长期投入的事业。</p>
+          </div>
+        </section>
+      </article>
+      <svg class="writing" viewBox="0 0 220 120" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 83L93 68L151 82L80 102ZM20 83V91L80 111L151 91V82M80 102V111M27 88L78 104M89 99L143 88M29 80L81 96M93 73L138 83M49 68L68 43L78 44L88 75M53 63L83 70M60 53L76 58"/>
+        <path d="M116 91C133 72 140 53 155 32C168 15 188 14 204 10C202 28 195 46 180 56C163 66 147 65 138 75M123 85L195 18M148 63L146 51M156 53L156 40M166 43L167 29M177 34L180 24M153 59L167 58M163 49L180 47M174 38L190 33"/>
+        <path d="M24 70C22 55 30 47 40 50C47 53 43 64 34 62C30 61 30 55 34 54M184 82L187 74L190 82L198 85L190 88L187 96L184 88L176 85ZM101 35L103 29L106 35L111 37L106 39L103 45L101 39L96 37" opacity=".7"/>
+      </svg>
+    </div>
+    <div class="tear" aria-hidden="true"></div>
+    <div class="envelope">
+      <svg class="folds" viewBox="0 0 870 350" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0L435 207L870 0V350H0Z" fill="#443826" opacity=".3"/>
+        <path d="M0 350L435 153L870 350Z" fill="#79674b" opacity=".22"/>
+        <path d="M0 350L435 153L870 350" fill="none" stroke="#b3a080" stroke-opacity=".18" stroke-width="2"/>
+        <path d="M0 0L435 207L870 0" fill="none" stroke="#201a11" stroke-opacity=".32" stroke-width="2"/>
+      </svg>
+      <div class="wax" aria-hidden="true"><span>自勉</span></div>
+      <footer>
+        <div class="footer-title">写给十年后的自己</div>
+        <div class="footer-note">WITH PATIENCE, THROUGH TIME.</div>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
