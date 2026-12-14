@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026，AI被智能体改写的一年 · 产品老A</title>
+</head>
+<body style="margin:0;background:#F3F4F6;padding:32px 24px;">
+
+<section style="max-width:721px;margin:0 auto;background:#ffffff;padding:34px 22px;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#374151;line-height:1.75;letter-spacing:0.5px;overflow-x:hidden;">
+
+  <section style="padding:20px 10px 0;">
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:0;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/card-launch.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+  </section>
+
+  <section style="padding:28px 10px 6px;text-align:center;">
+    <h3 style="font-size:24px;font-weight:800;color:#1C1917;line-height:1.5;margin:0;letter-spacing:0.5px;">
+      <span leaf="">2026，AI被智能体改写的一年</span>
+    </h3>
+  </section>
+
+  <section style="margin:20px 10px 32px;">
+    <section style="background:#ffffff;border-radius:12px;box-shadow:0 8px 28px -10px rgba(220,38,38,0.18);padding:24px 22px 22px;border:1px solid #F6DED8;overflow:hidden;">
+      <p style="margin:0 0 8px;font-size:12px;font-weight:700;color:#DC2626;letter-spacing:3px;">
+        <span leaf="">编 者 按</span>
+      </p>
+      <p style="margin:0;font-size:13px;color:#4B5563;line-height:1.85;text-align:justify;">
+        <span leaf="">本文译自 OpenRouter 于 2026 年 12 月发布的年度报告《State of AI 2026》，作者 Peter Walker。报告基于 OpenRouter 平台 2025 年 12 月至 2026 年 11 月的真实调用数据，覆盖 3.13 千万亿 token 与 2090 亿次生成。</span>
+        <span style="background:#FEE2E2;padding:1px 4px;border-radius:3px;"><span leaf="">文章约 1.5w 字，信息量较大，阅读预计需要 25min，建议先收藏，在电脑上阅读体验更佳。</span></span>
+      </p>
+      <p style="margin:22px 0 14px;font-size:12px;font-weight:700;color:#DC2626;letter-spacing:3px;">
+        <span leaf="">核 心 观 察</span>
+      </p>
+      <p style="font-size:15px;font-weight:700;color:#1C1917;line-height:1.8;margin:0 0 12px;text-align:justify;">
+        <span style="background:#DC2626;color:#FFFFFF;padding:2px 8px;border-radius:4px;font-weight:800;"><span leaf="">01</span></span>
+        <span leaf=""> 智能体接管：11 月 </span>
+        <span style="color:#DC2626;font-weight:800;"><span leaf="">79%</span></span>
+        <span leaf=""> 的 token 来自智能体，单次请求约 8.6 万 token，是人类的 </span>
+        <span style="color:#DC2626;font-weight:800;"><span leaf="">24 倍</span></span>
+        <span leaf="">。</span>
+      </p>
+      <p style="font-size:15px;font-weight:700;color:#1C1917;line-height:1.8;margin:0 0 12px;text-align:justify;">
+        <span style="background:#DC2626;color:#FFFFFF;padding:2px 8px;border-radius:4px;font-weight:800;"><span leaf="">02</span></span>
+        <span leaf=""> 开源赢流量、闭源赢支出：开源拿下 </span>
+        <span style="color:#DC2626;font-weight:800;"><span leaf="">78%</span></span>
+        <span leaf=""> 的 token，但闭源仍占近四分之三的支出。</span>
+      </p>
+      <p style="font-size:15px;font-weight:700;color:#1C1917;line-height:1.8;margin:0;text-align:justify;">
+        <span style="background:#DC2626;color:#FFFFFF;padding:2px 8px;border-radius:4px;font-weight:800;"><span leaf="">03</span></span>
+        <span leaf=""> 降价不靠价格战：单价一年跌 </span>
+        <span style="color:#DC2626;font-weight:800;"><span leaf="">84%</span></span>
+        <span leaf="">，主因是缓存普及、开源迁移与输入变重，而非标价下调。</span>
+      </p>
+    </section>
+  </section>
+
+  <section style="margin-top:16px;margin-bottom:28px;padding:0 10px;">
+    <section style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:14px;border-bottom:3px solid #DC2626;">
+      <section style="display:flex;align-items:center;">
+        <span style="display:inline-block;background:#DC2626;color:#FFFFFF;font-size:18px;font-weight:900;padding:4px 14px;border-radius:6px;margin-right:14px;line-height:1.3;"><span leaf="">01</span></span>
+        <section>
+          <p style="font-size:10px;color:#DC2626;font-weight:700;letter-spacing:3px;margin:0 0 2px;text-transform:uppercase;">
+            <span leaf="">INTRODUCTION</span>
+          </p>
+          <h3 style="font-size:18px;font-weight:800;color:#1C1917;margin:0;letter-spacing:0.5px;">
+            <span leaf="">引言</span>
+          </h3>
+        </section>
+      </section>
+    </section>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">说「有些十年什么都没发生，有些几周就发生了十年的事」，已经是陈词滥调。但过去这一年，确实塞满了「十年」。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">2025 年 12 月 1 日当周，OpenRouter 处理了</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">5.4 万亿 token</span></span>
+      <span leaf="">，其中 Grok 4.1 Fast 以 6520 亿 token 领跑所有模型。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">而在 2026 年 11 月最后一个完整周，有</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">250 万亿 token</span></span>
+      <span leaf="">流经平台。事实上，自 9 月 28 日以来的每一个完整周，OpenRouter 处理的 token 都超过了 2024 年 12 月至 2025 年 11 月一整年的总量。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">这种 token 用量的爆炸式扩张由多重底层因素驱动，但排在第一位的是真正自主的智能体的出现。去年年底已经能看到未来的微光：模型部署越过单轮文本补全，延伸到规划、工具调用和长上下文交互。真正的起飞发生在 2026 年初——平台上人类消耗的 token 总量被智能体超越。到 11 月，</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">智能体 API key 发送了 79% 的 token</span></span>
+      <span leaf="">，而 2025 年 12 月这一比例只有 19%。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">智能体使用语言模型的方式，和在聊天窗口里打字的人截然不同。为完成一个任务，它们往往会多次调用模型，沿途使用各种工具，于是会把自己的工作成果重读几十次甚至上百次。10 月，智能体单次请求平均携带 86200 token，而被归为「人类」的 API key 约为 3500 token，相差约</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">24 倍</span></span>
+      <span leaf="">。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">在这样的规模下，token 价格的微小差异会迅速累积。AI 行业开始围绕一个目标优化：</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">把输入、输出与缓存 token 之间的成本差，榨出最后一滴效率</span></span>
+      <span leaf="">。模型厂商和推理服务商不遗余力地把尽可能多的重读上下文留在缓存里。与缓存输入 token 相比，未缓存的输入 token 对终端用户来说平均贵近 8 倍，而输出 token 的平均价格更是高达 28 倍。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">2026 年 1 月和 2 月，只有少数模型实验室拥有能在这类日益进阶的自主任务中表现出色的模型。随着时间推移，第二个扩张因素开始起作用：</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">开源权重模型变得好用了</span></span>
+      <span leaf="">。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">开源模型在智能体场景中的使用，重写了我们的 token 排行榜。11 月 9 日当周，开源模型处理了</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">73% 的 token</span></span>
+      <span leaf="">（11 月 23 日当周为 78%），而 2025 年 12 月 1 日当周只有 31%。但由于主流开源与闭源模型之间存在成本差，开源在 token 上的暴涨并没有带来支出上同等程度的翻转：在 OpenRouter 上，每花出去一美元，仍有近四分之三流向闭源模型。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">当智能体用量飙升、开源实验室成为可行选项之后，一个问题仍在：总支出会以和 token 用量同样疯狂的节奏上涨吗？从 1 月初到 11 月底，付费 token 增长 52 倍，付费支出增长 8.4 倍，而平均单价下跌了 84%。更强也更便宜的智能，解锁了一年前根本无法想象的新用例。但自 10 月初以来，</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">每周支出已经跟不上 token 用量的增长</span></span>
+      <span leaf="">。一种可能是：随着「把 token 用到极致」的吸引力消退，开发者和企业开始更急切地管理 AI 成本。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">作为一个仍在襁褓中的世界，AI 的演进让我们觉得有责任分享在 OpenRouter 上看到的一切。通过统一的 API，开发者和公司可以使用来自数十家实验室的模型，同一个模型通常还有多家服务商竞争提供。本报告覆盖 2025 年 12 月至 2026 年 11 月的</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">3.13 千万亿 token 与 2090 亿次请求</span></span>
+      <span leaf="">。OpenRouter 并不代表整个市场，但我们能看到一个跨越模型、跨越厂商的广阔使用切面。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">在接下来的报告里，我们将依次讨论：数字里的一年、智能体的崛起、客户选择哪些模型以及它们被替换得有多快、模型家族内部与之间的定价、推理市场，以及客户如何决策并限制 AI 的使用。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">先从数字开始。</span></span>
+    </p>
+  </section>
+
+  <section style="padding:0 10px;">
+    <section style="height:1px;background:linear-gradient(to right,transparent,#FCA5A5,#DC2626,#FCA5A5,transparent);margin:0;">
+      <span leaf=""><br></span>
+    </section>
+  </section>
+
+  <section style="margin-top:48px;margin-bottom:28px;padding:0 10px;">
+    <section style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:14px;border-bottom:3px solid #DC2626;">
+      <section style="display:flex;align-items:center;">
+        <span style="display:inline-block;background:#DC2626;color:#FFFFFF;font-size:18px;font-weight:900;padding:4px 14px;border-radius:6px;margin-right:14px;line-height:1.3;"><span leaf="">02</span></span>
+        <section>
+          <p style="font-size:10px;color:#DC2626;font-weight:700;letter-spacing:3px;margin:0 0 2px;text-transform:uppercase;">
+            <span leaf="">THE YEAR IN NUMBERS</span>
+          </p>
+          <h3 style="font-size:18px;font-weight:800;color:#1C1917;margin:0;letter-spacing:0.5px;">
+            <span leaf="">数字里的一年</span>
+          </h3>
+        </section>
+      </section>
+    </section>
+
+    <section style="background:#FEF2F2;border:1px solid #FEE2E2;border-radius:10px;padding:16px 20px;margin-bottom:24px;">
+      <p style="font-size:26px;font-weight:900;color:#DC2626;margin:0 0 4px;line-height:1.15;"><span leaf="">25 倍</span></p>
+      <p style="font-size:12px;color:#6B7280;margin:0;letter-spacing:0.5px;"><span leaf="">token 用量是一年前的 25 倍</span></p>
+    </section>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">token 用量的爆炸通过两个关键机制实现：</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">客户发送了更多请求，而且这些请求平均长得多</span></span>
+      <span leaf="">。总 token 从 127 万亿涨到 3.13 千万亿，增长 25 倍。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">年度总量低估了增长的速度。11 月 9 日当周，OpenRouter 处理了</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">182 万亿 token，约为去年同周的 39 倍</span></span>
+      <span leaf="">。今年近一半的 token，都出现在最后八个完整周。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">2026 年，OpenRouter 平均每天上线约 1.8 个新模型。推理服务商总数从 78 家扩至 131 家，其中许多开始提供新模型，这解释了端点数量（这里定义为一个「模型 × 服务商」组合）的快速增长。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-II.1-wide.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 II.1 · 25 倍的 token，9 倍的支出</span></span><br>
+      <span leaf="">每周 token 与请求量；紫线为 2025 年 12 月至 2026 年 11 月，灰线为上一周期。</span>
+    </p>
+  </section>
+
+  <section style="padding:0 10px;">
+    <section style="height:1px;background:linear-gradient(to right,transparent,#FCA5A5,#DC2626,#FCA5A5,transparent);margin:0;">
+      <span leaf=""><br></span>
+    </section>
+  </section>
+
+  <section style="margin-top:48px;margin-bottom:28px;padding:0 10px;">
+    <section style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:14px;border-bottom:3px solid #DC2626;">
+      <section style="display:flex;align-items:center;">
+        <span style="display:inline-block;background:#DC2626;color:#FFFFFF;font-size:18px;font-weight:900;padding:4px 14px;border-radius:6px;margin-right:14px;line-height:1.3;"><span leaf="">03</span></span>
+        <section>
+          <p style="font-size:10px;color:#DC2626;font-weight:700;letter-spacing:3px;margin:0 0 2px;text-transform:uppercase;">
+            <span leaf="">AGENTIC TAKEOFF</span>
+          </p>
+          <h3 style="font-size:18px;font-weight:800;color:#1C1917;margin:0;letter-spacing:0.5px;">
+            <span leaf="">智能体起飞</span>
+          </h3>
+        </section>
+      </section>
+    </section>
+
+    <section style="background:#FEF2F2;border:1px solid #FEE2E2;border-radius:10px;padding:16px 20px;margin-bottom:24px;">
+      <p style="font-size:26px;font-weight:900;color:#DC2626;margin:0 0 4px;line-height:1.15;"><span leaf="">79%</span></p>
+      <p style="font-size:12px;color:#6B7280;margin:0;letter-spacing:0.5px;"><span leaf="">11 月的 token 来自智能体 API key</span></p>
+    </section>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">2026 年 2 月 6 日，可能在 AI 史上占据特殊位置：</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">这是智能体使用 token 超过人类的第一天</span></span>
+      <span leaf="">。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-III.1.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 III.1 · 智能体 token 在 2 月 2 日当周超过人类</span></span><br>
+      <span leaf="">按 API key 活动类型统计的每周 token。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">智能体与人类的 token 差距在春季稳步扩大，又在秋季加速拉开，到 11 月 23 日当周达到</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">8.3 倍</span></span>
+      <span leaf="">。但在我们的数据里，什么才算智能体？</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-III.2.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 III.2 · 智能体分类器如何工作</span></span><br>
+      <span leaf="">10 月各 API key 的月度智能体评分分布。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">我们对每一个有分类流量的 API key，用</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">7 信号加权分类器</span></span>
+      <span leaf="">打出一个 0 到 1 的分数。这些信号包括工具调用率、请求之间的时间间隔、每次请求的轮数和平均输入工具数。得分不低于 0.5 的 key 归为智能体，低于 0.25 的归为人类，其余为混合。值得一提的是，这些标签描述的是 key 的行为方式，而不是它背后具体是谁或什么——比如，一个人完全可能在密切监督一个智能体 key。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">分类之后，这些 key 的行为差异极大。10 月，智能体 key 平均每次对话</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">112 轮，人类 key 只有 6 轮</span></span>
+      <span leaf="">；80% 的请求会调用工具，人类 key 只有 1%；请求间隔中位数仅 8.5 秒，人类 key 为 47 秒。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-III.3.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 III.3 · 智能体正成为 token 的主要消费者</span></span><br>
+      <span leaf="">按 token、支出、API key 数与生成次数统计的智能体份额。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">2025 年 12 月，智能体 key 在 token 和支出上都约占五分之一。到 11 月，它们占了</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">79% 的 token 和 54% 的支出</span></span>
+      <span leaf="">，却只贡献了 21% 的请求生成次数。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">人类与智能体用户的单价走势却完全相反。按混合有效价格，1 月 5 日当周智能体 key 每百万 token 付 1.00 美元，高于人类的 0.82 美元；到 11 月 9 日当周，</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">智能体只要 0.12 美元，而人类是 0.41 美元</span></span>
+      <span leaf="">。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-III.4-wide.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 III.4 · 智能体单次生成长度是人类的 24 倍</span></span><br>
+      <span leaf="">按月统计的各 API key 活动类型。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">智能体请求一开始就很大，而且越来越大。12 月，智能体平均单次请求的 token 是人类的 11 倍；到 10 月，已经是</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">24 倍</span></span>
+      <span leaf="">。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">智能体在每一步通常都会把先前的指令、文件和工具结果重新发回模型，因此在 10 月，</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">输入 token 占智能体用量的 99%</span></span>
+      <span leaf="">。但它们也在写更多：12 月到 10 月，智能体单次请求的输出（补全）token 翻了一倍，其中推理占输出总量的 59%。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">人类用法则是另一套模式。10 月，</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">25% 的人类请求要求结构化输出</span></span>
+      <span leaf="">（软件可读的固定格式），智能体请求只有 5%。我们标记为「人类」的流量中，可能有一部分其实是处理简单任务的软件；若果真如此，智能体的实际占比会比数据呈现的更高。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-III.5.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 III.5 · 智能体 90% 以上的输入 token 来自缓存</span></span><br>
+      <span leaf="">各 key 类型的提示词 token 缓存份额。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">智能体缓存率的提升，几乎超过本报告中的任何其他指标。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">巨大的成本差距，促使整个行业（模型厂商与模型服务商）在众多模型上优化缓存。2025 年 12 月 1 日当周，智能体 55% 的输入 token 来自缓存；到 11 月 9 日当周达到</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">91%</span></span>
+      <span leaf="">。同期，人类 key 仅从 20% 升到 27%。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">换个说法：智能体输入的未缓存比例从 45% 骤降到 9%。这意味着</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">数百万美元不再被浪费在「用新文本的价格重读旧文本」上</span></span>
+      <span leaf="">。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-III.6.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 III.6 · 并非所有实验室同时转向智能体</span></span><br>
+      <span leaf="">Anthropic 与 DeepSeek 由智能体 API key 发送的 token 周度份额。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">人们常说，闭源前沿模型（比如 Anthropic 或 OpenAI 的模型）比最好的开源竞品「</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">领先 3 到 6 个月</span></span>
+      <span leaf="">」。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">高质量的智能体工作，就是这种「领先」在现实中的好例子。2025 年 12 月初，Anthropic 发布 Opus 4.5，一经推出即成爆款，让开发者尤其能够在极少反馈的情况下，以更长的时间跨度运行智能体。整个 Anthropic 模型家族的智能体 token 占比</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">一周内从 24% 冲到 42%</span></span>
+      <span leaf="">，此后再没回头。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">相比之下，在 Opus 4.5 上市后的数月里，DeepSeek 被归为智能体的 token 占比一直停留在个位数。直到 4 月底 V4 Flash 面世，DeepSeek 的用量中才出现类似的智能体占比跃升。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-III.7.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 III.7 · 到 11 月，多数实验室已以智能体为主</span></span><br>
+      <span leaf="">各实验室 token 的月度智能体份额。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">当然，并非所有开源实验室都一样。Anthropic 和 Moonshot AI 都在 1 月越过 50% 的智能体门槛。2 月到 3 月，智能体 key 的 token 份额在小米</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">从 41% 跳到 89%</span></span>
+      <span leaf="">，在 NVIDIA 从 46% 跳到 88%。DeepSeek 随后从 4 月的 16% 升到 5 月的 52%，闭源巨头 OpenAI 则从 7 月的 44% 升到 8 月的 71%。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">到 11 月，Google 是唯一整体仍低于 50% 的实验室。但这个指标并不完整——Google 最新模型（如 Gemini 4 Argon）的智能体占比已在 80% 以上。编程流量占绝对主导的实验室对智能体化更敏感，而任务面更宽（含聊天与数据工作）的实验室，智能体占比上升得更慢。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-III.8.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 III.8 · 各实验室的 token 都用在了哪里</span></span><br>
+      <span leaf="">各实验室按任务拆分的 token 份额。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">智能体的主导地位日益增强，但它们并不均等地触达所有工作类别。</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">软件类用例的智能体流量尤其更高</span></span>
+      <span leaf="">。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">各实验室的工作构成差异巨大。软件占 Moonshot AI 分类 token 的 72%，却只占 Google 的 17%（Google 以数据工作居首，占 31%）。OpenAI 几乎对半分：数据 38%，软件 36%。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">也有一些模型厂商，比如 TypeSafe（Jev 的开发方）和 Perplexity，把智能专门化到某一类工作上。以 Jev 为例，</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">99% 的 token 都落在数据类别</span></span>
+      <span leaf="">，因为它擅长快速完成分类任务。很可能还有更多高频、狭窄的工作洼地，更适合专才模型，而不是前沿的通用智能。</span>
+    </p>
+  </section>
+
+  <section style="padding:0 10px;">
+    <section style="height:1px;background:linear-gradient(to right,transparent,#FCA5A5,#DC2626,#FCA5A5,transparent);margin:0;">
+      <span leaf=""><br></span>
+    </section>
+  </section>
+
+  <section style="margin-top:48px;margin-bottom:28px;padding:0 10px;">
+    <section style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:14px;border-bottom:3px solid #DC2626;">
+      <section style="display:flex;align-items:center;">
+        <span style="display:inline-block;background:#DC2626;color:#FFFFFF;font-size:18px;font-weight:900;padding:4px 14px;border-radius:6px;margin-right:14px;line-height:1.3;"><span leaf="">04</span></span>
+        <section>
+          <p style="font-size:10px;color:#DC2626;font-weight:700;letter-spacing:3px;margin:0 0 2px;text-transform:uppercase;">
+            <span leaf="">THE MODEL RACE</span>
+          </p>
+          <h3 style="font-size:18px;font-weight:800;color:#1C1917;margin:0;letter-spacing:0.5px;">
+            <span leaf="">模型竞赛</span>
+          </h3>
+        </section>
+      </section>
+    </section>
+
+    <section style="background:#FEF2F2;border:1px solid #FEE2E2;border-radius:10px;padding:16px 20px;margin-bottom:24px;">
+      <p style="font-size:26px;font-weight:900;color:#DC2626;margin:0 0 4px;line-height:1.15;"><span leaf="">84%</span></p>
+      <p style="font-size:12px;color:#6B7280;margin:0;letter-spacing:0.5px;"><span leaf="">11 月的 token 流向发布不满三个月的模型（图 IV.10）</span></p>
+    </section>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-IV.1.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 IV.1 · 开源模型的 token 份额与支出份额</span></span><br>
+      <span leaf="">不含隐身模型。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">在去年的报告里，我们写过开源模型已稳定在 token 份额约 30% 的均衡状态。这个判断没有持续。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">2 月，Kimi K2.5 和 MiniMax M2.5 登上 token 榜首，</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">首次把开源模型推过 50%</span></span>
+      <span leaf="">。3 月，随着小米（MiMo-V2-Pro）和阿里（Qwen3.6 Plus）的闭源发布轮流登顶，领先地位消退，开源份额回落至 31%。4 月底开源重夺多数，此后再未让出，到 11 月 9 日当周达到 73%，11 月 23 日当周达到 78%。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">token 决定性地转向开源，支出却固执地不跟随。开源模型在 3 月前一直徘徊在支出份额 10% 附近，直到 7 月两周内几乎翻倍，从 15% 升到 29%。催化剂是 Moonshot AI 的 Kimi K3：它于 7 月 16 日发布，到 7 月 27 日当周已拿下全平台支出的 8%，</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">距 Claude Opus 5 不到一个百分点</span></span>
+      <span leaf="">。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">要说明的是，闭源模型并没有萎缩。1 月到 11 月中，闭源支出仍增长了近 6 倍，</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">只是在一个增长更快的市场里失去了份额</span></span>
+      <span leaf="">。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-IV.2.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 IV.2 · DeepSeek 领跑开源 token 与支出，Z.ai 支出逼近</span></span><br>
+      <span leaf="">各模型实验室占开源总量的份额，不含隐身 token。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">认为所有开源模型都很便宜，是一种误解。与闭源生态一样，开源模型也形态各异。Moonshot AI 处理了 4% 的开源 token，却拿走了 21% 的开源支出。10 月，Kimi K3 每百万 token 均价 0.66 美元（混合有效价格），高于 OpenAI GPT-6.1 Sol 的 0.53 美元。</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">只要价值足够明显，开发者很乐意为一款开源模型支付更高的价格</span></span>
+      <span leaf="">。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">DeepSeek 在用量（46% 的开源 token）和支出（31%）上都居首，Z.ai 则用约三分之一的 token 拿到接近的支出。另一个极端是 NVIDIA：token 量排第三，支出不到 1%，Nemotron 3 Ultra 每百万 token 均价不到一美分。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">按 token 计的前十开源实验室中，有七家位于中国。全期合计占</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">83% 的开源 token，最后八周占 87%</span></span>
+      <span leaf="">。模型在哪里研发，与它在哪里运行是两回事——权重一旦公开，任何服务商都可以提供服务（见第六部分）。美国的开源玩家也在靠拢：8 月，NVIDIA 与 Poolside 就其技术达成非独家授权协议。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-IV.3.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 IV.3 · 前 13 大开源模型家族</span></span><br>
+      <span leaf="">各月开源 token 份额。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">2025 年 1 月，Meta 的 Llama 家族还占全部开源 token 的三分之一；到 2026 年 11 月，已</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">不足 0.1%</span></span>
+      <span leaf="">。当 Meta 在 4 月以闭源形式发布 Muse Spark（同时暗示未来版本可能开源）时，Llama 的份额已跌破 2%。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">相比之下，DeepSeek 证明了自己才是开源阵营的领跑者。它的开源份额从 1 月的 30% 跌到 3 月的 17%，一度落后于 MiniMax；4 月底 V4 Flash 落地后，一连串 Flash 模型把 DeepSeek 一路推到 11 月的</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">65%</span></span>
+      <span leaf="">。11 月 9 日当周，仅 V4.1 Flash 1017 一款模型就处理了近一半的开源 token。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">其他开源势力的冲高则远不持久。小米 MiMo 家族从 1 月 15% 的开源 token 跌到 2 月的 1%；Kimi（2 月 19%）和 MiniMax（3 月 22%）的冲高，也都没能转化为持久的市场份额。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-IV.4.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 IV.4 · 闭源前沿之战</span></span><br>
+      <span leaf="">各实验室占闭源支出的份额；月度口径为任一月份占闭源支出 2% 以上的模型，最近 12 周为每家实验室最近两周的头三款模型，其余归为其他。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">在闭源一侧，Anthropic 在 2026 年年初的主导地位，近几个月已让位于一场激烈的竞争。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">回看 6 月，Anthropic 握有四家闭源前沿实验室（Anthropic、OpenAI、Google、xAI）合计支出的 68%。OpenAI 于 9 月 3 日发布 GPT-6 Astra 后，Astra 单月即拿下四家合计支出的 15%，把差距缩小到</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">Anthropic 40%、OpenAI 39%</span></span>
+      <span leaf="">。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">三周后，Anthropic 用 Claude Opus 5.5 回应：输入每百万 token 4 美元、输出 20 美元，不到 Astra 挂牌价（10 美元与 50 美元）的一半。10 月，Opus 5.5 单枪匹马拿下四家支出的 23%，把 Anthropic 拉回 52%。即便经历了这轮反弹，OpenAI 仍保住了全年攀升的大部分成果，期末份额 27%（一年前为 12%）。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">全年大部分时间表现低迷的 Google，在最后 30 天找到了火花。以 Gemini 4 Neon 为首的一系列高质量模型发布，把这家超大规模厂商重新抛回竞争中心。在 X 上，偶尔宣布某家实验室「凉了」是件时髦的事。但 2026 年的总体规律表明：</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">你只和你的上一款好模型一样强</span></span>
+      <span leaf="">。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">最近 12 周的视角显示了 Google 的火花烧得有多快：11 月 9 日当周占四家支出的 19%，两周后升到 34%，其中 Gemini 4 Neon 一款就占 12%。同一时段，OpenAI 从 11 月 2 日当周的 36% 跌到 22%；Anthropic 自 10 月以来每周都稳定在 42% 到 54% 之间。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-IV.5.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 IV.5 · 开源赢用量，闭源赢支出</span></span><br>
+      <span leaf="">各任务按 token 份额或支出份额的头部模型。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">开源赢用量、闭源赢支出的分化，几乎存在于每一个工作类别。10 月 1 日到 11 月 30 日，DeepSeek V4.1 Flash 1017 尽管在统计窗口中途才发布，仍在</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">37 个任务中的 29 个上 token 第一</span></span>
+      <span leaf="">；Claude Opus 5.5 则在 18 个任务上支出第一。软件实现（支出最大的任务）清晰地展示了这条分界：V4.1 Flash 1017 拿 33% 的 token，Opus 5.5 拿 3.5% 的 token 和 27% 的支出。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">也有例外。在软件大类的「安全评估」任务（评估自身代码的漏洞）中，开源模型在 token 和支出上都领先。媒体负载（占分类支出高达 12%）则主要流向专用选手，比如负责图像的 Nano Banana 2 和负责视频的 Seedance 2.5。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">也许最令人意外的发现是：在互动角色扮演中，Claude Sonnet 4.5 在发布一年多后仍以 17% 的支出份额领先，熬过了好几个更新的 Claude 版本。这说明存在这样一类工作：</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">对它而言，更强的智能不如对某个模型的「投缘」重要</span></span>
+      <span leaf="">——无论是因为文风，还是别的什么沟通习性。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-IV.6.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 IV.6 · 每周编程榜首模型</span></span><br>
+      <span leaf="">2025 年 12 月 1 日至 11 月 23 日，榜首模型的编程 token（或支出）周份额；主题分类器将请求归为编程。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">在编程 token 上，没有模型能长期霸榜。</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">先后有 14 个不同的模型至少拿过一周的第一</span></span>
+      <span leaf="">。Grok Code Fast 1 领跑了最初九周，2025 年 12 月 1 日当周起点为 42%。小米 MiMo-V2.5 连续领跑 11 周（从 5 月底开始），峰值 44%，为最长纪录。腾讯 Hy4 Flash 在 11 月 16 日当周拿下 42%。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">Claude 在 52 周中的 44 周领跑编程支出，但领先者的份额在缩小：1 月中，Opus 4.5 拿走 74% 的编程支出；到 11 月 23 日当周，榜首的 Gemini 4 Neon 只有 17%。只有四个非 Claude 模型拿过单周第一：GPT-5.2、Z.ai 的 GLM 5.2、GPT-6 Astra 和 Gemini 4 Neon。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">Claude 模型受益于年初的分散格局——当时许多主要竞争者选择把精力放在智能体编程之外。到 11 月，几乎所有主要实验室都已把编程能力当作每次发布新模型的首要目标。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-IV.7.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 IV.7 · DeepSeek 的编程 token 从 3% 涨到 36%，但编程支出仍由 Anthropic 拿大头</span></span><br>
+      <span leaf="">各实验室编程 token（或支出）份额，四周滚动平均，取十家最大实验室。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">在全部闭源支出上，Anthropic 顶住了 OpenAI——但编程市场在初秋出现了裂缝。1 月 19 日当周，Anthropic 拿走 76% 的编程支出，直到 7 月初仍保有 63%。到 9 月 28 日当周，OpenAI 以 28% 对 25% 反超（四周滚动均值）。一周后，随着 Opus 5.5 放量，Anthropic 重夺领先，到 11 月 9 日当周达到 39%。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">编程 token 的易手频繁得多：十家最大实验室中，有七家在年内至少一次领跑。DeepSeek 全年从</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">3% 攀升到 36%</span></span>
+      <span leaf="">，11 月 9 日当周峰值 38%，自 9 月底以来一直领先。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">开源实验室也在编程支出上拿下可观份额。11 月 9 日当周，Moonshot AI（13%）、Z.ai（12%）和 DeepSeek（9%）合计拿下</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">34% 的编程支出</span></span>
+      <span leaf="">，而 2025 年 12 月 1 日当周只有 4%。这让三家开源实验室距 Anthropic 的 39% 只差五个百分点。考虑到智能体编程是前沿 AI 最成熟的市场，这对开源模型未来的经济性是个好兆头。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-IV.8.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 IV.8 · 最聪明的模型，不总是最常用的</span></span><br>
+      <span leaf="">11 月各模型占 OpenRouter token 或支出的份额，圆点大小表示另一项指标。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">2026 年也是基准测试的爆发之年——各种基准对不同模型、不同测试框架以及二者组合在特定任务集上的表现进行量化。基准的增殖速度比模型本身还快，新评测似乎每天都在发布。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">然而，基准排行榜与真实流量讲的是两个截然不同的故事。在人工分析智能指数得分最高的十个模型里，11 月只有 Claude Opus 5.5 和 Claude Sonnet 5.5 在 OpenRouter 的 token 份额超过 1%（十个中有六个在 11 月才发布，份额只覆盖当月一部分）。Opus 5.5 仍以 14% 的支出份额领跑所有模型，说明开发者愿意为高价值工作上的前沿智能付费。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">token 量并不是衡量效用的精确指标，但即便只作为代理指标，基准排名与 token 之间的落差也足够惊人。DeepSeek V4.1 Flash 1017 在指数上排名第 19，得分约为榜首（Claude Fable 5.2）的一半，可它与原版 V4.1 Flash 加起来处理了</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">超过三分之一的全部 token</span></span>
+      <span leaf="">。价格解释了落差的大部分：V4.1 Flash 1017 每百万 token 0.02 美元，Opus 5.5 是 0.59 美元（混合有效价格），相差约 30 倍。只要能力足够、成本只有零头，模型就能赢得可观的份额。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-IV.9.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 IV.9 · 模型的半衰期越来越短</span></span><br>
+      <span leaf="">2026 年最常用的 25 个模型的周 token 份额。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">没有模型能在榜首待满一年，有的连两周都撑不到。GPT-5.6 Luna 在 9 月 7 日当周冲上全部 token 的 18%，到 9 月 21 日当周已丢失过半份额。最大的威胁往往是模型的「自己人」：DeepSeek V4.1 Flash 在 10 月 5 日当周达到 28%，两周后 V4.1 Flash 1017 飙至约 20%，它则跌到约 10%。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">开源模型确实有一项持久性优势：</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">它们能活得比厂商的退役时间表更久</span></span>
+      <span leaf="">。DeepSeek 在 9 月发布 V4.1 Flash 时，从自家 API 下线了 V4 Flash，但第三方服务商继续提供权重，V4 Flash 0731 在 11 月中仍处理约 2% 的全部 token。而闭源模型一旦被实验室关停，就彻底消失了。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-IV.10.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 IV.10 · token 快速流向新模型</span></span><br>
+      <span leaf="">按模型年龄统计的月度 token 份额。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">如今 OpenRouter 上的大部分流量，跑的是三个月前还不存在的模型。到 10 月，</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">82% 的 token 流向发布不满三个月的模型</span></span>
+      <span leaf="">（2025 年 11 月为 52%），43% 流向发布不满一个月的模型。同期，发布超过六个月的模型从 19% 跌到仅 6%。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">再加上模型发布节奏的加快，意味着每个模型赢得并留住新用户的窗口都在变窄。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-IV.11.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 IV.11 · 实验室留存率随时间差异巨大</span></span><br>
+      <span leaf="">首次使用某实验室 N 个月后仍在使用的账户比例，以首月为 100%；批次为 2025 年 12 月至 2026 年 10 月。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">在 2025 年 12 月到 2026 年 4 月首次尝试某家实验室的账户中，到第 6 个月仍活跃的账户数，没有任何一家实验室能超过首月的</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">41%</span></span>
+      <span leaf="">。DeepSeek 以 41% 领先，其后是 Google（38%）和 Anthropic（37%），小米仅 16%。以首月为 100% 做指数化，排除了「试一次就走」的账户。在 OpenRouter 上试用一家新实验室，可能只是改一个模型名，因此许多账户从未打算把某个模型完整纳入工作流。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">参照的时间窗口也会改变结论。Z.ai 第 2 个月的活跃账户是首月的 65%，与 Anthropic、Google 持平，但到第 6 个月只剩 20%。DeepSeek 恰好相反：第 2 个月只有 53%，随后稳住，最终排名第一。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">DeepSeek 更晚的批次留存更好。5 月和 6 月加入的账户（V4 Flash 发布之后），第 3 个月的活跃账户分别是首月的 65% 和 68%，高于 Anthropic 同期的 51% 和 53%。7 月批次是例外：53%，略低于 Anthropic 的 56%。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-IV.12-wide.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 IV.12 · 发布批次的留存高于后来者</span></span><br>
+      <span leaf="">各周批次在首次使用 N 周后仍在使用该模型的比例。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">去年我们描述过「灰姑娘的水晶鞋」效应：当一款新模型恰好合某项负载的脚，最早的用家往往会一直穿下去，而后来的采用者离开得更快。今年的发布延续了同样的模式。在 11 个有足够数据可比的 2026 年主要模型中，</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">发布当周的用户在四周后仍活跃的比例，都高于后来的批次</span></span>
+      <span leaf="">（GPT-5.6 Luna 是 34% 对 11%，Kimi K3 是 21% 对 10%）。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">那么，这些早期采用者什么时候会被说服换模型？最常见的时机，是同家族继任者到来之时。DeepSeek V4 Flash 连续三周保住约 20% 的发布周用户，直到 7 月 31 日 V4 Flash 0731 发布；到 8 月 10 日当周，这一比例降到 14%。GPT-5.6 Luna 走的是同一条曲线：9 月 14 日到 9 月 28 日当周，其发布周活跃比例下降约三分之一，正好横跨 GPT-6 Luna 9 月 22 日的发布。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">很容易把这些换模型的决策解读为对某家实验室的「忠诚」，但对这个市场而言，这个框架可能完全不适用。10 月，</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">月支出至少 1 万美元的账户平均在用 44 个模型</span></span>
+      <span leaf="">（6 月为 23 个）。在市场的高端，客户并排运行几十个模型，并在新版本发布时轮换进来。</span>
+    </p>
+  </section>
+
+  <section style="padding:0 10px;">
+    <section style="height:1px;background:linear-gradient(to right,transparent,#FCA5A5,#DC2626,#FCA5A5,transparent);margin:0;">
+      <span leaf=""><br></span>
+    </section>
+  </section>
+
+  <section style="margin-top:48px;margin-bottom:28px;padding:0 10px;">
+    <section style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:14px;border-bottom:3px solid #DC2626;">
+      <section style="display:flex;align-items:center;">
+        <span style="display:inline-block;background:#DC2626;color:#FFFFFF;font-size:18px;font-weight:900;padding:4px 14px;border-radius:6px;margin-right:14px;line-height:1.3;"><span leaf="">05</span></span>
+        <section>
+          <p style="font-size:10px;color:#DC2626;font-weight:700;letter-spacing:3px;margin:0 0 2px;text-transform:uppercase;">
+            <span leaf="">PRICE PER MILLION TOKENS</span>
+          </p>
+          <h3 style="font-size:18px;font-weight:800;color:#1C1917;margin:0;letter-spacing:0.5px;">
+            <span leaf="">每百万 token 的价格</span>
+          </h3>
+        </section>
+      </section>
+    </section>
+
+    <section style="background:#FEF2F2;border:1px solid #FEE2E2;border-radius:10px;padding:16px 20px;margin-bottom:24px;">
+      <p style="font-size:26px;font-weight:900;color:#DC2626;margin:0 0 4px;line-height:1.15;"><span leaf="">−84%</span></p>
+      <p style="font-size:12px;color:#6B7280;margin:0;letter-spacing:0.5px;"><span leaf="">2026 年 1 月至 11 月，每百万付费 token 混合价格</span></p>
+    </section>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-V.1.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 V.1 · 每百万 token 混合价格下跌 84%</span></span><br>
+      <span leaf="">1 月至 11 月，每百万付费 token 的周支出。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">2026 年 1 月第一个完整周，OpenRouter 上每百万付费 token 平均花费 0.88 美元。到 11 月 23 日当周，同样的百万 token 只需 0.14 美元，</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">跌幅 84%</span></span>
+      <span leaf="">。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">混合价格春季一直在 0.60 到 0.80 美元之间徘徊，仲夏之后急剧下破：7 月 13 日当周 0.57 美元，9 月初跌到 0.28 美元，11 月底缓慢磨到 0.14 美元。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-V.2.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 V.2 · 每 token 价格为什么下跌？</span></span><br>
+      <span leaf="">每百万 token 混合价格的跌幅拆分为各组成部分。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">这里似乎有一个轻松的故事可讲：实验室为了杀到底价而大幅下调挂牌价。我们确实看到模型厂商在继任模型上降价，有时幅度惊人（例如在 token 结构不变的情况下，Haiku 4.5 到 Haiku 5.5 降了 85%）。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">但从全部 AI 用量来看，这些更便宜的继任者几乎没能撼动价格。真正起作用的是流量自身的三个结构性变化：</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">提示缓存贡献了 33 个百分点的跌幅</span></span>
+      <span leaf="">（付费输入的缓存份额从 28% 跳到 85%），流量迁移到开源模型贡献了 28 个百分点，输入更重的流量结构贡献了 16 个百分点。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">以更低价格发布的新模型，只从总数里削掉了 3 个百分点。在这个视角下，「新模型」捕捉的是流量转向继任模型或在同一家族内换用更便宜模型的效果；「挂牌价下调」捕捉的是同一个模型在同一服务商处变便宜的效果。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">新模型的发布价确实常常下降，但并不整齐；而且一年里，贵模型与便宜模型之间的流量构成变化极大。流量涌向更便宜的开源模型，把平台均价大幅拉低；而更贵的发布和部分实验室的向上走，则吸收掉了继任者降价带来的大部分节省。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-V.3.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 V.3 · 推理服务商大幅提升了智能体缓存率</span></span><br>
+      <span leaf="">每个气泡是一家推理服务商，仅含开源模型；智能体缓存率为智能体提示词 token 的缓存份额；统计门槛为 50 亿以上智能体提示词 token 且缓存率不低于 10%。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">事实证明，智能体缓存是比任何挂牌价下调都更大的成本杠杆。整个开源推理生态里，服务商争先恐后地拉动这根杠杆。1 月，只有 14 家开源服务商达到「有意义的智能体流量」门槛，它们的缓存率中位数为 55%，只有一家（DeepSeek 自己）越过 80%。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">到 11 月，这一阵营扩大了五倍，达到 75 家服务商，</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">智能体缓存率中位数升到 91%</span></span>
+      <span leaf="">。75 家中 61 家超过 80%，41 家超过 90%，领先者是 DeepSeek（99%）、Databricks（98%）、Pareto Inference（98%）和 Inferact vLLM（96%）。一些个体的扭转相当戏剧化：SiliconFlow 从 1 月的 16% 升到 11 月的 91%，NVIDIA 从 6 月的 11% 爬到 11 月的 91%。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">如果智能体缓存率这一年原地不动，OpenRouter 的客户将多承受数亿美元的成本。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-V.4.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 V.4 · 开源 token 增长更快，价格也跌得更多</span></span><br>
+      <span leaf="">周付费 token、总支出与单价的变动，以 1 月 5 日当周为基准。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">token 价格下跌的第二大驱动，是一次经典的构成迁移。1 月初到 11 月底，</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">付费开源 token 暴涨 123 倍</span></span>
+      <span leaf="">，闭源模型为 15 倍。付费支出同向但幅度更小：开源增长 26 倍，闭源增长 6 倍多。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">市场两边自身都便宜了很多：开源模型单价跌 79%，闭源跌 58%。但平台整体跌了 84%，比两边各自都多。因为开源模型起步就便宜得多、用量增长又快了约八倍，</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">流量向开源迁移把平台均价拉低的速度，超过了任何一边自身降价的速度</span></span>
+      <span leaf="">。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-V.5.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 V.5 · 智能体 key 现在每产出 1 个 token 要发送 94 个输入 token</span></span><br>
+      <span leaf="">付费输入 token 除以输出 token，按 key 类型拆分。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">第三大驱动来自智能体流量的形状。由于输出 token 比输入 token 贵好几倍（是缓存输入的 28 倍），每产出一个输出 token 就发送更多输入，会在机制上压低客户的混合价格。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">在全部付费流量中，输入与输出的 token 比大约翻了四倍，从 1 月初的</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">11.5 涨到 11 月底的 45.7</span></span>
+      <span leaf="">。人类 key 几乎没有经历这种变化，全年都稳定在每个输出 token 约 8 个输入 token。这一变化几乎完全由智能体 key 驱动：从 1 月平均每个输出 token 带 61 个输入，到 11 月的 94 个。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-V.6.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 V.6 · 11 个继任模型中有 7 个以更低标价发布</span></span><br>
+      <span leaf="">各家族 1 月最常用模型与 11 月继任者的每百万 token 标价，按 1 月平台输入、输出与缓存结构计价。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">最后回到挂牌价本身。模型实验室很少给已有模型打折，它们更愿意在发布继任者时重置价格。在 11 个主要模型家族中（把每个家族 1 月的头号模型与 11 月的继任者按 1 月平台 token 结构对比），有七个发布得更便宜。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">降幅最陡的落在更小、更高频的档位：</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">Haiku 5.5 比 Haiku 4.5 低 85%</span></span>
+      <span leaf="">（1.08 降到 0.16 美元／百万 token）领跑；GPT-6 Luna 比 GPT-5 mini 低 68%（0.33 降到 0.11 美元）；DeepSeek V4.1 Flash 1017 比 V3.2 低 37%（0.25 降到 0.16 美元）。连 Anthropic 的旗舰档位也下探：Sonnet 5.5 降 34%，Opus 5.5 降 20%。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">价格也会、也确实会上涨——实验室用更强的发布向上走。Moonshot AI 的 Kimi K3.1 Pro 比 Kimi K2 高出 175%（0.69 涨到 1.91 美元），Gemini 3.8 Flash 比 Gemini 3 Flash 涨 38%，Z.ai 的 GLM 5.3 比 GLM 4.7 涨 36%。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-V.7.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 V.7 · 各家实验室降价的理由各不相同</span></span><br>
+      <span leaf="">各实验室每百万付费 token 的混合价格；模型类别合并了标价下调、开源与闭源构成变化以及新模型。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">2026 年，每一家主要实验室的每百万 token 价格都在下跌，但没有两家走的是同一条路。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">DeepSeek 降得最狠：从每百万 token 0.34 美元降到 0.03 美元，−90%。驱动力是更便宜的新发布（贡献 −43 个百分点）和缓存的巨大跃升（</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">缓存率从 8% 跳到 91%</span></span>
+      <span leaf="">）。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">Anthropic 降了 70%（2.72 降到 0.82 美元），是「降价与流量构成相互作用」的绝佳案例。Haiku 5.5、Sonnet 5.5、Opus 5.5 的挂牌价下调合计贡献 −31 个百分点（其中 Opus 贡献 −18）。同时，流量在两个方向上同时移动：在贵的一端，Opus 从占 Anthropic token 的 30% 升到 47%（更贵的 Fable 也拿到 6%）；但高性价比的 Haiku 也从 11% 翻倍到 24%，家族构成的影响最终几乎为零。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">Moonshot AI 靠 Kimi K3 和 K3.1 Pro 向上走，给其价格变化加了 62 个百分点；但更高的缓存率（37% 升到 91%）和输入密集的编程流量，最终还是把有效价格拉低了 30%（0.63 降到 0.44 美元）。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">Google 降得最少，−27%（0.72 降到 0.52 美元），被更贵的新模型（+9 个百分点）和较小的缓存提升（29% 升到 51%）拖住，其流量也更偏向人类。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-V.8.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 V.8 · 智能体流量的价格跌幅大于人类流量</span></span><br>
+      <span leaf="">按 API key 类型拆分的每百万付费 token 混合价格。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">按 key 类型拆分价格跌幅可以看出，智能体流量如何从 OpenRouter 上最贵的负载，翻转成最便宜的负载。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">1 月第一周，智能体 key 每百万 token 付 1.00 美元，高于人类 key 的 0.82 美元。到 11 月，智能体 key 降了 88%，</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">只需 0.12 美元，不到人类 key 的三分之一</span></span>
+      <span leaf="">。对智能体 key 来说，转向开源模型与提高缓存率的权重几乎相等；人类 key 从缓存和开源模型得到的收益小得多，主要靠新模型（−24 个百分点）获得节省。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-V.9.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 V.9 · 媒体创作的单位 token 成本仍然很高</span></span><br>
+      <span leaf="">分类 token 份额与每百万 token 平均价格；气泡大小表示请求数。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">在我们的任务分类法里，39 个任务的有效 token 价格横跨两个数量级以上，从嵌入的每百万 token 0.05 美元，到语音转写的</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">10.87 美元</span></span>
+      <span leaf="">。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">大多数高频文本工作集中在 0.07 到 0.28 美元／百万 token 的窄带内。软件实现（最大任务，占分类 token 的 18%）均价 0.15 美元，调试 0.12 美元，分类与打标（第二大，占 16%）均价 0.10 美元。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">媒体负载处在完全不同的价格体系：图像生成每百万 token 均价 3.15 美元，视频生成 6.32 美元，语音合成 9.53 美元，语音转写 10.87 美元。</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">媒体产生的 token 不到 1%，却占分类支出的 12%</span></span>
+      <span leaf="">。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">在纯文本任务中，数学与逻辑是唯一的异类：1.01 美元／百万 token，是软件实现混合价格的 6 倍多。解高阶数学，似乎离不开前沿模型的大量使用和长长的推理链。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-V.10.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 V.10 · 实验室家族里最便宜的模型，不一定是用得最多的</span></span><br>
+      <span leaf="">十家最大实验室中有付费流量的模型，10 月 5 日至 11 月 1 日；每行一家实验室，按 token 加权均价从高到低排列；每个气泡一个模型。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">这是 OpenRouter 上按 token 计最大的十家实验室。按 token 加权的平均价格横跨</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">36 倍</span></span>
+      <span leaf="">：从 xAI 的每百万付费 token 0.98 美元、Anthropic 的 0.86 美元，一直到 MiniMax 的 0.027 美元。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">十家中有六家，流量堆积在价格阶梯的最底端。截至 11 月 1 日的四周里，MiniMax M3.1 Flash（每百万 token 0.003 美元）承载了 MiniMax 81% 的 token。DeepSeek 两款最便宜的 Flash 发布（0.023 与 0.038 美元）合计占其 230 万亿 token 的 84%。即便是拥有 53 款付费模型、价格从 0.05 到 19.25 美元的 OpenAI，也遵循同一模式：最便宜的 GPT-6 Luna（0.052 美元）占了其 45% 的 token。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">但有些实验室的价格与 token 量关联要弱得多。在 Anthropic，旗舰 Claude Opus 5.5（0.85 美元）处理了 47% 的 token，是 Haiku 5.5 份额的三倍。Google 的头号模型 Gemini 3.8 Flash（0.48 美元，占其 28% 的 token）位置远高于更便宜的 Gemma 与 Flash Lite；Grok 4.7（0.89 美元）则承载了 xAI 三分之二的用量。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">最令人意外的是，Moonshot AI 的 Kimi K3（0.66 美元）驱动了其 70% 的 token。一家开源实验室的混合均价（0.59 美元）竟然高于 Google（0.56 美元）和 OpenAI（0.36 美元）。</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">「开源意味着便宜、闭源意味着昂贵」这种条件反射式的假设，如今越来越不成立</span></span>
+      <span leaf="">。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-V.11.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 V.11 · 2026 年 token 增长 52 倍，支出增长 8.4 倍</span></span><br>
+      <span leaf="">周付费 token、支出与每 token 平均价格，以 1 月 5 日当周为 1 倍，截至 11 月 23 日当周；仅统计付费用量。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">2026 年前九个月，AI 活像</span>
+      <span style="background:#FEE2E2;color:#991B1B;padding:2px 6px;border-radius:3px;font-weight:700;"><span leaf="">杰文斯悖论</span></span>
+      <span leaf="">的教科书案例。混合 token 价格下跌，开发者不断找到新的工作流去自动化，推动总支出与 token 用量一同上涨。从 1 月 5 日当周到 11 月 23 日当周，付费 token 增长 52 倍，单价下跌 84%，总付费支出攀升 8.4 倍。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">此后出现了一点摇摆。周付费支出在 10 月 5 日当周达到 1 月的 8.2 倍，随后横盘六周，11 月 16 日当周为 7.6 倍——尽管付费 token 已从 31 倍涨到 44 倍。直到 11 月最后一周，支出才重新超过 10 月水平。换成环比视角，分化更加刺眼：</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">到 11 月底，支出增速徘徊在低个位数，而 token 增速仍有 33%</span></span>
+      <span leaf="">。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">一种很明显的可能是：经过数月快速扩张后，开发者和企业对 AI 预算变得更自律；或者像 DeepSeek V4.1 Flash 1017 这样的超便宜智能体模型，临时吸收了本该流向更贵档位的需求。我们见过这种情况——2025 年 10、11 月和 2024 年底，周支出都曾停滞约六到七周，而两次都在随后四个月里翻了约两番。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">杰文斯悖论认为，新增的总消费可以超过最初的节省——但它没说要在多长时间内实现。我们可能会看到支出、token 与价格的关系随时间剧烈变化，而在足够长的周期里，它依然符合这个悖论的定义。</span>
+    </p>
+  </section>
+
+  <section style="padding:0 10px;">
+    <section style="height:1px;background:linear-gradient(to right,transparent,#FCA5A5,#DC2626,#FCA5A5,transparent);margin:0;">
+      <span leaf=""><br></span>
+    </section>
+  </section>
+
+  <section style="margin-top:48px;margin-bottom:28px;padding:0 10px;">
+    <section style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:14px;border-bottom:3px solid #DC2626;">
+      <section style="display:flex;align-items:center;">
+        <span style="display:inline-block;background:#DC2626;color:#FFFFFF;font-size:18px;font-weight:900;padding:4px 14px;border-radius:6px;margin-right:14px;line-height:1.3;"><span leaf="">06</span></span>
+        <section>
+          <p style="font-size:10px;color:#DC2626;font-weight:700;letter-spacing:3px;margin:0 0 2px;text-transform:uppercase;">
+            <span leaf="">INFERENCE MARKETPLACE</span>
+          </p>
+          <h3 style="font-size:18px;font-weight:800;color:#1C1917;margin:0;letter-spacing:0.5px;">
+            <span leaf="">推理市场</span>
+          </h3>
+        </section>
+      </section>
+    </section>
+
+    <section style="background:#FEF2F2;border:1px solid #FEE2E2;border-radius:10px;padding:16px 20px;margin-bottom:24px;">
+      <p style="font-size:26px;font-weight:900;color:#DC2626;margin:0 0 4px;line-height:1.15;"><span leaf="">65 → 108</span></p>
+      <p style="font-size:12px;color:#6B7280;margin:0;letter-spacing:0.5px;"><span leaf="">承载流量的推理服务商，2025 年 12 月对 2026 年 11 月</span></p>
+    </section>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-VI.1.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 VI.1 · 开源流量由越来越多的服务商承载</span></span><br>
+      <span leaf="">每月为每个开源模型提供服务的服务商数；紫色虚线为 90 分位：只有十分之一的开源模型拥有更多服务商。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">实验室一旦公开权重，任何拥有 GPU 的人都能竞争提供这些模型。11 月，OpenRouter 上有</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">50 家不同的服务商提供 DeepSeek V4.1 Flash 1017</span></span>
+      <span leaf="">。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">2025 年 12 月到 2026 年 11 月，OpenRouter 上承载流量的推理服务商从 65 家增至 108 家。这些服务商并没有均匀分布在整个目录上：开源模型平均服务商数从 12 月的 3.3 家升到 11 月的 4.4 家；但若按 token 量加权，同一平均值从 9 家翻了四倍到 38 家。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">推理云在许多方面都在遵循与开发者相同的幂律。服务商并不是在承载一条不断膨胀的长尾发布清单，而是</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">蜂拥向少数几个「当红」开源模型</span></span>
+      <span leaf="">——今天的智能体用量就住在那里。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">这当然是一把双刃剑。看着竞争最激烈的推理市场成本下降、质量上升固然令人惊叹，但也有人担心：新模型可能仅仅因为缺少可用算力，就无法打出影响力。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-VI.2.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 VI.2 · DeepSeek V4.1 Flash 1017 有 50 家服务商，价差 17 倍</span></span><br>
+      <span leaf="">为 DeepSeek V4.1 Flash 提供服务的各服务商每百万 token 有效价格；每个气泡一家服务商，大小表示总 token。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">一个模型，50 家服务商提供完全相同的权重。按理说价格会收敛到一个统一的大宗商品价，但事实并非如此。10 月 31 日到 11 月 30 日，有效价格横跨</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">近 17 倍</span></span>
+      <span leaf="">，从每百万 token 0.0064 美元到 0.107 美元，按 token 加权均价为 0.019 美元。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">开源推理并不是一场简单的「最低标价」竞赛。速度、可用率、缓存命中率与可用容量的组合，共同决定请求被路由到哪里；分钟级的性能波动，也能让 token 瞬间改道去新的服务商。再加上容量这层因素——几乎没有哪家服务商能独自扛下全部推理负载。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-VI.3.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 VI.3 · 高流量模型获得最多的服务商关注</span></span><br>
+      <span leaf="">开源模型的成本与服务商数量；气泡大小表示总 token。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">不出所料，token 流量强劲的模型，对推理服务商最有吸引力。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">是的，最拥挤的模型往往格外便宜：DeepSeek V4.1 Flash（41 家，0.04 美元）、DeepSeek V4.1 Flash 1017（38 家，0.02 美元）、GLM 5.3 Flash（42 家，0.06 美元）。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">但低价并不是吸引人群的原因。GLM 5.3 拥有全平台最多的服务商（43 家），均价仍有 0.22 美元；Kimi K3 也吸引了 24 家，均价 0.59 美元。与此同时，OpenRouter 上一些最便宜的模型——每百万 token 不到五分之一美分的微型专才——只有一两家服务商在跑。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">价格在发布时仍然重要：新模型（及其服务商）需要具备竞争力的单价，才会被开发者的负载考虑。但一旦模型赢下流量，</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">服务商就会跟着流量走，不管成本多少</span></span>
+      <span leaf="">。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-VI.4.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 VI.4 · 没有服务商能永久领先</span></span><br>
+      <span leaf="">各服务商按每月承载的开源 token 份额排名。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">想在某一天登上开源服务商排行榜榜首并不容易。整整一年里，这张榜单花样百出。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">近几个月最大的七家开源推理服务商中，有六家自去年 12 月以来至少拿过一次月度第一。MiniMax 在上半年领跑四个月，11 月跌到第六。Novita 在 1 月、5 月、7 月登顶，10 月滑到第七。Relace 直到 8 月还不在第一梯队，9 月直接跃升至第一，一个月后坐第五。就连期初和期末都在榜首的 DeepInfra，中途也一度掉到第五。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">每当新的旗舰模型发布，这张排名就会围绕</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">「谁能拉起大容量、快、缓存好的算力」</span></span>
+      <span leaf="">重新洗牌。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-VI.5.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 VI.5 · 实时市场激励更快、更高质量的 token</span></span><br>
+      <span leaf="">每个点是一个服务商端点，10 月 11 日至 11 月 30 日每日；绿色区域为路由器发送大部分请求的位置。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">要理解排名为何洗得这么快，得看看请求是如何被路由的。直到 10 月，OpenRouter 的默认路由器主要按输入 token 价格给服务商排序。这压低了价格，但也带来一些意外后果：便宜的端点即便变慢、变得不可靠，依然能赢下流量；而且把缓存和输出 token 算进去后，低输入价并不总等于低实际成本。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">10 月底，我们围绕一个简单的问题重建了路由器：</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">一个好答案实际上值多少钱？</span></span>
+      <span leaf="">新算法不再只看标价，而是实时追踪每个端点的「路由成本」——涵盖实际有效价格（含缓存命中率）、速度（首 token 延迟与吞吐）、可靠性、限流，以及输出质量（比如工具调用是否规范）。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">上图的绿色区域，就是这种市场激励在起作用。位于绿区内的端点（总成本在最佳端点预期总成本的 1.3 倍以内）会吃掉绝大部分请求——这意味着更快、更可靠的服务商可以标更高的价，仍然赢得流量。新路由器 10 月中覆盖全部流量、11 月初扩展到所有模型之后，竞争带显著收窄。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">服务商做出了回应。两个模型上，约一半活跃服务商（V4.1 Flash 1017 的 51 家中有 27 家，GLM 5.3 Flash 的 41 家中有 22 家）在 11 月至少有一天冲进绿区。考虑到绿区本身还在向右下方移动——全面要求更高速度与更低的每 token 总价——这更显难得。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">我们预计，路由激励机制未来的迭代，将继续压低开源模型的价格，并把更高比例的潜在 token 奖励给最好的推理服务商。</span>
+    </p>
+  </section>
+
+  <section style="padding:0 10px;">
+    <section style="height:1px;background:linear-gradient(to right,transparent,#FCA5A5,#DC2626,#FCA5A5,transparent);margin:0;">
+      <span leaf=""><br></span>
+    </section>
+  </section>
+
+  <section style="margin-top:48px;margin-bottom:28px;padding:0 10px;">
+    <section style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:14px;border-bottom:3px solid #DC2626;">
+      <section style="display:flex;align-items:center;">
+        <span style="display:inline-block;background:#DC2626;color:#FFFFFF;font-size:18px;font-weight:900;padding:4px 14px;border-radius:6px;margin-right:14px;line-height:1.3;"><span leaf="">07</span></span>
+        <section>
+          <p style="font-size:10px;color:#DC2626;font-weight:700;letter-spacing:3px;margin:0 0 2px;text-transform:uppercase;">
+            <span leaf="">AI IN ORGANIZATIONS</span>
+          </p>
+          <h3 style="font-size:18px;font-weight:800;color:#1C1917;margin:0;letter-spacing:0.5px;">
+            <span leaf="">组织中的 AI</span>
+          </h3>
+        </section>
+      </section>
+    </section>
+
+    <section style="background:#FEF2F2;border:1px solid #FEE2E2;border-radius:10px;padding:16px 20px;margin-bottom:24px;">
+      <p style="font-size:26px;font-weight:900;color:#DC2626;margin:0 0 4px;line-height:1.15;"><span leaf="">3.2 → 4.6</span></p>
+      <p style="font-size:12px;color:#6B7280;margin:0;letter-spacing:0.5px;"><span leaf="">每个付费账户平均使用的模型数，2026 年 1 月对 11 月</span></p>
+    </section>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-VII.1.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 VII.1 · 最偏爱多模型的 AI 创业公司，一个月用 19 个模型</span></span><br>
+      <span leaf="">2026 年 1 月至 11 月，各付费账户每自然月使用的不同模型（或实验室）数，按客户类型拆分。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">正如 OpenRouter 用户画像所预期的那样，单一模型账户少之又少。2026 年 1 月到 11 月，OpenRouter 付费账户平均在用模型数从</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">3.2 个扩到 4.6 个</span></span>
+      <span leaf="">。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">即便看中位数，多模型路由也已是常态：10 月，典型创业公司同时跑 4 个模型、跨 3 家实验室，典型企业跑 3 个模型、跨 2 家。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">到 11 月，前 10% 的创业公司（90 分位）单月路由</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">19 个模型、8 家实验室</span></span>
+      <span leaf="">，1 月为 15 个和 7 家；前 10% 的企业同步上爬，从 14 个升到 18 个。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">即使每家公司用的模型数在上升，组织往往仍把大部分用量压在一个模型上。这种</span>
+      <span style="background:#FEE2E2;color:#991B1B;padding:2px 6px;border-radius:3px;font-weight:700;"><span leaf="">「轮毂辐条」</span></span>
+      <span leaf="">式结构——一个模型当「日常主力」，其余模型按具体负载分发——适用于今天 OpenRouter 上约 60% 的组织。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-VII.2.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 VII.2 · 57% 的企业 11 月比 6 月用了更多 token，但近三分之一支出下降</span></span><br>
+      <span leaf="">6 月与 11 月支出均达 100 美元以上的企业账户；支出上升 10% 以上才算花得更多。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">在一个更小范围的实验里，我们追踪了 2734 个 6 月支出至少 100 美元、11 月仍在付费、且日均付费 token 量变动幅度至少 10% 的企业账户。其中 57% 在 11 月每天的 token 发送量高于 6 月；而这批增长账户里，</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">有 31% 花的钱持平甚至更少</span></span>
+      <span leaf="">。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">创业公司紧随其后：52% 在 11 月的 token 用量高于 6 月，其中三分之一的增长账户支出持平或更少。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">这就是竞争性多模型市场的回报：</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">AI 用量可以大幅增长，而支出增长放缓甚至逆转</span></span>
+      <span leaf="">。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-VII.3.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 VII.3 · 组织最关心哪些限制？</span></span><br>
+      <span leaf="">各客户类型的护栏占比。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">支出上限是普遍的起点：大型组织（49%）、创业公司（46%）和开发者（45%）设置的护栏里，近一半都包含它。在简单的支出上限之外，客户对更精细限制的使用差异很大。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">大型组织重度依赖零数据留存（ZDR，占其护栏的 37%），其次是模型黑白名单（27%）与服务商控制（25%）。爱好者恰好反过来：服务商黑白名单以 38% 居首，而设置 ZDR 的护栏不到五分之一。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">严格的数据地域锁定在任何地方都仍属罕见：即便在大型组织，也只出现在 4% 的护栏中（不过近几个月对区域内路由的需求有所激增）。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-VII.4.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 VII.4 · 支出上限很常见，却很少被触达</span></span><br>
+      <span leaf="">10 月设置支出上限的 10 万以上护栏，以及触达上限的比例。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">OpenRouter 上的 24.7 万个护栏中，43% 设置了支出上限。但在 10 月，受这些上限约束的活跃 API key，几乎没有一个真正触发过。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">95% 设置了支出上限的 API key 始终低于限额的 80%，</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">只有 2% 真正触顶</span></span>
+      <span leaf="">。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">也许支出上限本身确实影响了这些护栏账户内的用量，但它们更像是在扮演断路器：存在的目的是防止意外的最坏情况失败，而不是给正常生产流量限速。</span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-VII.5.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 VII.5 · ZDR 正成为更多用量的前提</span></span><br>
+      <span leaf="">开启 ZDR（当前设置）的账户月度份额。</span>
+    </p>
+
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">零数据留存（ZDR）会把路由限制在承诺不记录、不留存提示词与补全内容的推理服务商上，如今</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">已成为企业 AI 方案的默认组成部分</span></span>
+      <span leaf="">。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">开启 ZDR 的账户虽然只占很小一撮，却贡献了 OpenRouter 全部 token 的 16% 和总支出的 22%（一年前支出占比为 9%）。</span>
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;line-height:1.8;text-align:justify;">
+      <span leaf="">ZDR 不再是冷门的合规模块。如今在 OpenRouter 上，每花出去一美元，就有超过五分之一来自开启了 ZDR 的账户。对追逐高价值企业负载的推理服务商来说，</span>
+      <span style="border-bottom:2px solid #FECACA;font-weight:600;"><span leaf="">支持 ZDR 已是入场资格，而非差异化卖点</span></span>
+      <span leaf="">。</span>
+    </p>
+  </section>
+
+  <section style="padding:0 10px;">
+    <section style="height:1px;background:linear-gradient(to right,transparent,#FCA5A5,#DC2626,#FCA5A5,transparent);margin:0;">
+      <span leaf=""><br></span>
+    </section>
+  </section>
+
+  <section style="margin-top:48px;margin-bottom:28px;padding:0 10px;">
+    <section style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:14px;border-bottom:3px solid #DC2626;">
+      <section style="display:flex;align-items:center;">
+        <span style="display:inline-block;background:#DC2626;color:#FFFFFF;font-size:18px;font-weight:900;padding:4px 14px;border-radius:6px;margin-right:14px;line-height:1.3;"><span leaf="">08</span></span>
+        <section>
+          <p style="font-size:10px;color:#DC2626;font-weight:700;letter-spacing:3px;margin:0 0 2px;text-transform:uppercase;">
+            <span leaf="">DATA AND METHODOLOGY</span>
+          </p>
+          <h3 style="font-size:18px;font-weight:800;color:#1C1917;margin:0;letter-spacing:0.5px;">
+            <span leaf="">数据与方法</span>
+          </h3>
+        </section>
+      </section>
+    </section>
+
+    <section style="background:#FEF2F2;border:1px solid #FEE2E2;border-radius:10px;padding:16px 20px;margin-bottom:24px;">
+      <p style="font-size:26px;font-weight:900;color:#DC2626;margin:0 0 4px;line-height:1.15;"><span leaf="">3.13Q · 209B</span></p>
+      <p style="font-size:12px;color:#6B7280;margin:0;letter-spacing:0.5px;"><span leaf="">2025 年 12 月至 2026 年 11 月的 token 与生成次数</span></p>
+    </section>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-VIII.1-full.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 VIII.1 · 同比 token 增长 2365%，生成次数增长 595%</span></span>
+    </p>
+
+    <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);margin-bottom:8px;">
+      <section style="margin:0;border-radius:8px;overflow:hidden;">
+        <span leaf=""><img src="https://acelit.github.io/h/state-of-ai-2026-v2/fig-VIII.2-full.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+      </section>
+    </section>
+    <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:0 0 24px;line-height:1.7;">
+      <span style="font-weight:700;color:#991B1B;"><span leaf="">图 VIII.2 · 定义</span></span><br>
+      <span leaf="">报告中使用的关键术语与统计口径，中文译文如下。</span>
+    </p>
+
+    <section style="background:#FEF2F2;border:1px solid #FEE2E2;border-radius:10px;padding:18px 20px;margin-bottom:24px;">
+      <section style="margin-bottom:14px;">
+        <p style="margin:0 0 2px;font-size:13px;font-weight:800;color:#991B1B;"><span leaf="">Token</span></p>
+        <p style="margin:0;font-size:13px;color:#4B5563;line-height:1.8;"><span leaf="">输入 token 加输出 token。</span></p>
+      </section>
+      <section style="margin-bottom:14px;">
+        <p style="margin:0 0 2px;font-size:13px;font-weight:800;color:#991B1B;"><span leaf="">支出</span></p>
+        <p style="margin:0;font-size:13px;color:#4B5563;line-height:1.8;"><span leaf="">用户为推理实际支付的费用，不含自带密钥（BYOK）。</span></p>
+      </section>
+      <section style="margin-bottom:14px;">
+        <p style="margin:0 0 2px;font-size:13px;font-weight:800;color:#991B1B;"><span leaf="">生成</span></p>
+        <p style="margin:0;font-size:13px;color:#4B5563;line-height:1.8;"><span leaf="">单次模型请求：每一次返回响应的 API 调用计为一次生成。</span></p>
+      </section>
+      <section style="margin-bottom:14px;">
+        <p style="margin:0 0 2px;font-size:13px;font-weight:800;color:#991B1B;"><span leaf="">混合价格</span></p>
+        <p style="margin:0;font-size:13px;color:#4B5563;line-height:1.8;"><span leaf="">支出除以 token 数，按每百万 token 计。</span></p>
+      </section>
+      <section style="margin-bottom:14px;">
+        <p style="margin:0 0 2px;font-size:13px;font-weight:800;color:#991B1B;"><span leaf="">付费用量（第三部分）</span></p>
+        <p style="margin:0;font-size:13px;color:#4B5563;line-height:1.8;"><span leaf="">仅统计 Completions API；排除免费模型、BYOK、经销商、内部与封禁账户，以及隐身模型。</span></p>
+      </section>
+      <section style="margin-bottom:14px;">
+        <p style="margin:0 0 2px;font-size:13px;font-weight:800;color:#991B1B;"><span leaf="">增长数字</span></p>
+        <p style="margin:0;font-size:13px;color:#4B5563;line-height:1.8;"><span leaf="">平台口径：token 25 倍、支出 9 倍（2025 年 12 月至 2026 年 11 月同比，图 II.1）。第三部分口径：39 倍 token、7.6 倍支出、单价 −81%（2026 自然年至 11 月 9 日当周）。</span></p>
+      </section>
+      <section style="margin-bottom:14px;">
+        <p style="margin:0 0 2px;font-size:13px;font-weight:800;color:#991B1B;"><span leaf="">价格拆解</span></p>
+        <p style="margin:0;font-size:13px;color:#4B5563;line-height:1.8;"><span leaf="">每个模型按自身的缓存与输出结构，以未缓存输入、缓存输入和输出的挂牌价计算；各驱动用 Shapley 分解拆分，比较 1 月 5 日当周与 11 月 9 日当周；「计费价对挂牌价」为剩余项，即实际计费支出相对挂牌价的差。</span></p>
+      </section>
+      <section style="margin-bottom:14px;">
+        <p style="margin:0 0 2px;font-size:13px;font-weight:800;color:#991B1B;"><span leaf="">开源权重</span></p>
+        <p style="margin:0;font-size:13px;color:#4B5563;line-height:1.8;"><span leaf="">权重公开的模型。</span></p>
+      </section>
+      <section style="margin-bottom:14px;">
+        <p style="margin:0 0 2px;font-size:13px;font-weight:800;color:#991B1B;"><span leaf="">BYOK</span></p>
+        <p style="margin:0;font-size:13px;color:#4B5563;line-height:1.8;"><span leaf="">自带密钥：使用客户自己的服务商密钥发送的请求。</span></p>
+      </section>
+      <section style="margin-bottom:14px;">
+        <p style="margin:0 0 2px;font-size:13px;font-weight:800;color:#991B1B;"><span leaf="">隐身</span></p>
+        <p style="margin:0;font-size:13px;color:#4B5563;line-height:1.8;"><span leaf="">未公布的模型（作者标注 stealth 或 OpenRouter alpha/beta）；已排除。</span></p>
+      </section>
+      <section style="margin-bottom:14px;">
+        <p style="margin:0 0 2px;font-size:13px;font-weight:800;color:#991B1B;"><span leaf="">智能体 / 混合 / 人类 key</span></p>
+        <p style="margin:0;font-size:13px;color:#4B5563;line-height:1.8;"><span leaf="">API key 的月度智能体评分：不低于 0.5 / 0.25 到 0.5 / 低于 0.25。</span></p>
+      </section>
+      <section style="margin-bottom:14px;">
+        <p style="margin:0 0 2px;font-size:13px;font-weight:800;color:#991B1B;"><span leaf="">任务分类法</span></p>
+        <p style="margin:0;font-size:13px;color:#4B5563;line-height:1.8;"><span leaf="">对生成样本运行的自动分类器，自 2026 年 9 月 24 日起。</span></p>
+      </section>
+      <section style="margin-bottom:14px;">
+        <p style="margin:0 0 2px;font-size:13px;font-weight:800;color:#991B1B;"><span leaf="">Y1 / Y2</span></p>
+        <p style="margin:0;font-size:13px;color:#4B5563;line-height:1.8;"><span leaf="">2024 年 12 月至 2025 年 11 月 / 2025 年 12 月至 2026 年 11 月。</span></p>
+      </section>
+      <section>
+        <p style="margin:0 0 2px;font-size:13px;font-weight:800;color:#991B1B;"><span leaf="">截止口径</span></p>
+        <p style="margin:0;font-size:13px;color:#4B5563;line-height:1.8;"><span leaf="">每张图标注其统计窗口：周度序列截至所分析的最后一个完整周（11 月 9 日或 11 月 23 日当周），月度序列截至最后一个完整月；数据集截至 2026 年 11 月 30 日。</span></p>
+      </section>
+    </section>
+  </section>
+
+  <section style="padding:0 10px;">
+    <section style="text-align:center;margin:0 0 32px;">
+      <section style="display:flex;align-items:center;justify-content:center;">
+        <span style="height:2px;width:60px;background:linear-gradient(to right,transparent,#DC2626);margin-right:12px;"><span leaf=""><br></span></span>
+        <span style="font-size:11px;color:#DC2626;letter-spacing:3px;font-weight:700;"><span leaf="">END</span></span>
+        <span style="height:2px;width:60px;background:linear-gradient(to left,transparent,#DC2626);margin-left:12px;"><span leaf=""><br></span></span>
+      </section>
+    </section>
+  </section>
+
+</section>
+
+</body>
+</html>
