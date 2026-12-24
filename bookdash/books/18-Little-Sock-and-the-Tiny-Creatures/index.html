@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Sock and the Tiny Creatures · 小袜子和小不点儿</title>
+<style>
+  :root { --ink: #2f241c; --paper: #ffffff; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: #2b2018;
+    overflow: hidden;
+    font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage { position: fixed; inset: 0; display: grid; place-items: center; padding-bottom: 76px; }
+  .book {
+    position: relative;
+    width: min(100vw, calc((100vh - 76px) * 1792 / 1472));
+    aspect-ratio: 1792 / 1472;
+    container-type: inline-size;
+    background: var(--paper);
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+  }
+  .page { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .45s ease; }
+  .page.active { opacity: 1; visibility: visible; }
+
+  .art { position: absolute; left: 0; top: 0; width: 100%; height: 60.869565%; overflow: hidden; }
+  .art img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .page.solo .art { top: 19.565217%; }
+  .band {
+    position: absolute; left: 0; right: 0; top: 60.869565%; bottom: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0 4.0cqw;
+    color: var(--ink);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .en { font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", sans-serif; font-size: 1.748cqw; line-height: 1.32; }
+  .zh { font-family: "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 1.840cqw; line-height: 1.42; }
+  .en p, .zh p { margin: 0; }
+  .en p + p, .zh p + p { margin-top: 0.42em; }
+  .rule { width: 8cqw; height: 1px; background: rgba(47, 36, 28, .22); margin: 0.75em 0; }
+
+  .cover { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr auto 1fr;
+           align-items: center; }
+  .cover img { height: min(100%, 50cqw); width: auto; display: block; }
+  .cover .side { padding: 0 2cqw; text-align: center; color: var(--ink); }
+  .cover .side .zh { font-family: "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 3.1cqw; line-height: 1.4; }
+  .cover .side .note { margin-top: 1.4cqw; font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+                       font-size: 1.5cqw; letter-spacing: .1em; opacity: .55; }
+
+  .back {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0 11cqw;
+    color: var(--ink);
+    text-align: center;
+    font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  .back img { width: 13cqw; height: auto; display: block; }
+  .back .t1 { margin-top: 2.2cqw; font-size: 3.0cqw; font-style: italic; }
+  .back .t2 { margin-top: .7cqw; font-size: 1.8cqw; }
+  .back .t3 { margin-top: 1.5cqw; font-size: 1.2cqw; line-height: 1.45; }
+  .back a { color: inherit; }
+
+  .nav {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 14px;
+    color: #f3e6d0; font-size: 14px; user-select: none;
+  }
+  .nav button {
+    width: 38px; height: 38px; border: none; border-radius: 50%;
+    background: rgba(255, 250, 238, .16); color: #fff; font-size: 18px; cursor: pointer;
+    transition: background .2s;
+  }
+  .nav button:hover { background: rgba(255, 250, 238, .32); }
+  .nav .counter { min-width: 68px; text-align: center; letter-spacing: .08em; opacity: .85; }
+  .hint { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); color: #f3e6d0; font-size: 13px; opacity: .55; transition: opacity .6s; }
+  .hint.hide { opacity: 0; }
+
+  @media print {
+    @page { size: 1792px 1472px; margin: 0; }
+    html, body { overflow: visible; background: #fff; height: auto; }
+    #stage { position: static; display: block; padding: 0; }
+    .book { width: 1792px; height: auto; aspect-ratio: auto; box-shadow: none; overflow: visible; }
+    .page {
+      position: relative; inset: auto;
+      width: 1792px; height: 1472px;
+      opacity: 1; visibility: visible;
+      break-after: page; page-break-after: always;
+    }
+    .page:last-child { break-after: auto; page-break-after: auto; }
+    .nav, .hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="book" id="book">
+    <section class="page active">
+      <div class="cover">
+        <div class="side">
+          <div class="zh">小袜子<br>和小不点儿</div>
+          <div class="note">中英对照版</div>
+        </div>
+        <img src="images/00_cover.jpg" alt="《小袜子和小不点儿》封面。 Front cover of Little Sock and the Tiny Creatures.">
+        <div class="side"></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/01.jpg" alt="小袜子和别的袜子一起待在洗衣篮里。 Little Sock is in the laundry basket with the other socks."></div>
+      <div class="band">
+        <div class="zh"><p>今天是袜子们洗澡的日子。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/02.jpg" alt="小袜子从篮子里掉出来，掉到离别的袜子很远的地方。 Little Sock falls out the basket. He falls far away from the other socks."></div>
+      <div class="band">
+        <div class="zh"><p>哎呀！小袜子掉出去了！</p><p>“我得回家。”小袜子说。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/03.jpg" alt="小袜子问玩具们怎么回家。 Little Sock asks the toys how to get home."></div>
+      <div class="band">
+        <div class="zh"><p>“你知道回家的路吗？”小袜子问。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/04.jpg" alt="机器人递给他一块饼干。小袜子开着玩具车走了，饼干放在后座上。 Robot hands him a cracker. Little Sock drives off in the toy car with the cracker on the back seat."></div>
+      <div class="band">
+        <div class="zh"><p>“不知道，不过把这个拿上。”机器人说。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/05.jpg" alt="小袜子把头探进老鼠洞。老鼠坐在桌边打扑克。 Little Sock pokes his head into a mouse hole. Mouse is at his table playing Poker."></div>
+      <div class="band">
+        <div class="zh"><p>“你知道回家的路吗？”小袜子问。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/06.jpg" alt="老鼠递给小袜子一块饼干。 Mouse hands Little Sock a cracker."></div>
+      <div class="band">
+        <div class="zh"><p>“不知道，不过把这个拿上。”老鼠说。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/07.jpg" alt="在老鼠家外面，小袜子遇到一只蜘蛛。它的网上挂满了纽扣。 Outide Mouse&#x27;s house, Little Sock meets a spider. Its web is filled with buttons."></div>
+      <div class="band">
+        <div class="zh"><p>“你知道回家的路吗？”小袜子问。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/08.jpg" alt="蜘蛛从网边的一堆收藏里递给小袜子一颗蓝色弹珠。弹珠滚走了。 Spider hands Little Sock a blue marble from a collection by his web. The marble rolls away."></div>
+      <div class="band">
+        <div class="zh"><p>“不知道，不过拿去……哎呀！”</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/09.jpg" alt="弹珠继续滚走了。 The marble continues to roll away."></div>
+      <div class="band">
+        <div class="zh"><p>“也许弹珠知道回家的路。”小袜子说。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/10.jpg" alt="弹珠滚到一只五斗柜旁边停下了。 The marble stops rolling by a chest of drawers."></div>
+      <div class="band">
+        <div class="zh"><p>“它真的知道！”小袜子说。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/11.jpg" alt="小袜子坐在抽屉里，别的袜子也在。 Little Sock sits in the drawer with the other socks."></div>
+      <div class="band">
+        <div class="zh"><p>小袜子很开心。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/12.jpg" alt="一页手作说明，教你做一只纽扣眼睛的小袜子。 "></div>
+      <div class="band">
+        <div class="zh"><p>每只袜子都有不同的性格，挑一只你最喜欢的吧。</p><p>做一只你自己的小袜子</p><p>你需要准备：</p><p>• 一只袜子</p><p>• 两颗纽扣</p><p>• 针和线</p><p>• 一位大人来帮忙</p><p>做法</p><p>请大人帮你把纽扣缝到袜子上。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="back">
+        <img src="images/logo.jpg" alt="Book Dash">
+        <div class="t1">Little Sock and the Tiny Creatures · 小袜子和小不点儿</div>
+        <div class="t2">Created by Lili Probart, Jon Keevy, Chani Coetzee · 作者：Lili Probart、Jon Keevy、Chani Coetzee</div>
+        <div class="t3">This work is licensed under a Creative Commons Attribution 4.0 International License. This means you are free to share (copy and redistribute the material in any medium or format) and adapt (remix, transform, and build upon the material) for any purpose, even commercially, as long as you give appropriate credit, with a link to your source, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.</div>
+        <div class="t3">本作品采用知识共享 署名 4.0 国际许可协议（CC BY 4.0）授权。你可以自由地分享（以任何媒介或格式复制、再分发本材料）和改编（对本材料进行混编、转换或再创作），用于任何用途，包括商业用途；只需注明出处、附上来源链接，并说明是否做过改动。你可以以任何合理的方式这样做，但不得暗示许可方为你或你的使用背书。</div>
+        <div class="t3">Changes made in this edition: the artwork is the publisher&#x27;s own interior spread, resampled to 896 px high and otherwise untouched, so the English text printed on it is the publisher&#x27;s own typesetting. A band carrying the Chinese translation was added under each page, and the whole book was translated into Chinese.</div>
+        <div class="t3">本版改动：插图直接采用出版方自己的内页对开图，仅重采样到 896 像素高，未作其他改动，图上的英文是出版方原有的排版。每页下方新增一条中文译文带；全书译为中文。</div>
+        <div class="t3">Source / 来源：<a href="https://bookdash.github.io/bookdash-books/little-sock/en/">https://bookdash.github.io/bookdash-books/little-sock/en/</a></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="hint" id="hint">Click the picture or press &#8592; &#8594; to turn the page</div>
+<div class="nav">
+  <button id="prev" aria-label="Previous page">&#8249;</button>
+  <span class="counter" id="counter">1 / 14</span>
+  <button id="next" aria-label="Next page">&#8250;</button>
+</div>
+
+<script>
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const counter = document.getElementById('counter');
+  const hint = document.getElementById('hint');
+
+  function show(n) {
+    const i = Math.max(0, Math.min(pages.length - 1, n));
+    pages.forEach((p, k) => p.classList.toggle('active', k === i));
+    counter.textContent = (i + 1) + ' / ' + pages.length;
+    hint.classList.add('hide');
+    return i;
+  }
+  let idx = 0;
+  document.getElementById('prev').addEventListener('click', () => { idx = show(idx - 1); });
+  document.getElementById('next').addEventListener('click', () => { idx = show(idx + 1); });
+  document.getElementById('book').addEventListener('click', (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    idx = show(e.clientX - r.left < r.width / 2 ? idx - 1 : idx + 1);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); idx = show(idx + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); idx = show(idx - 1); }
+    if (e.key === 'Home') idx = show(0);
+    if (e.key === 'End') idx = show(pages.length - 1);
+  });
+
+  pages.forEach((p) => { const im = p.querySelector('img'); if (im) { const pre = new Image(); pre.src = im.src; } });
+  const start = parseInt(location.hash.replace('#p=', ''), 10);
+  idx = show(isNaN(start) ? 0 : start - 1);
+</script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zanele Situ: My Story · 扎内莱·西图：我的故事</title>
+<style>
+  :root { --ink: #2f241c; --paper: #dceadf; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: #2b2018;
+    overflow: hidden;
+    font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage { position: fixed; inset: 0; display: grid; place-items: center; padding-bottom: 76px; }
+  .book {
+    position: relative;
+    width: min(100vw, calc((100vh - 76px) * 1792 / 1472));
+    aspect-ratio: 1792 / 1472;
+    container-type: inline-size;
+    background: var(--paper);
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+  }
+  .page { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .45s ease; }
+  .page.active { opacity: 1; visibility: visible; }
+
+  .art { position: absolute; left: 0; top: 0; width: 100%; height: 60.869565%; overflow: hidden; }
+  .art img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .page.solo .art { top: 19.565217%; }
+  .band {
+    position: absolute; left: 0; right: 0; top: 60.869565%; bottom: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0 4.0cqw;
+    color: var(--ink);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .en { font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", sans-serif; font-size: 1.900cqw; line-height: 1.32; }
+  .zh { font-family: "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 2.000cqw; line-height: 1.42; }
+  .en p, .zh p { margin: 0; }
+  .en p + p, .zh p + p { margin-top: 0.42em; }
+  .rule { width: 8cqw; height: 1px; background: rgba(47, 36, 28, .22); margin: 0.75em 0; }
+
+  .cover { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr auto 1fr;
+           align-items: center; }
+  .cover img { height: min(100%, 50cqw); width: auto; display: block; }
+  .cover .side { padding: 0 2cqw; text-align: center; color: var(--ink); }
+  .cover .side .zh { font-family: "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 3.1cqw; line-height: 1.4; }
+  .cover .side .note { margin-top: 1.4cqw; font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+                       font-size: 1.5cqw; letter-spacing: .1em; opacity: .55; }
+
+  .back {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0 11cqw;
+    color: var(--ink);
+    text-align: center;
+    font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  .back img { width: 13cqw; height: auto; display: block; }
+  .back .t1 { margin-top: 2.2cqw; font-size: 3.0cqw; font-style: italic; }
+  .back .t2 { margin-top: .7cqw; font-size: 1.8cqw; }
+  .back .t3 { margin-top: 1.5cqw; font-size: 1.2cqw; line-height: 1.45; }
+  .back a { color: inherit; }
+
+  .nav {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 14px;
+    color: #f3e6d0; font-size: 14px; user-select: none;
+  }
+  .nav button {
+    width: 38px; height: 38px; border: none; border-radius: 50%;
+    background: rgba(255, 250, 238, .16); color: #fff; font-size: 18px; cursor: pointer;
+    transition: background .2s;
+  }
+  .nav button:hover { background: rgba(255, 250, 238, .32); }
+  .nav .counter { min-width: 68px; text-align: center; letter-spacing: .08em; opacity: .85; }
+  .hint { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); color: #f3e6d0; font-size: 13px; opacity: .55; transition: opacity .6s; }
+  .hint.hide { opacity: 0; }
+
+  @media print {
+    @page { size: 1792px 1472px; margin: 0; }
+    html, body { overflow: visible; background: #fff; height: auto; }
+    #stage { position: static; display: block; padding: 0; }
+    .book { width: 1792px; height: auto; aspect-ratio: auto; box-shadow: none; overflow: visible; }
+    .page {
+      position: relative; inset: auto;
+      width: 1792px; height: 1472px;
+      opacity: 1; visibility: visible;
+      break-after: page; page-break-after: always;
+    }
+    .page:last-child { break-after: auto; page-break-after: auto; }
+    .nav, .hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="book" id="book">
+    <section class="page active">
+      <div class="cover">
+        <div class="side">
+          <div class="zh">扎内莱·西图<br>我的故事</div>
+          <div class="note">中英对照版</div>
+        </div>
+        <img src="images/00_cover.jpg" alt="《扎内莱·西图：我的故事》封面。 Front cover of Zanele Situ: My Story.">
+        <div class="side"></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/01.jpg" alt="年轻健康的扎内莱和爸爸在户外玩耍。妈妈在一旁看着。 A young and healthy Zanele plays outside with her father. Her mother looks on."></div>
+      <div class="band">
+        <div class="zh"><p>我出生在夏天，出生在东开普省一个叫马塔蒂勒的小镇。马塔蒂勒靠近莱索托，那里有很多山。到了冬天，<br>群山都被白雪覆盖。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/02.jpg" alt="扎内莱躺在病床上。妈妈很担心。医生说扎内莱的身体出了问题。 Zanele lies in a hospital bed. Her mother is worried. The doctor explains that something is wrong with Zanele."></div>
+      <div class="band">
+        <div class="en"><p>My father was a builder and he moved from place to place to find work. We moved to Lesotho and that’s <br>where I started school. I was very happy. But when I was eleven years old, I grew tired and weak, and <br>then I couldn’t walk. My parents took me to the hospital.</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>我爸爸是建筑工人，为了找活儿干，他从一个地方搬到另一个地方。我们搬到了莱索托，我就是在那里开<br>始上学的。我非常快乐。可是我十一岁那年，变得又累又虚弱，后来连路都走不了了。爸爸妈妈带我去了<br>医院。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/03.jpg" alt="扎内莱躺在病床上。医生推来一把轮椅。他说扎内莱的脊柱感染了结核。 Zanele lies in the hospital bed. The doctor brings a wheelchair. He says that Zanele has TB in her spine."></div>
+      <div class="band">
+        <div class="zh"><p>我不得不在医院里住了三年。我非常累，每天都要睡好几个小时。三年以后，医生告诉我，我再也不能走<br>路了。我非常难过，因为我热爱运动。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/04.jpg" alt="扎内莱坐在轮椅上，在户外。一位教练在她面前举着一支标枪，问她能扔多远。 Zanele sits outside in her wheelchair. A sports coach holds a javelin in front of her. He asks her how far she can throw it."></div>
+      <div class="band">
+        <div class="zh"><p>我去了乌姆塔塔的一所特殊学校，老师们鼓励我。那是一所非常忙碌的学校，有很多活动，比如运动和缝<br>纫。周末我们有活儿要干：打扫房间、擦亮鞋子、擦洗轮椅。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/05.jpg" alt="扎内莱在轮椅上练习投掷。最后她投出了标枪。 Zanele practises throwing things from her wheelchair. Eventually she throws the javelin."></div>
+      <div class="band">
+        <div class="en"><p>I decided to keep trying, and never give up. If you have a disability, you can still do something you love. <br>I love to see how far I can go, so I entered a competition. I won a bronze medal for shot putt, a silver <br>medal for discus and a gold medal for javelin.</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>我决定继续努力，永不放弃。如果你有残疾，你依然可以做你热爱的事。我喜欢看看自己到底能走多远，<br>于是我参加了一场比赛。我拿到了铅球铜牌、铁饼银牌和标枪金牌。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/06.jpg" alt="扎内莱在轮椅上举重。教练在鼓励她。扎内莱一边缝东西，一边听收音机里的音乐。 Zanele lifts weights in her wheelchair. Her coach encourages her. Zanele sews and listens to music on the radio."></div>
+      <div class="band">
+        <div class="zh"><p>我想把运动练得越来越好，所以我训练得非常刻苦。</p><p>休息的时候，我喜欢缝东西，也喜欢听福音音乐。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/07.jpg" alt="扎内莱得到一座奖杯。她梦想在残奥会上获胜。 Zanele receives a trophy. She dreams of winning at the Paralympics."></div>
+      <div class="band">
+        <div class="en"><p>I entered more competitions and I got many medals and prizes. I started to dream about maybe <br>competing in the Paralympics one day.</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>我参加了更多的比赛，拿到了许多奖牌和奖品。我开始梦想，也许有一天能参加残奥会。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/08.jpg" alt="在残奥会上，残疾运动员们举着各自国家的旗帜入场。扎内莱举着南非国旗。 At the Paralympics disabled sportsmen and women parade with their national flags . Zanele holds the South African flag."></div>
+      <div class="band">
+        <div class="en"><p>The Paralympics are just like the Olympics, where the best athletes in the world compete for gold, silver <br>and bronze medals.</p><p>But in the Paralympics, the athletes are disabled in different ways, so they have to try even harder to <br>train and win!</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>残奥会就像奥运会一样，全世界最优秀的运动员在那里争夺金、银、铜牌。</p><p>可是在残奥会上，运动员们有着各种各样的残疾，所以他们要更加努力地训练和取胜！</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/09.jpg" alt="扎内莱坐在飞机上。她很兴奋。 Zanele sits on an aeroplane. She is excited."></div>
+      <div class="band">
+        <div class="zh"><p>后来我听说，我要去澳大利亚的悉尼，参加 2000 年残奥会。终于，我们坐上了飞机，飞过印度洋！</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/10.jpg" alt="扎内莱坐在轮椅上。她望着巨大的运动场。 Zanele sits in her wheelchair. She looks at the enormous sports field."></div>
+      <div class="band">
+        <div class="zh"><p>可是到了那里，看到那么多人看着我，我突然觉得非常害怕。我只想回家。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/11.jpg" alt="扎内莱从轮椅上掷出标枪。 Zanele throws the javelin from her wheelchair."></div>
+      <div class="band">
+        <div class="zh"><p>后来，我掷出的标枪落在比所有人的都远的地方。我打破了世界纪录，还拿到了一枚金牌！我是第一位在<br>残奥会上夺得金牌的非洲女性。我非常快乐，也非常自豪。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/12.jpg" alt="扎内莱把奖牌挂在脖子上。她坐在轮椅上抱着年幼的女儿。 Zanele wears her medal around her neck. She hugs her young daughter from her wheelchair."></div>
+      <div class="band">
+        <div class="en"><p>My motto is: Keep going, follow your dreams and never give up. Even if something happens to make you <br>sad or scared.</p><p>That is what I teach my little girl, Azamazi. She is eight years old and she also loves to do athletics and <br>gymnastics.</p><p>I am still training and going to competitions, and in 2016 I hope to go to the Paralympics in Rio de <br>Janeiro.</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>我的座右铭是：坚持走下去，追随你的梦想，永不放弃。哪怕发生了让你难过或害怕的事。</p><p>我也是这样教我的小女儿阿扎马齐的。她八岁了，也喜欢田径和体操。</p><p>我还在训练、还在参加比赛，我希望 2016 年能去里约热内卢参加残奥会。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="back">
+        <img src="images/logo.jpg" alt="Book Dash">
+        <div class="t1">Zanele Situ: My Story · 扎内莱·西图：我的故事</div>
+        <div class="t2">Created by Liz Sparg, Jesse Breytenbach, Andy Thesen · 作者：Liz Sparg、Jesse Breytenbach、Andy Thesen</div>
+        <div class="t3">This work is licensed under a Creative Commons Attribution 4.0 International License. This means you are free to share (copy and redistribute the material in any medium or format) and adapt (remix, transform, and build upon the material) for any purpose, even commercially, as long as you give appropriate credit, with a link to your source, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.</div>
+        <div class="t3">本作品采用知识共享 署名 4.0 国际许可协议（CC BY 4.0）授权。你可以自由地分享（以任何媒介或格式复制、再分发本材料）和改编（对本材料进行混编、转换或再创作），用于任何用途，包括商业用途；只需注明出处、附上来源链接，并说明是否做过改动。你可以以任何合理的方式这样做，但不得暗示许可方为你或你的使用背书。</div>
+        <div class="t3">Changes made in this edition: the artwork was cut from the publisher&#x27;s high-resolution interior spreads, resampled to 896 px high and otherwise untouched; 2 pages fell back to the web illustration and were upscaled, so on the 7 pages where the publisher printed the English across the artwork that typesetting is the publisher&#x27;s own; those pages carry the Chinese translation alone in the band under the picture. The other 5 pages have the English text above the Chinese translation there, and the whole book was translated into Chinese.</div>
+        <div class="t3">本版改动：插图取自出版方高清内页对开图，重采样到 896 像素高，未作其他改动；其中 2 页未能匹配高清图，改用网页插图放大；其中 7 页出版方把英文印在了插图上，那部分排版为出版方原有，这些页的插图下方文字带只放中文译文。另外 5 页在文字带中英文原文在上、中文译文在下；全书译为中文。</div>
+        <div class="t3">Source / 来源：<a href="https://bookdash.github.io/bookdash-books/zanele-situ-my-story/en/">https://bookdash.github.io/bookdash-books/zanele-situ-my-story/en/</a></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="hint" id="hint">Click the picture or press &#8592; &#8594; to turn the page</div>
+<div class="nav">
+  <button id="prev" aria-label="Previous page">&#8249;</button>
+  <span class="counter" id="counter">1 / 14</span>
+  <button id="next" aria-label="Next page">&#8250;</button>
+</div>
+
+<script>
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const counter = document.getElementById('counter');
+  const hint = document.getElementById('hint');
+
+  function show(n) {
+    const i = Math.max(0, Math.min(pages.length - 1, n));
+    pages.forEach((p, k) => p.classList.toggle('active', k === i));
+    counter.textContent = (i + 1) + ' / ' + pages.length;
+    hint.classList.add('hide');
+    return i;
+  }
+  let idx = 0;
+  document.getElementById('prev').addEventListener('click', () => { idx = show(idx - 1); });
+  document.getElementById('next').addEventListener('click', () => { idx = show(idx + 1); });
+  document.getElementById('book').addEventListener('click', (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    idx = show(e.clientX - r.left < r.width / 2 ? idx - 1 : idx + 1);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); idx = show(idx + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); idx = show(idx - 1); }
+    if (e.key === 'Home') idx = show(0);
+    if (e.key === 'End') idx = show(pages.length - 1);
+  });
+
+  pages.forEach((p) => { const im = p.querySelector('img'); if (im) { const pre = new Image(); pre.src = im.src; } });
+  const start = parseInt(location.hash.replace('#p=', ''), 10);
+  idx = show(isNaN(start) ? 0 : start - 1);
+</script>
+</body>
+</html>

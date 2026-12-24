@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lara the Yellow Ladybird · 黄色的小瓢虫拉拉</title>
+<style>
+  :root { --ink: #2f241c; --paper: #d5e9f3; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: #2b2018;
+    overflow: hidden;
+    font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage { position: fixed; inset: 0; display: grid; place-items: center; padding-bottom: 76px; }
+  .book {
+    position: relative;
+    width: min(100vw, calc((100vh - 76px) * 1792 / 1344));
+    aspect-ratio: 1792 / 1344;
+    container-type: inline-size;
+    background: var(--paper);
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+  }
+  .page { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .45s ease; }
+  .page.active { opacity: 1; visibility: visible; }
+
+  .art { position: absolute; left: 0; top: 0; width: 100%; height: 66.666667%; overflow: hidden; }
+  .art img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .page.solo .art { top: 16.666667%; }
+  .band {
+    position: absolute; left: 0; right: 0; top: 66.666667%; bottom: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0 4.0cqw;
+    color: var(--ink);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .en { font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", sans-serif; font-size: 1.900cqw; line-height: 1.32; }
+  .zh { font-family: "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 2.000cqw; line-height: 1.42; }
+  .en p, .zh p { margin: 0; }
+  .en p + p, .zh p + p { margin-top: 0.42em; }
+  .rule { width: 8cqw; height: 1px; background: rgba(47, 36, 28, .22); margin: 0.75em 0; }
+
+  .cover { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr auto 1fr;
+           align-items: center; }
+  .cover img { height: min(100%, 50cqw); width: auto; display: block; }
+  .cover .side { padding: 0 2cqw; text-align: center; color: var(--ink); }
+  .cover .side .zh { font-family: "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 3.1cqw; line-height: 1.4; }
+  .cover .side .note { margin-top: 1.4cqw; font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+                       font-size: 1.5cqw; letter-spacing: .1em; opacity: .55; }
+
+  .back {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0 11cqw;
+    color: var(--ink);
+    text-align: center;
+    font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  .back img { width: 13cqw; height: auto; display: block; }
+  .back .t1 { margin-top: 2.2cqw; font-size: 3.0cqw; font-style: italic; }
+  .back .t2 { margin-top: .7cqw; font-size: 1.8cqw; }
+  .back .t3 { margin-top: 1.5cqw; font-size: 1.2cqw; line-height: 1.45; }
+  .back a { color: inherit; }
+
+  .nav {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 14px;
+    color: #f3e6d0; font-size: 14px; user-select: none;
+  }
+  .nav button {
+    width: 38px; height: 38px; border: none; border-radius: 50%;
+    background: rgba(255, 250, 238, .16); color: #fff; font-size: 18px; cursor: pointer;
+    transition: background .2s;
+  }
+  .nav button:hover { background: rgba(255, 250, 238, .32); }
+  .nav .counter { min-width: 68px; text-align: center; letter-spacing: .08em; opacity: .85; }
+  .hint { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); color: #f3e6d0; font-size: 13px; opacity: .55; transition: opacity .6s; }
+  .hint.hide { opacity: 0; }
+
+  @media print {
+    @page { size: 1792px 1344px; margin: 0; }
+    html, body { overflow: visible; background: #fff; height: auto; }
+    #stage { position: static; display: block; padding: 0; }
+    .book { width: 1792px; height: auto; aspect-ratio: auto; box-shadow: none; overflow: visible; }
+    .page {
+      position: relative; inset: auto;
+      width: 1792px; height: 1344px;
+      opacity: 1; visibility: visible;
+      break-after: page; page-break-after: always;
+    }
+    .page:last-child { break-after: auto; page-break-after: auto; }
+    .nav, .hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="book" id="book">
+    <section class="page active">
+      <div class="cover">
+        <div class="side">
+          <div class="zh">黄色的小瓢虫拉拉</div>
+          <div class="note">中英对照版</div>
+        </div>
+        <img src="images/00_cover.jpg" alt="《黄色的小瓢虫拉拉》封面。 Front cover of Lara the Yellow Ladybird.">
+        <div class="side"></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/01.jpg" alt="拉拉坐在一朵花上，看着其他瓢虫。他们的翅膀都是红的，只有她的是黄的。 Lara sits on a flower. She watches the other ladybirds. They all have red wings. Her&#x27;s are yellow."></div>
+      <div class="band">
+        <div class="en"><p>Lara the ladybird was a special bug.</p><p>Unlike all her friends, she had bright yellow wings.</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>小瓢虫拉拉是一只特别的小虫。</p><p>和所有朋友都不一样，她有一对明亮的黄色翅膀。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/02.jpg" alt="拉拉的妈妈送她去上学。路上她向螳螂曼托和蝴蝶碧碧挥手。 Lara&#x27;s mother sends her off to school. On her way she waves to Manto Mantis and Bibi Butterfly."></div>
+      <div class="band">
+        <div class="en"><p>Everyone loved her yellow wings.</p><p>Each morning, Bibi Butterfly said hello.</p><p>And Manto Mantis always waved.</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>大家都喜欢她的黄翅膀。</p><p>每天早上，蝴蝶碧碧都会跟她打招呼。</p><p>螳螂曼托总是向她挥手。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/03.jpg" alt="蜘蛛塞萨挂在她的网上。拉拉到了学校，朋友们见到她都很开心。 Sesa Spider hangs from her nest. Lara arrives at school. Her friends are happy to see her."></div>
+      <div class="band">
+        <div class="zh"><p>连爱生闷气的蜘蛛塞萨，看见她也很高兴。</p><p>在学校，她和许多朋友一起玩。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/04.jpg" alt="回到家，拉拉对着妈妈哭。她梦见自己有一对红翅膀。 At home, Lara cries to her mother. She dreams of red wings."></div>
+      <div class="band">
+        <div class="en"><p>But Lara wanted to be like the other ladybirds.</p><p>“I wish I had red wings like you, Mama,” she cried.</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>可是拉拉想变得和别的瓢虫一样。</p><p>“妈妈，我真希望我也有你这样的红翅膀，”她哭着说。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/05.jpg" alt="拉拉站在椅子上，对着镜子。妈妈用一罐红颜料把她的黄翅膀涂红。 Lara stands on a chair in front of the mirror. Her mother paints are yellow wings using a tin of red paint."></div>
+      <div class="band">
+        <div class="en"><p>So one day, to cheer her up, Lara’s mother painted her wings bright red.</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>于是有一天，为了让她高兴起来，拉拉的妈妈把她的翅膀涂成了鲜红色。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/06.jpg" alt="上学路上，拉拉向其他昆虫挥手。他们没有回礼。 On the way to school, Lara waves to the other insects. They don&#x27;t wave back."></div>
+      <div class="band">
+        <div class="zh"><p>第二天早上，拉拉上学路上，没有人跟她打招呼。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/07.jpg" alt="拉拉到了学校。朋友们都没有跟她打招呼。 Lara arrives at school. Her friends don&#x27;t greet her."></div>
+      <div class="band">
+        <div class="zh"><p>到了学校，也没有一个朋友跟她说“你好”。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/08.jpg" alt="拉拉独自坐着。她对着老师哭。 Lara sits alone. She cries to her teacher."></div>
+      <div class="band">
+        <div class="en"><p>Lara sat all alone. No one noticed her new red wings.</p><p>Until Miss Miya spotted her and said: “You’ve painted your lovely yellow wings!”</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>拉拉一个人坐着。她对着老师哭。</p><p>直到米娅老师发现了她，说：“你把你那对可爱的黄翅膀涂掉了！”</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/09.jpg" alt="米娅老师把拉拉做的事告诉了孩子们。他们都很惊讶。 Miss Miya tells the children what Lara has done. They are shocked."></div>
+      <div class="band">
+        <div class="zh"><p>拉拉的同学们都惊呆了。</p><p>“你的翅膀很特别！”</p><p>“太独一无二了！”“太罕见了！”</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/10.jpg" alt="米娅老师跟拉拉讲西波的大斑点和萨莉的长腿。 Miss Miya tells Lara about Sipho&#x27;s large spot and Sally&#x27;s long legs."></div>
+      <div class="band">
+        <div class="en"><p>“Lara,” Miss Miya said, “your yellow wings are what make you you.</p><p>Like Sipho’s spot … and Sally’s legs.”</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>“拉拉，”米娅老师说，“你的黄翅膀才是你之所以是你的原因。</p><p>就像西波的斑点……和萨莉的长腿。”</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/11.jpg" alt="拉拉躺在浴缸里，把翅膀上的红颜料擦掉。她的翅膀又变回了黄色。 Lara lies in the bath and scrubs the red paint off her wings. Her wings are yellow again."></div>
+      <div class="band">
+        <div class="zh"><p>回到家，拉拉洗了个长长的澡，使劲擦，直到金色的翅膀闪闪发亮。</p><p>“我再也不给我的翅膀上色了！”她想。</p><p>不过，也许偶尔一两次……</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/12.jpg" alt="拉拉拿着一支画笔。她的翅膀上画满了彩色的圆点、星星和条纹。 Lara holds a paintbrush. Her wings are painted with colourful dots and stars and stripes."></div>
+      <div class="band">
+        <div class="zh"><p>试一点点紫色……或者别的漂亮颜色。</p><p>但不会永远，只是为了好玩。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="back">
+        <img src="images/logo.jpg" alt="Book Dash">
+        <div class="t1">Lara the Yellow Ladybird · 黄色的小瓢虫拉拉</div>
+        <div class="t2">Created by Martha Evans, Catherine Holtzhausen, Nadene Kriel · 作者：Martha Evans、Catherine Holtzhausen、Nadene Kriel</div>
+        <div class="t3">This work is licensed under a Creative Commons Attribution 4.0 International License. This means you are free to share (copy and redistribute the material in any medium or format) and adapt (remix, transform, and build upon the material) for any purpose, even commercially, as long as you give appropriate credit, with a link to your source, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.</div>
+        <div class="t3">本作品采用知识共享 署名 4.0 国际许可协议（CC BY 4.0）授权。你可以自由地分享（以任何媒介或格式复制、再分发本材料）和改编（对本材料进行混编、转换或再创作），用于任何用途，包括商业用途；只需注明出处、附上来源链接，并说明是否做过改动。你可以以任何合理的方式这样做，但不得暗示许可方为你或你的使用背书。</div>
+        <div class="t3">Changes made in this edition: the artwork was cut from the publisher&#x27;s high-resolution interior spreads, resampled to 896 px high and otherwise untouched; 3 pages fell back to the web illustration and were upscaled, so on the 6 pages where the publisher printed the English across the artwork that typesetting is the publisher&#x27;s own; those pages carry the Chinese translation alone in the band under the picture. The other 6 pages have the English text above the Chinese translation there, and the whole book was translated into Chinese.</div>
+        <div class="t3">本版改动：插图取自出版方高清内页对开图，重采样到 896 像素高，未作其他改动；其中 3 页未能匹配高清图，改用网页插图放大；其中 6 页出版方把英文印在了插图上，那部分排版为出版方原有，这些页的插图下方文字带只放中文译文。另外 6 页在文字带中英文原文在上、中文译文在下；全书译为中文。</div>
+        <div class="t3">Source / 来源：<a href="https://bookdash.github.io/bookdash-books/lara-the-yellow-ladybird/en/">https://bookdash.github.io/bookdash-books/lara-the-yellow-ladybird/en/</a></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="hint" id="hint">Click the picture or press &#8592; &#8594; to turn the page</div>
+<div class="nav">
+  <button id="prev" aria-label="Previous page">&#8249;</button>
+  <span class="counter" id="counter">1 / 14</span>
+  <button id="next" aria-label="Next page">&#8250;</button>
+</div>
+
+<script>
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const counter = document.getElementById('counter');
+  const hint = document.getElementById('hint');
+
+  function show(n) {
+    const i = Math.max(0, Math.min(pages.length - 1, n));
+    pages.forEach((p, k) => p.classList.toggle('active', k === i));
+    counter.textContent = (i + 1) + ' / ' + pages.length;
+    hint.classList.add('hide');
+    return i;
+  }
+  let idx = 0;
+  document.getElementById('prev').addEventListener('click', () => { idx = show(idx - 1); });
+  document.getElementById('next').addEventListener('click', () => { idx = show(idx + 1); });
+  document.getElementById('book').addEventListener('click', (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    idx = show(e.clientX - r.left < r.width / 2 ? idx - 1 : idx + 1);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); idx = show(idx + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); idx = show(idx - 1); }
+    if (e.key === 'Home') idx = show(0);
+    if (e.key === 'End') idx = show(pages.length - 1);
+  });
+
+  pages.forEach((p) => { const im = p.querySelector('img'); if (im) { const pre = new Image(); pre.src = im.src; } });
+  const start = parseInt(location.hash.replace('#p=', ''), 10);
+  idx = show(isNaN(start) ? 0 : start - 1);
+</script>
+</body>
+</html>

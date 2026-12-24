@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Beautiful Day · 美好的一天</title>
+<style>
+  :root { --ink: #4a2f1c; --paper: #fbf4e4; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: #2b2018;
+    overflow: hidden;
+    font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage { position: fixed; inset: 0; display: grid; place-items: center; padding-bottom: 76px; }
+  .book {
+    position: relative;
+    width: min(100vw, calc((100vh - 76px) * 1792 / 1152));
+    aspect-ratio: 1792 / 1152;
+    container-type: inline-size;
+    background: var(--paper);
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+  }
+  .page { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .45s ease; }
+  .page.active { opacity: 1; visibility: visible; }
+
+  .art { position: absolute; left: 0; top: 0; width: 100%; height: 77.77777777777779%; }
+  .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .band {
+    position: absolute;
+    left: 0; right: 0;
+    top: 77.77777777777779%; bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4.0cqw;
+    color: var(--ink);
+    font-size: 1.9cqw;
+    line-height: 1.3;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .band .en { font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", sans-serif; font-size: 1.9cqw; line-height: 1.3; }
+  .band .zh { font-family: "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 2.0cqw; line-height: 1.35; }
+  .band .rule { width: 8cqw; height: 1px; background: rgba(74, 47, 28, .22); margin: .9cqw 0; }
+  .back { font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", "Yuanti SC", "PingFang SC", sans-serif; }
+  .back .t3 { font-size: 1.25cqw; line-height: 1.45; margin-top: 1.6cqw; }
+  .cover { position: absolute; inset: 0; display: grid; place-items: center; }
+  .cover img { height: 100%; width: auto; display: block; }
+
+  .back {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0 11cqw;
+    color: var(--ink);
+    text-align: center;
+  }
+  .back img { width: 15cqw; height: auto; display: block; }
+  .back .t1 { margin-top: 2.4cqw; font-size: 3.4cqw; font-style: italic; }
+  .back .t2 { margin-top: .8cqw; font-size: 2cqw; }
+  .back .t3 { margin-top: 2.4cqw; font-size: 1.4cqw; line-height: 1.5; }
+  .back a { color: inherit; }
+
+  .nav {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 14px;
+    color: #f3e6d0; font-size: 14px; user-select: none;
+  }
+  .nav button {
+    width: 38px; height: 38px; border: none; border-radius: 50%;
+    background: rgba(255, 250, 238, .16); color: #fff; font-size: 18px; cursor: pointer;
+    transition: background .2s;
+  }
+  .nav button:hover { background: rgba(255, 250, 238, .32); }
+  .nav .counter { min-width: 68px; text-align: center; letter-spacing: .08em; opacity: .85; }
+  .hint { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); color: #f3e6d0; font-size: 13px; opacity: .55; transition: opacity .6s; }
+  .hint.hide { opacity: 0; }
+
+  @media print {
+    @page { size: 1792px 1152px; margin: 0; }
+    html, body { overflow: visible; background: #fff; height: auto; }
+    #stage { position: static; display: block; padding: 0; }
+    .book { width: 1792px; height: auto; aspect-ratio: auto; box-shadow: none; overflow: visible; }
+    .page {
+      position: relative; inset: auto;
+      width: 1792px; height: 1152px;
+      opacity: 1; visibility: visible;
+      break-after: page; page-break-after: always;
+    }
+    .page:last-child { break-after: auto; page-break-after: auto; }
+    .nav, .hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="book" id="book">
+    <section class="page active">
+      <div class="cover"><img src="images/00_cover.jpg" alt="封面：一家人和小动物们走过山坡，上方横幅写着 A Beautiful Day。Book cover: the family and animals walk across a hill under a banner reading A Beautiful Day."></div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/01.jpg" alt="妈妈抱着小宝宝，叫醒在床上伸懒腰的尼古拉斯。Mom and baby greet Nicholas as he stretches in bed."></div>
+      <div class="band">
+        <div class="en">
+          <div>“What a beautiful day,” says Mom. “Wake up Nicholas.”</div>
+          <div>“Hello sun,” says Nicholas. “Good morning birds.”</div>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <div>“今天天气真好。”妈妈说，“尼古拉斯，起床啦。”</div>
+          <div>“太阳你好。”尼古拉斯说，“小鸟们，早上好。”</div>
+        </div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/02.jpg" alt="爸爸和尼古拉斯坐在早餐桌旁，尼古拉斯透过厨房窗户向朋友雅各布挥手。Dad and Nicholas sit at the breakfast table. Nicholas waves to his friend Jacob through the kitchen window."></div>
+      <div class="band">
+        <div class="en">
+          <div>“It’s a lovely day,” says Dad. “Let’s have a picnic by the river.”</div>
+          <div>“Can my friend Jacob come?” asks Nicholas.</div>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <div>“多好的日子呀。”爸爸说，“我们去河边野餐吧。”</div>
+          <div>“我的朋友雅各布能一起来吗？”尼古拉斯问。</div>
+        </div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/03.jpg" alt="小动物们兴奋地跳来跳去，尼古拉斯和雅各布互相搂着肩膀。The animals jump up and down with excitement. Nicholas and Jacob put their arms around each other."></div>
+      <div class="band">
+        <div class="en">
+          <div>“Don’t forget me. I love picnics!” says Donkey. “And me. I want to come too!” says Dog.</div>
+          <div>“Follow us,” say the birds.</div>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <div>“别忘了我。我最爱野餐了！”驴子说。“还有我。我也要去！”小狗说。</div>
+          <div>“跟我们来。”小鸟们说。</div>
+        </div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/04.jpg" alt="爸爸把野餐篮顶在头上，妈妈、孩子们和小动物们跟着他走向野餐地点。Dad carries a picnic basket on his head. Mom, the children and all the animals follow him to the picnic spot."></div>
+      <div class="band">
+        <div class="en">
+          <div>Off they go, all the way to the river.</div>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <div>他们出发啦，一路走向小河边。</div>
+        </div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/05.jpg" alt="尼古拉斯和小狗准备赛跑。Nicholas and the dog get ready to race."></div>
+      <div class="band">
+        <div class="en">
+          <div>“I’ll race you to that tree,” Nicholas says.</div>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <div>“我们比赛，看谁先跑到那棵树。”尼古拉斯说。</div>
+        </div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/06.jpg" alt="在大树下，尼古拉斯弯着腰喘气。At the tree, Nicholas bends over panting."></div>
+      <div class="band">
+        <div class="en">
+          <div>“I won, I won,” says Donkey.</div>
+          <div>“Not fair,” says Nicholas. “You’ve got four legs.”</div>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <div>“我赢了，我赢了。”驴子说。</div>
+          <div>“不公平。”尼古拉斯说，“你有四条腿。”</div>
+        </div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/07.jpg" alt="尼古拉斯在倒立，雅各布单手倒立。Nicholas does a handstand. Jacob does a handstand on one hand."></div>
+      <div class="band">
+        <div class="en">
+          <div>“Look what I can do,” says Nicholas.</div>
+          <div>“I bet you can’t do this,” says Jacob.</div>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <div>“看我的。”尼古拉斯说。</div>
+          <div>“我猜你肯定做不到。”雅各布说。</div>
+        </div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/08.jpg" alt="妈妈、爸爸和小宝宝来到河边。Mom, Dad and baby arrive at the river bank."></div>
+      <div class="band">
+        <div class="en">
+          <div>“Here’s our picnic spot,” says Dad.</div>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <div>“这儿就是我们的野餐地。”爸爸说。</div>
+        </div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/09.jpg" alt="尼古拉斯、雅各布、驴子和小狗跳进河里。Nicholas, Jacob, Donkey and Dog leap into the river."></div>
+      <div class="band">
+        <div class="en">
+          <div>“Race you to the water!” says Jacob.</div>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <div>“看谁先到水边！”雅各布说。</div>
+        </div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/10.jpg" alt="一家人坐在红白格子野餐垫上吃东西。The family sits on a red and white checked picnic blanket and eat their snacks."></div>
+      <div class="band">
+        <div class="en">
+          <div>“Come and eat, boys and girls,” says Mom.</div>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <div>“孩子们，过来吃东西啦。”妈妈说。</div>
+        </div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/11.jpg" alt="在雅各布家门外，尼古拉斯向朋友挥手告别。Outside Jacob&#x27;s house, Nicholas waves goodbye to his friend."></div>
+      <div class="band">
+        <div class="en">
+          <div>“Time to go home,” says Mom. “Say goodbye to Jacob.”</div>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <div>“该回家了。”妈妈说，“跟雅各布说再见。”</div>
+        </div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/12.jpg" alt="尼古拉斯和小狗在床上睡着了，驴子睡在星空下。Nicholas and Dog are fast asleep in bed, while Donkey sleeps outside under the stars."></div>
+      <div class="band">
+        <div class="en">
+          <div>Good night, Nicholas, and good night to all the animals.</div>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <div>晚安，尼古拉斯。晚安，小动物们。</div>
+        </div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="back">
+        <img src="images/logo.jpg" alt="Book Dash">
+        <div class="t1">A Beautiful Day · 美好的一天</div>
+        <div class="t2">Created by Raeesah Vawda, Lindy Pelzl, Elana Bregin · 作者：Raeesah Vawda、Lindy Pelzl、Elana Bregin</div>
+        <div class="t3">This work is licensed under a Creative Commons Attribution 4.0 International License. This means you are free to share (copy and redistribute the material in any medium or format) and adapt (remix, transform, and build upon the material) for any purpose, even commercially, as long as you give appropriate credit, with a link to your source, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.</div>
+        <div class="t3">本作品采用知识共享 署名 4.0 国际许可协议（CC BY 4.0）授权。你可以自由地分享（以任何媒介或格式复制、再分发本材料）和改编（对本材料进行混编、转换或再创作），用于任何用途，包括商业用途；只需注明出处、附上来源链接，并说明是否做过改动。你可以以任何合理的方式这样做，但不得暗示许可方为你或你的使用背书。</div>
+        <div class="t3">Changes made in this edition: the illustrations were upscaled and sharpened to 1792×896, each page was re-laid out with the English text above the Chinese translation beneath the picture, and one new line of text was written for pages 4 and 12, which had none in the original.</div>
+        <div class="t3">本版改动：插图放大并锐化至 1792×896；每页重新排版，英文在上、中文译文在下，文字置于图画下方的文字栏；原书第 4、12 页没有文字，本版各补写了一句。</div>
+        <div class="t3">Source / 来源：<a href="https://bookdash.github.io/bookdash-books/a-beautiful-day/en/">https://bookdash.github.io/bookdash-books/a-beautiful-day/en/</a></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="hint" id="hint">Click the picture or press &#8592; &#8594; to turn the page</div>
+<div class="nav">
+  <button id="prev" aria-label="Previous page">&#8249;</button>
+  <span class="counter" id="counter">1 / 14</span>
+  <button id="next" aria-label="Next page">&#8250;</button>
+</div>
+
+<script>
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const counter = document.getElementById('counter');
+  const hint = document.getElementById('hint');
+  let idx = 0;
+
+  function show(n) {
+    idx = Math.max(0, Math.min(pages.length - 1, n));
+    pages.forEach((p, i) => p.classList.toggle('active', i === idx));
+    counter.textContent = (idx + 1) + ' / ' + pages.length;
+    hint.classList.add('hide');
+  }
+
+  document.getElementById('prev').addEventListener('click', () => show(idx - 1));
+  document.getElementById('next').addEventListener('click', () => show(idx + 1));
+  document.getElementById('book').addEventListener('click', (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    show(e.clientX - r.left < r.width / 2 ? idx - 1 : idx + 1);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(idx + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(idx - 1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(pages.length - 1);
+  });
+
+  pages.forEach((p) => { const im = p.querySelector('img'); if (im) { const pre = new Image(); pre.src = im.src; } });
+  const start = parseInt(location.hash.replace('#p=', ''), 10);
+  show(isNaN(start) ? 0 : start - 1);
+</script>
+</body>
+</html>

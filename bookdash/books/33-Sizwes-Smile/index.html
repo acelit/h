@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sizwe&#x27;s Smile · 西兹韦的微笑</title>
+<style>
+  :root { --ink: #2f241c; --paper: #ffffff; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: #2b2018;
+    overflow: hidden;
+    font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage { position: fixed; inset: 0; display: grid; place-items: center; padding-bottom: 76px; }
+  .book {
+    position: relative;
+    width: min(100vw, calc((100vh - 76px) * 1792 / 896));
+    aspect-ratio: 1792 / 896;
+    container-type: inline-size;
+    background: var(--paper);
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+  }
+  .page { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .45s ease;
+          display: grid; grid-template-columns: 1fr 1fr; }
+  .page.active { opacity: 1; visibility: visible; }
+  .page.wide { grid-template-columns: 1fr; }
+  .art { position: relative; overflow: hidden; }
+  .art img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .text {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 56px 4.2cqw;
+    color: var(--ink);
+  }
+  .en { font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", sans-serif; font-size: 1.443cqw; line-height: 1.32; }
+  .zh { font-family: "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 1.517cqw; line-height: 1.42; }
+  .en p, .zh p { margin: 0; }
+  .en p + p, .zh p + p { margin-top: 0.42em; }
+  .verse { white-space: nowrap; }
+  .verse p + p { margin-top: 0; }
+  .verse p.gap { height: 0.55em; }
+  .rule { width: 6cqw; height: 1px; background: rgba(47, 36, 28, .28);
+          margin: 0.75em 0; }
+
+  .cover { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr auto 1fr;
+           align-items: center; }
+  .cover img { height: 100%; width: auto; display: block; }
+  .cover .side { padding: 0 3cqw; text-align: center; color: var(--ink); }
+  .cover .side .zh { font-family: "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 3.4cqw; line-height: 1.4; }
+  .cover .side .note { margin-top: 1.4cqw; font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+                       font-size: 1.5cqw; letter-spacing: .1em; opacity: .55; }
+
+  .back {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0 11cqw;
+    color: var(--ink);
+    text-align: center;
+    font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  .back img { width: 13cqw; height: auto; display: block; }
+  .back .t1 { margin-top: 2.2cqw; font-size: 3.0cqw; font-style: italic; }
+  .back .t2 { margin-top: .7cqw; font-size: 1.8cqw; }
+  .back .t3 { margin-top: 1.5cqw; font-size: 1.2cqw; line-height: 1.45; }
+  .back a { color: inherit; }
+
+  .nav {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 14px;
+    color: #f3e6d0; font-size: 14px; user-select: none;
+  }
+  .nav button {
+    width: 38px; height: 38px; border: none; border-radius: 50%;
+    background: rgba(255, 250, 238, .16); color: #fff; font-size: 18px; cursor: pointer;
+    transition: background .2s;
+  }
+  .nav button:hover { background: rgba(255, 250, 238, .32); }
+  .nav .counter { min-width: 68px; text-align: center; letter-spacing: .08em; opacity: .85; }
+  .hint { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); color: #f3e6d0; font-size: 13px; opacity: .55; transition: opacity .6s; }
+  .hint.hide { opacity: 0; }
+
+  @media print {
+    @page { size: 1792px 896px; margin: 0; }
+    html, body { overflow: visible; background: #fff; height: auto; }
+    #stage { position: static; display: block; padding: 0; }
+    .book { width: 1792px; height: auto; aspect-ratio: auto; box-shadow: none; overflow: visible; }
+    .page {
+      position: relative; inset: auto;
+      width: 1792px; height: 896px;
+      opacity: 1; visibility: visible;
+      break-after: page; page-break-after: always;
+    }
+    .page:last-child { break-after: auto; page-break-after: auto; }
+    .nav, .hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="book" id="book">
+    <section class="page active">
+      <div class="cover">
+        <div class="side">
+          <div class="zh">西兹韦的微笑</div>
+          <div class="note">中英对照版</div>
+        </div>
+        <img src="images/00_cover.jpg" alt="《西兹韦的微笑》封面。 Front cover of Sizwe&#x27;s Smile.">
+        <div class="side"></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>It had been raining for days, and everyone was grumpy. Everyone except Sizwe, who woke up with a smile every morning.</p>
+          <p>“Yoh! Sizwe! That smile is magic!” said Gogo. “Is it for me?” Sizwe clapped his hand over his mouth. “But it’s MY smile, Gogo,” he whispered.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>雨下了好几天，大家都闷闷不乐。只有西兹韦不是，他每天早上醒来都带着微笑。</p>
+          <p>“哟！西兹韦！你这微笑会魔法！”奶奶说，“是给我的吗？”西兹韦赶紧用手捂住嘴。“可这是我的微笑呀，奶奶，”他小声说。</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/01.jpg" alt="西兹韦坐在床上，微笑着。 Sizwe sits on his bed. He is smiling."></div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>His mother laughed. “Sizwe! A smile is something you can give away without losing it. Look!”</p>
+          <p>She lifted him up to the mirror. There was his smile, just as bright as before.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>妈妈笑了。“西兹韦！微笑是可以送出去、自己却不会少的东西。你看！”</p>
+          <p>她把他抱起来照镜子。镜子里，他的微笑和刚才一样亮。</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/02.jpg" alt="西兹韦和妈妈一起照镜子。他们都在微笑。 Sizwe and his mother look in the mirror. They are both smiling."></div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>It was time to go out. Mama buttoned up Sizwe’s raincoat, and off they went, through the rain, to the library.</p>
+          <p>Down the street, Sizwe’s best friend Zanele stood at the window of her house, looking sadly at the rain.</p>
+          <p>Sizwe felt his smile creeping, creeping up. Before he knew it, his smile LEAPT out, and flew across the garden to Zanele.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>该出门了。妈妈给西兹韦扣好雨衣的扣子，他们就冒着雨去了图书馆。</p>
+          <p>沿着街走，西兹韦最好的朋友扎内莱站在她家窗前，难过地望着雨。</p>
+          <p>西兹韦觉得自己的微笑在往上爬，一点一点往上爬。还没等他反应过来，他的微笑就“嗖”地跳了出去，飞过花园，飞到了扎内莱那里。</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/03.jpg" alt="扎内莱和她的狗望着窗外。扎内莱没有笑。 Zanele and her dog look out the window. Zanele is not smiling."></div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>Zanele held on tightly to the smile – it was far too precious to let it get away.</p>
+          <p>As Sizwe walked away to the library, Zanele’s doorbell rang. It was the postman, with a letter from her favourite cousin.</p>
+          <p>Zanele was so happy, that the smile bounced up, and beamed out at the postman. “Thank you, Mister Postman!” she said.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>扎内莱紧紧抓住那个微笑——它太珍贵了，可不能让它跑掉。</p>
+          <p>西兹韦往图书馆走去的时候，扎内莱家的门铃响了。是邮递员，送来了她最喜欢的表兄的一封信。</p>
+          <p>扎内莱太高兴了，那个微笑一下子弹了起来，对着邮递员绽开。“谢谢你，邮递员先生！”她说。</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/04.jpg" alt="扎内莱举着那封信，对着邮递员微笑。 Zanele holds up the letter. She is smiling at the postman."></div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>Zanele’s smile was the brightest thing the postman had seen all morning. It kept him warm as he trudged off through the rain.</p>
+          <p>He came to a big house. Inside the gate, a dog was spinning around in circles, barking, barking, barking. He was so silly, that the postman couldn’t help smiling.</p>
+          <p>The smile bounced through the gate with a glitter of glee.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>扎内莱的微笑，是邮递员这一早上见过的最亮的东西。他冒着雨艰难地往前走，那微笑一直暖着他。</p>
+          <p>他来到一座大房子前。院门里，一只狗正原地打转，汪汪汪地叫个不停。它那副傻样，让邮递员忍不住笑了出来。</p>
+          <p>那个微笑带着闪闪的欢喜，弹进了院门。</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/05.jpg" alt="邮递员对着那只汪汪叫的狗微笑。 The postman smiles at the barking dog."></div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>The dog stopped barking. He pricked up his ears and wagged his tail. Then he turned and ran back to the house with the precious, warm smile.</p>
+          <p>A bent old man opened the door. “Oh, no! You can’t come inside. You’re all wet!” he told the dog. But right away, the smile beamed up at the old man.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>狗不叫了。它竖起耳朵，摇起尾巴。然后它转过身，带着那个珍贵又温暖的微笑跑回屋里。</p>
+          <p>一位驼背的老人开了门。“哎呀，不行！你不能进屋。你全身都湿透了！”他对狗说。可是那个微笑立刻朝着老人绽开了。</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/06.jpg" alt="狗摇着尾巴。老人在微笑。 The dog wags its tail. The old man smiles."></div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>The old man stood a little straighter. “Eish,” he said, “Who cares if it’s raining? Let’s go for a walk, boy!” And off they went, splashing in the puddles.</p>
+          <p>There, at the zebra crossing, stood grumpy Mrs Makabela, the traffic cop. She looked cold, and wet, and miserable.</p>
+          <p>The old man knew just what to do. “Morning, Mrs Makabela!” he called, and smiled his biggest, brightest smile.</p>
+          <p>But Mrs Makabela… did not smile back.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>老人的腰挺直了一点。“唉，”他说，“下雨又怎么样？小子，我们去散步！”于是他们出发了，在水坑里踩得水花四溅。</p>
+          <p>就在斑马线那里，站着爱发脾气的交通警察马卡贝拉太太。她看上去又冷、又湿、又可怜。</p>
+          <p>老人知道该怎么做。“早上好，马卡贝拉太太！”他喊道，露出了自己最大、最亮的微笑。</p>
+          <p>可是马卡贝拉太太……没有回他一个微笑。</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/07.jpg" alt="老人和狗一起走。交通警察马卡贝拉太太站在斑马线上。她没有笑。 The old man and the dog walk together. Mrs Makabela stands at the pedestrian crossing. She is not smiling."></div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>Standing in the rain for days can make a face sad, sad, sad. But a smile is a magical thing and, by now, the smile was so strong, and so bright, that it was very hard to keep inside. It didn’t work right away, but bit by tiny bit, it began to creep out until, at last…!</p>
+          <p>A great, big smile lit up Mrs Makabela’s face!</p>
+          <p>The school bell rang, and children ran to cross the road. Mrs Makabela put up her sign, and smiled, and smiled, at each and every child.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>在雨里站上好几天，一张脸就会变得很难过、很难过、很难过。可是微笑是有魔力的东西，到了这会儿，那个微笑已经又强又亮，很难再藏住了。它没有马上起作用，可是一点一点地，它开始往外爬，直到最后……！</p>
+          <p>一个大大的微笑照亮了马卡贝拉太太的脸！</p>
+          <p>学校的铃声响了，孩子们跑着过马路。马卡贝拉太太举起牌子，对着每一个孩子笑啊笑。</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/08.jpg" alt="马卡贝拉太太在微笑。孩子们在过马路。 Mrs Makabela is smiling. The children cross the road."></div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>The children smiled at their moms and dads, and their gogos and tatas and brothers and sisters. They smiled at the bus driver and the greengrocer, and Mme Makau, who went off to smile at her husband, who smiled at the mayor…</p>
+          <p>The smiles leapt and rolled and beamed and gleamed until EVERYONE was smiling and giggling and laughing out loud in the rain.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>孩子们对着爸爸妈妈微笑，对着爷爷奶奶、兄弟姐妹微笑。他们对着公交司机和蔬菜店老板微笑，马考太太也笑着去对她的丈夫微笑，她的丈夫又对市长微笑……</p>
+          <p>微笑跳啊、滚啊、绽放啊、闪耀啊，直到每一个人都在雨里微笑、咯咯笑、放声大笑。</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/09.jpg" alt="每个人都在微笑！ Everyone is smiling!"></div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>In the library, everything was quiet except for the sound of the rain. “It’s time to go,” said Sizwe’s mother, closingher book.“Aw, mom!” said Sizwe, who had run out of smiles.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>图书馆里，除了雨声，什么都很安静。“该走了，”西兹韦的妈妈合上书说。“哎呀，妈妈！”西兹韦说——他的微笑已经用完了。</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/10.jpg" alt="西兹韦和妈妈在图书馆。西兹韦没有笑。 Sizwe and his mother are at the library. Sizwe is not smiling."></div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>But as they stepped out into the street…</p>
+          <p>WHAT A SIGHT!</p>
+          <p>Everyone in town was there!</p>
+          <p>Everyone!</p>
+          <p>And they were ALL smiling!</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>可是当他们走到街上……</p>
+          <p>那景象真让人吃惊！</p>
+          <p>镇上所有的人都在那里！</p>
+          <p>每一个人！</p>
+          <p>而且他们全都在微笑！</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/11.jpg" alt="所有人都在街上。他们都在微笑。 Everyone is in the street. They are all smiling."></div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>The smiles bounced around and beamed at Sizwe. They warmed him, and tickled him, and crept up, up, up from his toes… to the TOP of his head. He was so full of happiness that the smile burst out, brilliant and beaming bright.</p>
+          <p>And something changed. The dark, gloomy, rainy afternoon didn’t seem so dark anymore.</p>
+          <p>Could it be…? YES!</p>
+          <p>The clouds parted, and the warm sun shone down on them, with the biggest, brightest, most brilliant smile of all.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>那些微笑蹦来跳去，对着西兹韦绽放。它们暖着他，挠着他，从他的脚趾头一点一点往上爬……一直爬到头顶。他心里装满了快乐，那个微笑一下子迸了出来，又灿烂又明亮。</p>
+          <p>有什么东西变了。那个又黑又闷的下雨天午后，好像不那么黑了。</p>
+          <p>难道是……？是的！</p>
+          <p>云散开了，温暖的太阳照在他们身上，带着所有微笑里最大、最亮、最灿烂的那一个。</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/12.jpg" alt="太阳出来了。西兹韦在微笑。 The sun is shining. Sizwe is smiling."></div>
+    </section>
+    <section class="page wide">
+      <div class="back">
+        <img src="images/logo.jpg" alt="Book Dash">
+        <div class="t1">Sizwe&#x27;s Smile · 西兹韦的微笑</div>
+        <div class="t2">Created by Vianne Venter, Genevieve Terblanche, Lauren Rycroft · 作者：Vianne Venter、Genevieve Terblanche、Lauren Rycroft</div>
+        <div class="t3">This work is licensed under a Creative Commons Attribution 4.0 International License. This means you are free to share (copy and redistribute the material in any medium or format) and adapt (remix, transform, and build upon the material) for any purpose, even commercially, as long as you give appropriate credit, with a link to your source, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.</div>
+        <div class="t3">本作品采用知识共享 署名 4.0 国际许可协议（CC BY 4.0）授权。你可以自由地分享（以任何媒介或格式复制、再分发本材料）和改编（对本材料进行混编、转换或再创作），用于任何用途，包括商业用途；只需注明出处、附上来源链接，并说明是否做过改动。你可以以任何合理的方式这样做，但不得暗示许可方为你或你的使用背书。</div>
+        <div class="t3">Changes made in this edition: the artwork was cut from the publisher&#x27;s high-resolution interior spreads, resampled to 896 px high and otherwise untouched, each spread was re-laid out with the English text above the Chinese translation on the left page, and the whole book was translated into Chinese.</div>
+        <div class="t3">本版改动：插图取自出版方高清内页对开图，重采样到 896 像素高，未作其他改动；每个对开重新排版，左页英文原文在上、中文译文在下；全书译为中文。</div>
+        <div class="t3">Source / 来源：<a href="https://bookdash.github.io/bookdash-books/sizwes-smile/en/">https://bookdash.github.io/bookdash-books/sizwes-smile/en/</a></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="hint" id="hint">Click the picture or press &#8592; &#8594; to turn the page</div>
+<div class="nav">
+  <button id="prev" aria-label="Previous page">&#8249;</button>
+  <span class="counter" id="counter">1 / 14</span>
+  <button id="next" aria-label="Next page">&#8250;</button>
+</div>
+
+<script>
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const counter = document.getElementById('counter');
+  const hint = document.getElementById('hint');
+
+  function show(n) {
+    const i = Math.max(0, Math.min(pages.length - 1, n));
+    pages.forEach((p, k) => p.classList.toggle('active', k === i));
+    counter.textContent = (i + 1) + ' / ' + pages.length;
+    hint.classList.add('hide');
+    return i;
+  }
+  let idx = 0;
+  document.getElementById('prev').addEventListener('click', () => { idx = show(idx - 1); });
+  document.getElementById('next').addEventListener('click', () => { idx = show(idx + 1); });
+  document.getElementById('book').addEventListener('click', (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    idx = show(e.clientX - r.left < r.width / 2 ? idx - 1 : idx + 1);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); idx = show(idx + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); idx = show(idx - 1); }
+    if (e.key === 'Home') idx = show(0);
+    if (e.key === 'End') idx = show(pages.length - 1);
+  });
+
+  pages.forEach((p) => { const im = p.querySelector('img'); if (im) { const pre = new Image(); pre.src = im.src; } });
+  const start = parseInt(location.hash.replace('#p=', ''), 10);
+  idx = show(isNaN(start) ? 0 : start - 1);
+</script>
+</body>
+</html>

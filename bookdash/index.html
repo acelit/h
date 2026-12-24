@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中英对照绘本 · 49 本 Book Dash 双语绘本</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · macrostructure: Directory (Long Document variant) · theme: Almanac × Hum · tone: playful field-guide index · accents: coral / mustard / sky-blue / green */
+
+:root {
+    --paper: oklch(97.5% 0.028 88);
+    --paper-deep: oklch(94% 0.04 70);
+    --paper-rag: oklch(90% 0.045 65);
+    --ink: oklch(24% 0.03 55);
+    --ink-soft: oklch(38% 0.04 50);
+    --ink-mute: oklch(55% 0.04 55);
+    --rule: oklch(70% 0.05 55);
+    --rule-soft: oklch(84% 0.04 65);
+
+    --accent: oklch(66% 0.19 32);
+    --accent-deep: oklch(48% 0.16 32);
+    --accent-tint: oklch(93% 0.055 45);
+
+    --spot-yellow: oklch(78% 0.17 85);
+    --spot-yellow-deep: oklch(58% 0.14 82);
+    --spot-yellow-tint: oklch(94% 0.08 90);
+    --spot-blue: oklch(60% 0.15 235);
+    --spot-blue-deep: oklch(42% 0.14 240);
+    --spot-blue-tint: oklch(92% 0.05 235);
+    --spot-green: oklch(62% 0.13 150);
+    --spot-green-deep: oklch(42% 0.11 152);
+    --spot-green-tint: oklch(93% 0.05 150);
+
+    --font-display: "Cormorant Garamond", "Noto Serif SC", "Songti SC", serif;
+    --font-body: "Source Serif 4", "Noto Serif SC", "Songti SC", Georgia, serif;
+    --font-cn: "Noto Serif SC", "Songti SC", "Source Han Serif SC", serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+
+    --space-2xs: 4px;
+    --space-xs: 8px;
+    --space-sm: 12px;
+    --space-md: 20px;
+    --space-lg: 32px;
+    --space-xl: 52px;
+    --space-2xl: 84px;
+
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --nav-rail-w: 108px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { overflow-x: clip; }
+
+html {
+    background: var(--paper);
+    background-image:
+        radial-gradient(ellipse at 20% 30%, oklch(96% 0.03 88) 0%, transparent 55%),
+        radial-gradient(ellipse at 82% 78%, oklch(93% 0.03 82) 0%, transparent 60%);
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--ink);
+    font-feature-settings: "onum" 1, "kern" 1;
+    -webkit-font-smoothing: antialiased;
+    padding: var(--space-xl) 0 var(--space-2xl);
+}
+
+::selection { background: var(--accent-tint); color: var(--accent-deep); }
+
+.frame {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 5vw, 56px);
+}
+
+/* ─── fixed left category nav ─── */
+.cat-nav {
+    position: fixed;
+    top: 50%;
+    left: var(--space-md);
+    transform: translateY(-50%);
+    z-index: 20;
+    width: var(--nav-rail-w);
+    padding: var(--space-md) 0;
+    border-left: 1px solid var(--rule);
+}
+.cat-nav .rail-title {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    padding: 0 0 var(--space-sm) var(--space-sm);
+    margin-bottom: var(--space-xs);
+    border-bottom: 1px solid var(--rule-soft);
+    font-variant-numeric: tabular-nums;
+}
+.cat-nav ol { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.cat-nav a {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink-mute);
+    padding: 6px 6px 6px var(--space-sm);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    border-left: 2px solid transparent;
+    margin-left: -1px;
+    transition: color 200ms var(--ease-out), border-color 200ms var(--ease-out), background-color 200ms var(--ease-out);
+}
+.cat-nav a .n {
+    font-family: var(--font-cn);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    letter-spacing: 0;
+    line-height: 1;
+    min-width: 22px;
+}
+.cat-nav a .lbl { color: var(--ink-mute); font-size: 10px; }
+.cat-nav a:hover { color: var(--ink); background: var(--paper-deep); }
+.cat-nav a.nc-coral .n { color: var(--accent); }
+.cat-nav a.nc-yellow .n { color: var(--spot-yellow-deep); }
+.cat-nav a.nc-blue .n { color: var(--spot-blue); }
+.cat-nav a.nc-green .n { color: var(--spot-green); }
+.cat-nav a.is-active { color: var(--ink); border-left-color: var(--accent); background: var(--accent-tint); }
+.cat-nav a.is-active.nc-yellow { border-left-color: var(--spot-yellow); background: var(--spot-yellow-tint); }
+.cat-nav a.is-active.nc-blue { border-left-color: var(--spot-blue); background: var(--spot-blue-tint); }
+.cat-nav a.is-active.nc-green { border-left-color: var(--spot-green); background: var(--spot-green-tint); }
+.cat-nav a.is-active .n { font-weight: 700; }
+.cat-nav a.is-active .lbl { color: var(--ink); }
+.cat-nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 1px; }
+
+@media (min-width: 1360px) {
+    .cat-nav { left: calc((100vw - 1080px) / 2 - var(--nav-rail-w) - var(--space-md)); }
+}
+@media (max-width: 1223px) { .cat-nav { display: none; } }
+
+/* ─── hero ─── */
+.hero {
+    padding: var(--space-lg) 0 var(--space-xl);
+}
+.hero .kicker {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-style: italic;
+    color: var(--accent-deep);
+    margin-bottom: var(--space-md);
+    letter-spacing: 0.005em;
+}
+.hero h1 {
+    font-family: var(--font-cn);
+    font-weight: 700;
+    font-size: clamp(40px, 9vw, 108px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    word-break: keep-all;
+    white-space: nowrap;
+    min-width: 0;
+    font-style: normal;
+}
+.hero h1 .accent { color: var(--accent); font-weight: 700; }
+.hero .subline {
+    margin-top: var(--space-md);
+    font-family: var(--font-cn);
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 640px;
+}
+.hero .stat-row {
+    margin-top: var(--space-lg);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--rule);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+}
+.hero .stat-row span {
+    padding: 4px 18px 4px 0;
+    margin-right: 18px;
+    border-right: 1px solid var(--rule-soft);
+}
+.hero .stat-row span:last-child { border-right: none; margin-right: 0; }
+.hero .stat-row b { color: var(--accent-deep); font-weight: 700; font-family: var(--font-display); font-size: 15px; }
+
+/* ─── category section ─── */
+.section {
+    padding: var(--space-2xl) 0 var(--space-md);
+    border-top: 1px solid var(--ink);
+    scroll-margin-top: var(--space-md);
+}
+.section-head {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: var(--space-lg);
+    align-items: baseline;
+    margin-bottom: var(--space-lg);
+}
+.section-head .no {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    padding-top: 12px;
+    font-weight: 500;
+}
+.section.c-yellow .section-head .no { color: var(--spot-yellow-deep); }
+.section.c-blue .section-head .no { color: var(--spot-blue); }
+.section.c-green .section-head .no { color: var(--spot-green); }
+.section-head h2 {
+    font-family: var(--font-cn);
+    font-weight: 700;
+    font-size: clamp(28px, 3.6vw, 40px);
+    line-height: 1.15;
+    color: var(--ink);
+    font-style: normal;
+    letter-spacing: -0.005em;
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+.section-head .subtitle {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 17px;
+    color: var(--accent-deep);
+    margin-top: 6px;
+}
+.section.c-yellow .section-head .subtitle { color: var(--spot-yellow-deep); }
+.section.c-blue .section-head .subtitle { color: var(--spot-blue-deep); }
+.section.c-green .section-head .subtitle { color: var(--spot-green-deep); }
+
+/* ─── card grid ─── */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-md);
+}
+.card {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    padding: var(--space-sm) var(--space-sm) var(--space-md);
+    border: 1px solid var(--rule-soft);
+    background: var(--paper);
+    position: relative;
+    transition: transform 220ms var(--ease-out), border-color 220ms var(--ease-out), background-color 220ms var(--ease-out);
+}
+.card:hover {
+    transform: translateY(-3px);
+    background: var(--accent-tint);
+    border-color: var(--accent);
+}
+.section.c-yellow .card:hover { background: var(--spot-yellow-tint); border-color: var(--spot-yellow); }
+.section.c-blue .card:hover { background: var(--spot-blue-tint); border-color: var(--spot-blue); }
+.section.c-green .card:hover { background: var(--spot-green-tint); border-color: var(--spot-green); }
+.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card .thumb {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: var(--paper-deep);
+    border: 1px solid var(--rule-soft);
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-sm);
+}
+.card .thumb img {
+    max-width: 100%;
+    max-height: 100%;
+    display: block;
+    object-fit: contain;
+}
+.card .zh-name {
+    font-family: var(--font-cn);
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 4px;
+}
+.card .en-name {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-mute);
+    letter-spacing: 0.005em;
+}
+.card .badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    padding: 3px 7px;
+    background: var(--accent);
+    color: var(--paper);
+    text-transform: uppercase;
+    font-weight: 500;
+    z-index: 2;
+}
+.section.c-yellow .card .badge { background: var(--spot-yellow-deep); }
+.section.c-blue .card .badge { background: var(--spot-blue); }
+.section.c-green .card .badge { background: var(--spot-green); }
+.card .arrow {
+    position: absolute;
+    bottom: var(--space-md);
+    right: var(--space-sm);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-mute);
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+}
+.card:hover .arrow { opacity: 1; transform: translateX(0); color: var(--accent-deep); }
+.section.c-yellow .card:hover .arrow { color: var(--spot-yellow-deep); }
+.section.c-blue .card:hover .arrow { color: var(--spot-blue-deep); }
+.section.c-green .card:hover .arrow { color: var(--spot-green-deep); }
+
+@media (max-width: 1000px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 820px) {
+    .section-head { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
+    .section-head .no { padding-top: 0; }
+}
+@media (max-width: 480px) {
+    .hero h1 { font-size: clamp(30px, 12vw, 48px); }
+    .card .zh-name { font-size: 17px; }
+}
+
+/* ─── footer ─── */
+.foot {
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--rule);
+    font-family: var(--font-cn);
+    font-size: 14px;
+    color: var(--ink-mute);
+}
+
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 1px; }
+@media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<aside class="cat-nav" aria-label="分类导航">
+    <div class="rail-title">目录</div>
+    <ol>
+        <li><a href="#c-animals" data-target="c-animals" class="nc-coral"><span class="n">一</span><span class="lbl">动物</span></a></li>
+        <li><a href="#c-people"  data-target="c-people"  class="nc-yellow"><span class="n">二</span><span class="lbl">人物</span></a></li>
+        <li><a href="#c-wonder"  data-target="c-wonder"  class="nc-blue"><span class="n">三</span><span class="lbl">想象</span></a></li>
+        <li><a href="#c-growing" data-target="c-growing" class="nc-green"><span class="n">四</span><span class="lbl">成长</span></a></li>
+    </ol>
+</aside>
+
+<div class="frame">
+
+<section class="hero">
+    <div class="kicker">Book Dash Picture Books · Bilingual Edition</div>
+    <h1 class="zh">中英<span class="accent">对照</span>绘本</h1>
+    <p class="subline zh">49 本 Book Dash 绘本，全部译成中文，并保留出版方印在插图上的英文原版 —— 每本都是十来分钟就能读完的双语小故事。</p>
+    <div class="stat-row">
+        <span><b>49</b> 本绘本</span>
+        <span><b>4</b> 个主题</span>
+        <span><b>590</b> 页内页</span>
+        <span><b>CC BY 4.0</b> 授权</span>
+    </div>
+</section>
+
+<!-- ═══ 动物伙伴 Animals ═══ -->
+<section class="section c-coral" id="c-animals">
+    <div class="section-head">
+        <div class="no">一 · Animals</div>
+        <div>
+            <h2 class="zh">动物伙伴</h2>
+            <div class="subtitle">Creatures great and small, from a sleepy sloth to a dancing hippo.</div>
+        </div>
+    </div>
+    <div class="cards">
+        <a class="card" href="books/03-A-Fish-and-a-Gift/index.html" target="_blank" rel="noopener"><div class="badge">03</div><div class="thumb"><img src="images_index/03-A-Fish-and-a-Gift.jpg" alt="一条鱼和一份礼物" loading="lazy"></div><div class="zh-name">一条鱼和一份礼物</div><div class="en-name">A Fish and a Gift</div><div class="arrow">→</div></a>
+        <a class="card" href="books/04-A-House-for-Mouse/index.html" target="_blank" rel="noopener"><div class="badge">04</div><div class="thumb"><img src="images_index/04-A-House-for-Mouse.jpg" alt="小老鼠的新家" loading="lazy"></div><div class="zh-name">小老鼠的新家</div><div class="en-name">A House for Mouse</div><div class="arrow">→</div></a>
+        <a class="card" href="books/06-Amazing-Daisy/index.html" target="_blank" rel="noopener"><div class="badge">06</div><div class="thumb"><img src="images_index/06-Amazing-Daisy.jpg" alt="了不起的黛西" loading="lazy"></div><div class="zh-name">了不起的黛西</div><div class="en-name">Amazing Daisy</div><div class="arrow">→</div></a>
+        <a class="card" href="books/08-Come-Back-Cat/index.html" target="_blank" rel="noopener"><div class="badge">08</div><div class="thumb"><img src="images_index/08-Come-Back-Cat.jpg" alt="回来，猫咪！" loading="lazy"></div><div class="zh-name">回来，猫咪！</div><div class="en-name">Come Back, Cat!</div><div class="arrow">→</div></a>
+        <a class="card" href="books/10-Grandpas-Gold/index.html" target="_blank" rel="noopener"><div class="badge">10</div><div class="thumb"><img src="images_index/10-Grandpas-Gold.jpg" alt="爷爷的金子" loading="lazy"></div><div class="zh-name">爷爷的金子</div><div class="en-name">Grandpa's Gold</div><div class="arrow">→</div></a>
+        <a class="card" href="books/11-Hippo-Wants-to-Dance/index.html" target="_blank" rel="noopener"><div class="badge">11</div><div class="thumb"><img src="images_index/11-Hippo-Wants-to-Dance.jpg" alt="河马想跳舞" loading="lazy"></div><div class="zh-name">河马想跳舞</div><div class="en-name">Hippo Wants to Dance</div><div class="arrow">→</div></a>
+        <a class="card" href="books/14-Is-There-Anyone-Like-Me/index.html" target="_blank" rel="noopener"><div class="badge">14</div><div class="thumb"><img src="images_index/14-Is-There-Anyone-Like-Me.jpg" alt="有谁和我一样吗？" loading="lazy"></div><div class="zh-name">有谁和我一样吗？</div><div class="en-name">Is There Anyone Like Me?</div><div class="arrow">→</div></a>
+        <a class="card" href="books/16-Lara-the-Yellow-Ladybird/index.html" target="_blank" rel="noopener"><div class="badge">16</div><div class="thumb"><img src="images_index/16-Lara-the-Yellow-Ladybird.jpg" alt="黄色的小瓢虫拉拉" loading="lazy"></div><div class="zh-name">黄色的小瓢虫拉拉</div><div class="en-name">Lara the Yellow Ladybird</div><div class="arrow">→</div></a>
+        <a class="card" href="books/17-Little-Ants-Big-Plan/index.html" target="_blank" rel="noopener"><div class="badge">17</div><div class="thumb"><img src="images_index/17-Little-Ants-Big-Plan.jpg" alt="小蚂蚁的大计划" loading="lazy"></div><div class="zh-name">小蚂蚁的大计划</div><div class="en-name">Little Ant's Big Plan</div><div class="arrow">→</div></a>
+        <a class="card" href="books/21-Maddy-Moonas-Menagerie/index.html" target="_blank" rel="noopener"><div class="badge">21</div><div class="thumb"><img src="images_index/21-Maddy-Moonas-Menagerie.jpg" alt="玛迪·穆娜的动物园" loading="lazy"></div><div class="zh-name">玛迪·穆娜的动物园</div><div class="en-name">Maddy Moona's Menagerie</div><div class="arrow">→</div></a>
+        <a class="card" href="books/23-Mrs-Penguins-Perfect-Palace/index.html" target="_blank" rel="noopener"><div class="badge">23</div><div class="thumb"><img src="images_index/23-Mrs-Penguins-Perfect-Palace.jpg" alt="企鹅太太的完美宫殿" loading="lazy"></div><div class="zh-name">企鹅太太的完美宫殿</div><div class="en-name">Mrs Penguin's Perfect Palace</div><div class="arrow">→</div></a>
+        <a class="card" href="books/28-Shongololos-Shoes/index.html" target="_blank" rel="noopener"><div class="badge">28</div><div class="thumb"><img src="images_index/28-Shongololos-Shoes.jpg" alt="宋戈洛洛的鞋子" loading="lazy"></div><div class="zh-name">宋戈洛洛的鞋子</div><div class="en-name">Shongololo's Shoes</div><div class="arrow">→</div></a>
+        <a class="card" href="books/34-Sleepy-Mr-Sloth/index.html" target="_blank" rel="noopener"><div class="badge">34</div><div class="thumb"><img src="images_index/34-Sleepy-Mr-Sloth.jpg" alt="瞌睡的树懒先生" loading="lazy"></div><div class="zh-name">瞌睡的树懒先生</div><div class="en-name">Sleepy Mr Sloth</div><div class="arrow">→</div></a>
+        <a class="card" href="books/38-The-Elephant-in-the-Room/index.html" target="_blank" rel="noopener"><div class="badge">38</div><div class="thumb"><img src="images_index/38-The-Elephant-in-the-Room.jpg" alt="房间里的大象" loading="lazy"></div><div class="zh-name">房间里的大象</div><div class="en-name">The Elephant in the Room</div><div class="arrow">→</div></a>
+        <a class="card" href="books/41-Tortoise-Finds-His-Home/index.html" target="_blank" rel="noopener"><div class="badge">41</div><div class="thumb"><img src="images_index/41-Tortoise-Finds-His-Home.jpg" alt="乌龟找到了家" loading="lazy"></div><div class="zh-name">乌龟找到了家</div><div class="en-name">Tortoise Finds His Home</div><div class="arrow">→</div></a>
+        <a class="card" href="books/44-What-is-it/index.html" target="_blank" rel="noopener"><div class="badge">44</div><div class="thumb"><img src="images_index/44-What-is-it.jpg" alt="这是什么？" loading="lazy"></div><div class="zh-name">这是什么？</div><div class="en-name">What is it?</div><div class="arrow">→</div></a>
+        <a class="card" href="books/46-Who-is-our-friend/index.html" target="_blank" rel="noopener"><div class="badge">46</div><div class="thumb"><img src="images_index/46-Who-is-our-friend.jpg" alt="谁是我们的朋友？" loading="lazy"></div><div class="zh-name">谁是我们的朋友？</div><div class="en-name">Who is our friend?</div><div class="arrow">→</div></a>
+    </div>
+</section>
+
+<!-- ═══ 人物故事 People ═══ -->
+<section class="section c-yellow" id="c-people">
+    <div class="section-head">
+        <div class="no">二 · People</div>
+        <div>
+            <h2 class="zh">人物故事</h2>
+            <div class="subtitle">True stories of women and girls who changed their world.</div>
+        </div>
+    </div>
+    <div class="cards">
+        <a class="card" href="books/02-A-Dancers-Tale/index.html" target="_blank" rel="noopener"><div class="badge">02</div><div class="thumb"><img src="images_index/02-A-Dancers-Tale.jpg" alt="一个舞者的故事" loading="lazy"></div><div class="zh-name">一个舞者的故事</div><div class="en-name">A Dancer’s Tale</div><div class="arrow">→</div></a>
+        <a class="card" href="books/05-A-Tiny-Seed/index.html" target="_blank" rel="noopener"><div class="badge">05</div><div class="thumb"><img src="images_index/05-A-Tiny-Seed.jpg" alt="一颗小种子：旺加里·马塔伊的故事" loading="lazy"></div><div class="zh-name">一颗小种子：旺加里·马塔伊的故事</div><div class="en-name">A Tiny Seed</div><div class="arrow">→</div></a>
+        <a class="card" href="books/09-Gracas-Dream/index.html" target="_blank" rel="noopener"><div class="badge">09</div><div class="thumb"><img src="images_index/09-Gracas-Dream.jpg" alt="格拉萨的梦想" loading="lazy"></div><div class="zh-name">格拉萨的梦想</div><div class="en-name">Graca's Dream</div><div class="arrow">→</div></a>
+        <a class="card" href="books/22-Miss-Helens-Magical-World/index.html" target="_blank" rel="noopener"><div class="badge">22</div><div class="thumb"><img src="images_index/22-Miss-Helens-Magical-World.jpg" alt="海伦小姐的魔法世界" loading="lazy"></div><div class="zh-name">海伦小姐的魔法世界</div><div class="en-name">Miss Helen's Magical World</div><div class="arrow">→</div></a>
+        <a class="card" href="books/24-Queen-of-Soweto/index.html" target="_blank" rel="noopener"><div class="badge">24</div><div class="thumb"><img src="images_index/24-Queen-of-Soweto.jpg" alt="索韦托女王" loading="lazy"></div><div class="zh-name">索韦托女王</div><div class="en-name">Queen of Soweto</div><div class="arrow">→</div></a>
+        <a class="card" href="books/32-Singing-the-Truth/index.html" target="_blank" rel="noopener"><div class="badge">32</div><div class="thumb"><img src="images_index/32-Singing-the-Truth.jpg" alt="唱出真相" loading="lazy"></div><div class="zh-name">唱出真相</div><div class="en-name">Singing the Truth</div><div class="arrow">→</div></a>
+        <a class="card" href="books/40-Together-Were-Strong/index.html" target="_blank" rel="noopener"><div class="badge">40</div><div class="thumb"><img src="images_index/40-Together-Were-Strong.jpg" alt="我们在一起就强大" loading="lazy"></div><div class="zh-name">我们在一起就强大</div><div class="en-name">Together We're Strong</div><div class="arrow">→</div></a>
+        <a class="card" href="books/49-Zanele-Situ-My-Story/index.html" target="_blank" rel="noopener"><div class="badge">49</div><div class="thumb"><img src="images_index/49-Zanele-Situ-My-Story.jpg" alt="扎内莱·西图：我的故事" loading="lazy"></div><div class="zh-name">扎内莱·西图：我的故事</div><div class="en-name">Zanele Situ: My Story</div><div class="arrow">→</div></a>
+    </div>
+</section>
+
+<!-- ═══ 想象与梦想 Wonder ═══ -->
+<section class="section c-blue" id="c-wonder">
+    <div class="section-head">
+        <div class="no">三 · Wonder</div>
+        <div>
+            <h2 class="zh">想象与梦想</h2>
+            <div class="subtitle">Bathtubs that turn into safaris, and moons worth dreaming about.</div>
+        </div>
+    </div>
+    <div class="cards">
+        <a class="card" href="books/07-Bathtub-Safari/index.html" target="_blank" rel="noopener"><div class="badge">07</div><div class="thumb"><img src="images_index/07-Bathtub-Safari.jpg" alt="浴缸大冒险" loading="lazy"></div><div class="zh-name">浴缸大冒险</div><div class="en-name">Bathtub Safari</div><div class="arrow">→</div></a>
+        <a class="card" href="books/12-How-About-You/index.html" target="_blank" rel="noopener"><div class="badge">12</div><div class="thumb"><img src="images_index/12-How-About-You.jpg" alt="你呢？" loading="lazy"></div><div class="zh-name">你呢？</div><div class="en-name">How About You?</div><div class="arrow">→</div></a>
+        <a class="card" href="books/18-Little-Sock-and-the-Tiny-Creatures/index.html" target="_blank" rel="noopener"><div class="badge">18</div><div class="thumb"><img src="images_index/18-Little-Sock-and-the-Tiny-Creatures.jpg" alt="小袜子和小不点儿" loading="lazy"></div><div class="zh-name">小袜子和小不点儿</div><div class="en-name">Little Sock and the Tiny Creatures</div><div class="arrow">→</div></a>
+        <a class="card" href="books/19-Londi-the-dreaming-girl/index.html" target="_blank" rel="noopener"><div class="badge">19</div><div class="thumb"><img src="images_index/19-Londi-the-dreaming-girl.jpg" alt="爱做梦的伦迪" loading="lazy"></div><div class="zh-name">爱做梦的伦迪</div><div class="en-name">Londi the dreaming girl</div><div class="arrow">→</div></a>
+        <a class="card" href="books/20-Lory-Dory/index.html" target="_blank" rel="noopener"><div class="badge">20</div><div class="thumb"><img src="images_index/20-Lory-Dory.jpg" alt="洛莉·多莉" loading="lazy"></div><div class="zh-name">洛莉·多莉</div><div class="en-name">Lory Dory</div><div class="arrow">→</div></a>
+        <a class="card" href="books/27-Searching-for-the-Spirit-of-Spring/index.html" target="_blank" rel="noopener"><div class="badge">27</div><div class="thumb"><img src="images_index/27-Searching-for-the-Spirit-of-Spring.jpg" alt="寻找春天的精灵" loading="lazy"></div><div class="zh-name">寻找春天的精灵</div><div class="en-name">Searching for the Spirit of Spring</div><div class="arrow">→</div></a>
+        <a class="card" href="books/30-Sindi-and-the-Moon/index.html" target="_blank" rel="noopener"><div class="badge">30</div><div class="thumb"><img src="images_index/30-Sindi-and-the-Moon.jpg" alt="辛迪和月亮" loading="lazy"></div><div class="zh-name">辛迪和月亮</div><div class="en-name">Sindi and the Moon</div><div class="arrow">→</div></a>
+        <a class="card" href="books/35-Springloaded/index.html" target="_blank" rel="noopener"><div class="badge">35</div><div class="thumb"><img src="images_index/35-Springloaded.jpg" alt="弹簧鞋" loading="lazy"></div><div class="zh-name">弹簧鞋</div><div class="en-name">Springloaded</div><div class="arrow">→</div></a>
+        <a class="card" href="books/36-Thatos-Birthday-Surprise/index.html" target="_blank" rel="noopener"><div class="badge">36</div><div class="thumb"><img src="images_index/36-Thatos-Birthday-Surprise.jpg" alt="塔托的生日惊喜" loading="lazy"></div><div class="zh-name">塔托的生日惊喜</div><div class="en-name">Thato's Birthday Surprise</div><div class="arrow">→</div></a>
+        <a class="card" href="books/43-What-if/index.html" target="_blank" rel="noopener"><div class="badge">43</div><div class="thumb"><img src="images_index/43-What-if.jpg" alt="要是……会怎样？" loading="lazy"></div><div class="zh-name">要是……会怎样？</div><div class="en-name">What if</div><div class="arrow">→</div></a>
+        <a class="card" href="books/45-When-I-Grow-Up/index.html" target="_blank" rel="noopener"><div class="badge">45</div><div class="thumb"><img src="images_index/45-When-I-Grow-Up.jpg" alt="我长大了" loading="lazy"></div><div class="zh-name">我长大了</div><div class="en-name">When I Grow Up</div><div class="arrow">→</div></a>
+        <a class="card" href="books/47-Whose-button-is-this/index.html" target="_blank" rel="noopener"><div class="badge">47</div><div class="thumb"><img src="images_index/47-Whose-button-is-this.jpg" alt="这是谁的纽扣？" loading="lazy"></div><div class="zh-name">这是谁的纽扣？</div><div class="en-name">Whose button is this?</div><div class="arrow">→</div></a>
+    </div>
+</section>
+
+<!-- ═══ 成长与心情 Growing Up ═══ -->
+<section class="section c-green" id="c-growing">
+    <div class="section-head">
+        <div class="no">四 · Growing Up</div>
+        <div>
+            <h2 class="zh">成长与心情</h2>
+            <div class="subtitle">Big feelings, small steps, and the people who walk beside us.</div>
+        </div>
+    </div>
+    <div class="cards">
+        <a class="card" href="books/01-A-Beautiful-Day/index.html" target="_blank" rel="noopener"><div class="badge">01</div><div class="thumb"><img src="images_index/01-A-Beautiful-Day.jpg" alt="美好的一天" loading="lazy"></div><div class="zh-name">美好的一天</div><div class="en-name">A Beautiful Day</div><div class="arrow">→</div></a>
+        <a class="card" href="books/13-I-Will-Help-You/index.html" target="_blank" rel="noopener"><div class="badge">13</div><div class="thumb"><img src="images_index/13-I-Will-Help-You.jpg" alt="我来帮你" loading="lazy"></div><div class="zh-name">我来帮你</div><div class="en-name">I Will Help You</div><div class="arrow">→</div></a>
+        <a class="card" href="books/15-Karabos-Question/index.html" target="_blank" rel="noopener"><div class="badge">15</div><div class="thumb"><img src="images_index/15-Karabos-Question.jpg" alt="卡拉博的问题" loading="lazy"></div><div class="zh-name">卡拉博的问题</div><div class="en-name">Karabo's Question</div><div class="arrow">→</div></a>
+        <a class="card" href="books/25-Rafikis-Style/index.html" target="_blank" rel="noopener"><div class="badge">25</div><div class="thumb"><img src="images_index/25-Rafikis-Style.jpg" alt="拉菲基的风格" loading="lazy"></div><div class="zh-name">拉菲基的风格</div><div class="en-name">Rafiki's Style</div><div class="arrow">→</div></a>
+        <a class="card" href="books/26-Sbus-Special-Shoes/index.html" target="_blank" rel="noopener"><div class="badge">26</div><div class="thumb"><img src="images_index/26-Sbus-Special-Shoes.jpg" alt="斯布的特别鞋子" loading="lazy"></div><div class="zh-name">斯布的特别鞋子</div><div class="en-name">Sbu's Special Shoes</div><div class="arrow">→</div></a>
+        <a class="card" href="books/29-Sima-and-Siza/index.html" target="_blank" rel="noopener"><div class="badge">29</div><div class="thumb"><img src="images_index/29-Sima-and-Siza.jpg" alt="西马和西扎" loading="lazy"></div><div class="zh-name">西马和西扎</div><div class="en-name">Sima and Siza</div><div class="arrow">→</div></a>
+        <a class="card" href="books/31-Sindiwe-and-the-Fireflies/index.html" target="_blank" rel="noopener"><div class="badge">31</div><div class="thumb"><img src="images_index/31-Sindiwe-and-the-Fireflies.jpg" alt="辛迪韦和萤火虫" loading="lazy"></div><div class="zh-name">辛迪韦和萤火虫</div><div class="en-name">Sindiwe &amp; the Fireflies</div><div class="arrow">→</div></a>
+        <a class="card" href="books/33-Sizwes-Smile/index.html" target="_blank" rel="noopener"><div class="badge">33</div><div class="thumb"><img src="images_index/33-Sizwes-Smile.jpg" alt="西兹韦的微笑" loading="lazy"></div><div class="zh-name">西兹韦的微笑</div><div class="en-name">Sizwe's Smile</div><div class="arrow">→</div></a>
+        <a class="card" href="books/37-The-Best-Thing-Ever/index.html" target="_blank" rel="noopener"><div class="badge">37</div><div class="thumb"><img src="images_index/37-The-Best-Thing-Ever.jpg" alt="最棒的东西" loading="lazy"></div><div class="zh-name">最棒的东西</div><div class="en-name">The Best Thing Ever</div><div class="arrow">→</div></a>
+        <a class="card" href="books/39-There-Must-be-a-Rainbow/index.html" target="_blank" rel="noopener"><div class="badge">39</div><div class="thumb"><img src="images_index/39-There-Must-be-a-Rainbow.jpg" alt="一定会有一道彩虹" loading="lazy"></div><div class="zh-name">一定会有一道彩虹</div><div class="en-name">There Must be a Rainbow</div><div class="arrow">→</div></a>
+        <a class="card" href="books/42-Walking-Together/index.html" target="_blank" rel="noopener"><div class="badge">42</div><div class="thumb"><img src="images_index/42-Walking-Together.jpg" alt="我们一起走" loading="lazy"></div><div class="zh-name">我们一起走</div><div class="en-name">Walking Together</div><div class="arrow">→</div></a>
+        <a class="card" href="books/48-Why-is-Nita-upside-down/index.html" target="_blank" rel="noopener"><div class="badge">48</div><div class="thumb"><img src="images_index/48-Why-is-Nita-upside-down.jpg" alt="妮塔为什么倒着挂？" loading="lazy"></div><div class="zh-name">妮塔为什么倒着挂？</div><div class="en-name">Why is Nita upside down?</div><div class="arrow">→</div></a>
+    </div>
+</section>
+
+<footer class="foot">
+    全部绘本来自 Book Dash，采用 CC BY 4.0 授权；本版在每页下方新增中文译文带，插图为出版方原版，印在插图上的英文是出版方原有排版。
+</footer>
+
+</div>
+
+<script>
+(function(){
+    const links = document.querySelectorAll('.cat-nav a[data-target]');
+    const map = new Map();
+    links.forEach(a => {
+        const el = document.getElementById(a.getAttribute('data-target'));
+        if (el) map.set(el, a);
+    });
+    if (!('IntersectionObserver' in window) || map.size === 0) return;
+    const setActive = (link) => links.forEach(a => a.classList.toggle('is-active', a === link));
+    const io = new IntersectionObserver((entries) => {
+        const visible = entries.filter(e => e.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length) {
+            const link = map.get(visible[0].target);
+            if (link) setActive(link);
+        }
+    }, { rootMargin: '-20% 0px -60% 0px', threshold: 0 });
+    map.forEach((_, el) => io.observe(el));
+    if (map.size) setActive(map.values().next().value);
+})();
+</script>
+
+</body>
+</html>

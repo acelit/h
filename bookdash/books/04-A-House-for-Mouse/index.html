@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A House for Mouse · 小老鼠的新家</title>
+<style>
+  :root { --ink: #2f241c; --paper: #fdfaf3; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: #2b2018;
+    overflow: hidden;
+    font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage { position: fixed; inset: 0; display: grid; place-items: center; padding-bottom: 76px; }
+  .book {
+    position: relative;
+    width: min(100vw, calc((100vh - 76px) * 1792 / 896));
+    aspect-ratio: 1792 / 896;
+    container-type: inline-size;
+    background: var(--paper);
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+  }
+  .page { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .45s ease;
+          display: grid; grid-template-columns: 1fr 1fr; }
+  .page.active { opacity: 1; visibility: visible; }
+  .page.wide { grid-template-columns: 1fr; }
+  .art { position: relative; overflow: hidden; }
+  .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .text {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 56px 4.2cqw;
+    color: var(--ink);
+  }
+  .en { font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", sans-serif; font-size: 1.950cqw; line-height: 1.32; }
+  .zh { font-family: "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 2.050cqw; line-height: 1.42; }
+  .en p, .zh p { margin: 0; }
+  .en p + p, .zh p + p { margin-top: 0.42em; }
+  .rule { width: 6cqw; height: 1px; background: rgba(47, 36, 28, .28);
+          margin: 0.75em 0; }
+
+  .cover { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr auto 1fr;
+           align-items: center; }
+  .cover img { height: 100%; width: auto; display: block; }
+  .cover .side { padding: 0 3cqw; text-align: center; color: var(--ink); }
+  .cover .side .zh { font-family: "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 3.4cqw; line-height: 1.4; }
+  .cover .side .note { margin-top: 1.4cqw; font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+                       font-size: 1.5cqw; letter-spacing: .1em; opacity: .55; }
+
+  .back {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0 11cqw;
+    color: var(--ink);
+    text-align: center;
+    font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  .back img { width: 13cqw; height: auto; display: block; }
+  .back .t1 { margin-top: 2.2cqw; font-size: 3.0cqw; font-style: italic; }
+  .back .t2 { margin-top: .7cqw; font-size: 1.8cqw; }
+  .back .t3 { margin-top: 1.5cqw; font-size: 1.2cqw; line-height: 1.45; }
+  .back a { color: inherit; }
+
+  .nav {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 14px;
+    color: #f3e6d0; font-size: 14px; user-select: none;
+  }
+  .nav button {
+    width: 38px; height: 38px; border: none; border-radius: 50%;
+    background: rgba(255, 250, 238, .16); color: #fff; font-size: 18px; cursor: pointer;
+    transition: background .2s;
+  }
+  .nav button:hover { background: rgba(255, 250, 238, .32); }
+  .nav .counter { min-width: 68px; text-align: center; letter-spacing: .08em; opacity: .85; }
+  .hint { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); color: #f3e6d0; font-size: 13px; opacity: .55; transition: opacity .6s; }
+  .hint.hide { opacity: 0; }
+
+  @media print {
+    @page { size: 1792px 896px; margin: 0; }
+    html, body { overflow: visible; background: #fff; height: auto; }
+    #stage { position: static; display: block; padding: 0; }
+    .book { width: 1792px; height: auto; aspect-ratio: auto; box-shadow: none; overflow: visible; }
+    .page {
+      position: relative; inset: auto;
+      width: 1792px; height: 896px;
+      opacity: 1; visibility: visible;
+      break-after: page; page-break-after: always;
+    }
+    .page:last-child { break-after: auto; page-break-after: auto; }
+    .nav, .hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="book" id="book">
+    <section class="page active">
+      <div class="cover">
+        <div class="side">
+          <div class="zh">小老鼠的<br>新家</div>
+          <div class="note">中英对照版</div>
+        </div>
+        <img src="images/00_cover.jpg" alt="封面：一只小老鼠站在山坡上。Cover: a small mouse stands on a hillside.">
+        <div class="side"></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>Mouse was looking for a new house.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>小老鼠想找一个新家。</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/01.jpg" alt="小老鼠望着远处一座黄色的房子。Mouse looks at a yellow house in the distance."></div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>This looks like a nice house.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>这看起来是个不错的家。</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/02.jpg" alt="门半开着，小老鼠往里看。The front door is ajar. Mouse looks inside."></div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>“You can come and sleep with me,” said Puppy.</p>
+          <p>“Thank you,” said Mouse.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>“你可以来和我一起睡。”小狗说。</p>
+          <p>“谢谢你。”小老鼠说。</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/03.jpg" alt="一只伸着长舌头的小黑狗邀请小老鼠过去。A black puppy with a long tongue invites Mouse to join him."></div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>That night, Mouse’s dreams were bouncy and muddy.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>那天夜里，小老鼠的梦蹦蹦跳跳，还沾满了泥。</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/04.jpg" alt="小老鼠睡在一摊泥里。Mouse sleeps in a pool of mud."></div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>“You can come and sleep with me,” said Parrot.</p>
+          <p>“Thank you,” said Mouse.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>“你可以来和我一起睡。”鹦鹉说。</p>
+          <p>“谢谢你。”小老鼠说。</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/05.jpg" alt="一只站在栖木上的彩色鹦鹉邀请小老鼠过去。A colourful parrot on a perch invites Mouse to join him."></div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>That night, Mouse’s dreams were noisy and wild.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>那天夜里，小老鼠的梦吵吵闹闹，还很狂野。</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/06.jpg" alt="小老鼠睡在一片野森林里。Mouse sleeps in a wild forest."></div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>“You can come and sleep with me,” said Fish.</p>
+          <p>“Thank you,” said Mouse.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>“你可以来和我一起睡。”小鱼说。</p>
+          <p>“谢谢你。”小老鼠说。</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/07.jpg" alt="一条在鱼缸里游的小金鱼邀请小老鼠过去。A goldfish swimming in a tank invites Mouse to join him."></div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>That night, Mouse’s dreams were cold and wet.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>那天夜里，小老鼠的梦又冷又湿。</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/08.jpg" alt="小老鼠睡在水下，四周是鱼和海草。Mouse sleeps underwater surrounded by fish and seaweed."></div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>Mouse needed somewhere warm and dry.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>小老鼠需要一个又暖和又干燥的地方。</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/09.jpg" alt="小老鼠沿着踢脚板飞快地跑。Mouse dashes past the skirting boards."></div>
+    </section>
+    <section class="page wide">
+      <div class="art"><img src="images/10.jpg" alt="小老鼠蹲在壁炉前的沙发上。Mouse perches on a couch in front of the fireplace."></div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>Mouse found a bookshelf nearby.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>小老鼠在旁边发现了一个书架。</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/11.jpg" alt="一个漂亮的书架。A beautiful bookshelf."></div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>That night, Mouse had warm and cosy dreams.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>那天夜里，小老鼠做了个又暖和又舒服的梦。</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/12.jpg" alt="小老鼠安稳地睡着了。Mouse sleeps peacefully."></div>
+    </section>
+    <section class="page wide">
+      <div class="back">
+        <img src="images/logo.jpg" alt="Book Dash">
+        <div class="t1">A House for Mouse · 小老鼠的新家</div>
+        <div class="t2">Created by Michele Fry, Amy Uzzell, Jennifer Jacobs · 作者：Michele Fry、Amy Uzzell、Jennifer Jacobs</div>
+        <div class="t3">This work is licensed under a Creative Commons Attribution 4.0 International License. This means you are free to share (copy and redistribute the material in any medium or format) and adapt (remix, transform, and build upon the material) for any purpose, even commercially, as long as you give appropriate credit, with a link to your source, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.</div>
+        <div class="t3">本作品采用知识共享 署名 4.0 国际许可协议（CC BY 4.0）授权。你可以自由地分享（以任何媒介或格式复制、再分发本材料）和改编（对本材料进行混编、转换或再创作），用于任何用途，包括商业用途；只需注明出处、附上来源链接，并说明是否做过改动。你可以以任何合理的方式这样做，但不得暗示许可方为你或你的使用背书。</div>
+        <div class="t3">Changes made in this edition: the artwork was cut from the publisher&#x27;s high-resolution interior spreads and resampled to 896 px high, each spread was re-laid out with the English text above the Chinese translation on the left page, and the whole book was translated into Chinese.</div>
+        <div class="t3">本版改动：插图取自出版方高清内页对开图并重采样到 896 像素高；每个对开重新排版，左页英文在上、中文译文在下；全书译为中文。</div>
+        <div class="t3">Source / 来源：<a href="https://bookdash.github.io/bookdash-books/a-house-for-mouse/en/">https://bookdash.github.io/bookdash-books/a-house-for-mouse/en/</a></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="hint" id="hint">Click the picture or press &#8592; &#8594; to turn the page</div>
+<div class="nav">
+  <button id="prev" aria-label="Previous page">&#8249;</button>
+  <span class="counter" id="counter">1 / 14</span>
+  <button id="next" aria-label="Next page">&#8250;</button>
+</div>
+
+<script>
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const counter = document.getElementById('counter');
+  const hint = document.getElementById('hint');
+
+  function show(n) {
+    const i = Math.max(0, Math.min(pages.length - 1, n));
+    pages.forEach((p, k) => p.classList.toggle('active', k === i));
+    counter.textContent = (i + 1) + ' / ' + pages.length;
+    hint.classList.add('hide');
+    return i;
+  }
+  let idx = 0;
+  document.getElementById('prev').addEventListener('click', () => { idx = show(idx - 1); });
+  document.getElementById('next').addEventListener('click', () => { idx = show(idx + 1); });
+  document.getElementById('book').addEventListener('click', (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    idx = show(e.clientX - r.left < r.width / 2 ? idx - 1 : idx + 1);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); idx = show(idx + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); idx = show(idx - 1); }
+    if (e.key === 'Home') idx = show(0);
+    if (e.key === 'End') idx = show(pages.length - 1);
+  });
+
+  pages.forEach((p) => { const im = p.querySelector('img'); if (im) { const pre = new Image(); pre.src = im.src; } });
+  const start = parseInt(location.hash.replace('#p=', ''), 10);
+  idx = show(isNaN(start) ? 0 : start - 1);
+</script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amazing Daisy · 了不起的黛西</title>
+<style>
+  :root { --ink: #2f241c; --paper: #ffffff; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: #2b2018;
+    overflow: hidden;
+    font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage { position: fixed; inset: 0; display: grid; place-items: center; padding-bottom: 76px; }
+  .book {
+    position: relative;
+    width: min(100vw, calc((100vh - 76px) * 1792 / 1472));
+    aspect-ratio: 1792 / 1472;
+    container-type: inline-size;
+    background: var(--paper);
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+  }
+  .page { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .45s ease; }
+  .page.active { opacity: 1; visibility: visible; }
+
+  .art { position: absolute; left: 0; top: 0; width: 100%; height: 60.869565%; overflow: hidden; }
+  .art img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .page.solo .art { top: 19.565217%; }
+  .band {
+    position: absolute; left: 0; right: 0; top: 60.869565%; bottom: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0 4.0cqw;
+    color: var(--ink);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .en { font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", sans-serif; font-size: 1.558cqw; line-height: 1.32; }
+  .zh { font-family: "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 1.640cqw; line-height: 1.42; }
+  .en p, .zh p { margin: 0; }
+  .en p + p, .zh p + p { margin-top: 0.42em; }
+  .rule { width: 8cqw; height: 1px; background: rgba(47, 36, 28, .22); margin: 0.75em 0; }
+
+  .cover { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr auto 1fr;
+           align-items: center; }
+  .cover img { height: min(100%, 50cqw); width: auto; display: block; }
+  .cover .side { padding: 0 2cqw; text-align: center; color: var(--ink); }
+  .cover .side .zh { font-family: "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 3.1cqw; line-height: 1.4; }
+  .cover .side .note { margin-top: 1.4cqw; font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+                       font-size: 1.5cqw; letter-spacing: .1em; opacity: .55; }
+
+  .back {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0 11cqw;
+    color: var(--ink);
+    text-align: center;
+    font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  .back img { width: 13cqw; height: auto; display: block; }
+  .back .t1 { margin-top: 2.2cqw; font-size: 3.0cqw; font-style: italic; }
+  .back .t2 { margin-top: .7cqw; font-size: 1.8cqw; }
+  .back .t3 { margin-top: 1.5cqw; font-size: 1.2cqw; line-height: 1.45; }
+  .back a { color: inherit; }
+
+  .nav {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 14px;
+    color: #f3e6d0; font-size: 14px; user-select: none;
+  }
+  .nav button {
+    width: 38px; height: 38px; border: none; border-radius: 50%;
+    background: rgba(255, 250, 238, .16); color: #fff; font-size: 18px; cursor: pointer;
+    transition: background .2s;
+  }
+  .nav button:hover { background: rgba(255, 250, 238, .32); }
+  .nav .counter { min-width: 68px; text-align: center; letter-spacing: .08em; opacity: .85; }
+  .hint { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); color: #f3e6d0; font-size: 13px; opacity: .55; transition: opacity .6s; }
+  .hint.hide { opacity: 0; }
+
+  @media print {
+    @page { size: 1792px 1472px; margin: 0; }
+    html, body { overflow: visible; background: #fff; height: auto; }
+    #stage { position: static; display: block; padding: 0; }
+    .book { width: 1792px; height: auto; aspect-ratio: auto; box-shadow: none; overflow: visible; }
+    .page {
+      position: relative; inset: auto;
+      width: 1792px; height: 1472px;
+      opacity: 1; visibility: visible;
+      break-after: page; page-break-after: always;
+    }
+    .page:last-child { break-after: auto; page-break-after: auto; }
+    .nav, .hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="book" id="book">
+    <section class="page active">
+      <div class="cover">
+        <div class="side">
+          <div class="zh">了不起的黛西</div>
+          <div class="note">中英对照版</div>
+        </div>
+        <img src="images/00_cover.jpg" alt="《了不起的黛西》封面。 Front cover of Amazing Daisy!">
+        <div class="side"></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/01.jpg" alt="黛西站在鸡舍外面。 Daisy stands outside her chicken coop."></div>
+      <div class="band">
+        <div class="zh"><p>从前，在一个小村庄旁边的小农场里，住着一只小鸡，她的名字叫黛西。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/02.jpg" alt="黛西说出她的打算，别的鸡都在笑。 The other chickens laugh as Daisy tells them her plans."></div>
+      <div class="band">
+        <div class="zh"><p>“等我长大了，我要飞得高高的，飞到天上去。”黛西说。</p><p>可是别的鸡都笑话她。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/03.jpg" alt="别的鸡取笑黛西。妈妈安慰她。 The other chickens tease Daisy. Her mother comforts her."></div>
+      <div class="band">
+        <div class="zh"><p>“你真奇怪，”他们说，“我们再也不跟你玩了。”</p><p>“黛西，我们都会扇翅膀，可是鸡要飞起来太难了。”妈妈对她说。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/04.jpg" alt="黛西独自在鸡舍外练习飞行。 All alone, Daisy practises flying outside the chicken coop."></div>
+      <div class="band">
+        <div class="zh"><p>黛西不肯放弃。</p><p>她每天都自己练习，扇呀扇翅膀。</p><p>扑扇，扑扇，扑扇，她使劲扇着翅膀，可是怎么也飞不起来。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/05.jpg" alt="黛西想象自己在飞。 Daisy imagines herself flying."></div>
+      <div class="band">
+        <div class="en"><p>While she practised, she imagined herself flying high into the sky and looking at the chickens below.</p><p>She imagined herself flying past the sparrows and past the swallows.</p><p>“Wow!” the birds would say. “A chicken that can fly!”</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>练习的时候，她想象自己飞上了高高的天空，俯视着地上的鸡群。</p><p>她想象自己飞过了麻雀，又飞过了燕子。</p><p>“哇！”小鸟们会惊呼，“一只会飞的鸡！”</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/06.jpg" alt="黛西扇着翅膀，又摔到地上。 Daisy flaps her wings. Daisy crashes to the ground."></div>
+      <div class="band">
+        <div class="zh"><p>于是……扑扇，扑扇，扑扇，黛西每天都扇着她的翅膀。</p><p>她能离开地面一点点，可是又摔了下来。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/07.jpg" alt="黛西向妈妈诉苦。 Daisy complains to her mother."></div>
+      <div class="band">
+        <div class="zh"><p>“我永远也飞不起来了！”黛西对着妈妈哭喊，“他们说得对。”</p><p>“黛西，你和别的鸡不一样。他们不想飞，可你想飞！你一定能行。”妈妈说。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/08.jpg" alt="黛西爬上鸡舍的墙。 Daisy climbs the wall of the chicken coop."></div>
+      <div class="band">
+        <div class="en"><p>The following day Daisy climbed to the top of the chicken coop and flap, flap, flap, she flapped her wings.</p><p>She flew into the air and flapped her wings …</p><p>and flapped her wings …</p><p>and flapped her wings</p><p>and …</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>第二天，黛西爬到鸡舍顶上，扑扇，扑扇，扑扇，她扇起了翅膀。</p><p>她飞到了空中，扇着翅膀……</p><p>扇着翅膀……</p><p>扇着翅膀……</p><p>然后……</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/09.jpg" alt="黛西砰的一声摔在地上。 Daisy falls on the ground with a thud."></div>
+      <div class="band">
+        <div class="en"><p>BAM! The other chickens laughed out loud.“Ha ha ha! We told you! Chickens can’t fly!”</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>砰！别的鸡大声笑起来。“哈哈哈！我们早就说了！鸡是飞不起来的！”</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/10.jpg" alt="黛西扇着翅膀，停在空中。 Daisy flaps her wings and stays in the air."></div>
+      <div class="band">
+        <div class="en"><p>But the next day Daisy climbed even higher, right up to the top of the rondavel.</p><p>Flap, flap, flap, Daisy flapped her wings.</p><p>She flew into the air and flapped her wings … and flapped her wings … and flapped her wings and …</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>可是又过了一天，黛西爬得更高了，一直爬到圆屋的屋顶上。</p><p>扑扇，扑扇，扑扇，黛西扇起了翅膀。</p><p>她飞到了空中，扇着翅膀……扇着翅膀……扇着翅膀……然后……</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/11.jpg" alt="黛西自信地和一只燕子、一只麻雀并排飞。 Daisy confidently flies alongside a swallow and a sparrow."></div>
+      <div class="band">
+        <div class="zh"><p>她一直飞了下去！</p><p>翅膀下的风越来越大，她飞得越来越高！</p><p>麻雀和燕子说：“太了不起了！一只会飞的鸡！”</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/12.jpg" alt="别的鸡爬上鸡舍顶。 The other chickens climb to the top of the chicken coop."></div>
+      <div class="band">
+        <div class="zh"><p>别的鸡也都想变得和她一样。</p><p>他们说：“哦，黛西，你太了不起了！”</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="back">
+        <img src="images/logo.jpg" alt="Book Dash">
+        <div class="t1">Amazing Daisy · 了不起的黛西</div>
+        <div class="t2">Created by Nozizwe Herero, Siya Masuku, Leona Ingram · 作者：Nozizwe Herero、Siya Masuku、Leona Ingram</div>
+        <div class="t3">This work is licensed under a Creative Commons Attribution 4.0 International License. This means you are free to share (copy and redistribute the material in any medium or format) and adapt (remix, transform, and build upon the material) for any purpose, even commercially, as long as you give appropriate credit, with a link to your source, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.</div>
+        <div class="t3">本作品采用知识共享 署名 4.0 国际许可协议（CC BY 4.0）授权。你可以自由地分享（以任何媒介或格式复制、再分发本材料）和改编（对本材料进行混编、转换或再创作），用于任何用途，包括商业用途；只需注明出处、附上来源链接，并说明是否做过改动。你可以以任何合理的方式这样做，但不得暗示许可方为你或你的使用背书。</div>
+        <div class="t3">Changes made in this edition: the artwork was cut from the publisher&#x27;s high-resolution interior spreads, resampled to 896 px high and otherwise untouched; 4 pages fell back to the web illustration and were upscaled, so on the 8 pages where the publisher printed the English across the artwork that typesetting is the publisher&#x27;s own; those pages carry the Chinese translation alone in the band under the picture. The other 4 pages have the English text above the Chinese translation there, and the whole book was translated into Chinese.</div>
+        <div class="t3">本版改动：插图取自出版方高清内页对开图，重采样到 896 像素高，未作其他改动；其中 4 页未能匹配高清图，改用网页插图放大；其中 8 页出版方把英文印在了插图上，那部分排版为出版方原有，这些页的插图下方文字带只放中文译文。另外 4 页在文字带中英文原文在上、中文译文在下；全书译为中文。</div>
+        <div class="t3">Source / 来源：<a href="https://bookdash.github.io/bookdash-books/amazing-daisy/en/">https://bookdash.github.io/bookdash-books/amazing-daisy/en/</a></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="hint" id="hint">Click the picture or press &#8592; &#8594; to turn the page</div>
+<div class="nav">
+  <button id="prev" aria-label="Previous page">&#8249;</button>
+  <span class="counter" id="counter">1 / 14</span>
+  <button id="next" aria-label="Next page">&#8250;</button>
+</div>
+
+<script>
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const counter = document.getElementById('counter');
+  const hint = document.getElementById('hint');
+
+  function show(n) {
+    const i = Math.max(0, Math.min(pages.length - 1, n));
+    pages.forEach((p, k) => p.classList.toggle('active', k === i));
+    counter.textContent = (i + 1) + ' / ' + pages.length;
+    hint.classList.add('hide');
+    return i;
+  }
+  let idx = 0;
+  document.getElementById('prev').addEventListener('click', () => { idx = show(idx - 1); });
+  document.getElementById('next').addEventListener('click', () => { idx = show(idx + 1); });
+  document.getElementById('book').addEventListener('click', (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    idx = show(e.clientX - r.left < r.width / 2 ? idx - 1 : idx + 1);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); idx = show(idx + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); idx = show(idx - 1); }
+    if (e.key === 'Home') idx = show(0);
+    if (e.key === 'End') idx = show(pages.length - 1);
+  });
+
+  pages.forEach((p) => { const im = p.querySelector('img'); if (im) { const pre = new Image(); pre.src = im.src; } });
+  const start = parseInt(location.hash.replace('#p=', ''), 10);
+  idx = show(isNaN(start) ? 0 : start - 1);
+</script>
+</body>
+</html>

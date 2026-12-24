@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walking Together · 我们一起走</title>
+<style>
+  :root { --ink: #2f241c; --paper: #fdfaf3; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: #2b2018;
+    overflow: hidden;
+    font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage { position: fixed; inset: 0; display: grid; place-items: center; padding-bottom: 76px; }
+  .book {
+    position: relative;
+    width: min(100vw, calc((100vh - 76px) * 1792 / 1344));
+    aspect-ratio: 1792 / 1344;
+    container-type: inline-size;
+    background: var(--paper);
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+  }
+  .page { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .45s ease; }
+  .page.active { opacity: 1; visibility: visible; }
+
+  .art { position: absolute; left: 0; top: 0; width: 100%; height: 66.666667%; overflow: hidden; }
+  .art img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .page.solo .art { top: 16.666667%; }
+  .band {
+    position: absolute; left: 0; right: 0; top: 66.666667%; bottom: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0 4.0cqw;
+    color: var(--ink);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .en { font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", sans-serif; font-size: 1.900cqw; line-height: 1.32; }
+  .zh { font-family: "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 2.000cqw; line-height: 1.42; }
+  .en p, .zh p { margin: 0; }
+  .en p + p, .zh p + p { margin-top: 0.42em; }
+  .rule { width: 8cqw; height: 1px; background: rgba(47, 36, 28, .22); margin: 0.75em 0; }
+
+  .cover { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr auto 1fr;
+           align-items: center; }
+  .cover img { height: min(100%, 50cqw); width: auto; display: block; }
+  .cover .side { padding: 0 2cqw; text-align: center; color: var(--ink); }
+  .cover .side .zh { font-family: "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 3.1cqw; line-height: 1.4; }
+  .cover .side .note { margin-top: 1.4cqw; font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+                       font-size: 1.5cqw; letter-spacing: .1em; opacity: .55; }
+
+  .back {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0 11cqw;
+    color: var(--ink);
+    text-align: center;
+    font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  .back img { width: 13cqw; height: auto; display: block; }
+  .back .t1 { margin-top: 2.2cqw; font-size: 3.0cqw; font-style: italic; }
+  .back .t2 { margin-top: .7cqw; font-size: 1.8cqw; }
+  .back .t3 { margin-top: 1.5cqw; font-size: 1.2cqw; line-height: 1.45; }
+  .back a { color: inherit; }
+
+  .nav {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 14px;
+    color: #f3e6d0; font-size: 14px; user-select: none;
+  }
+  .nav button {
+    width: 38px; height: 38px; border: none; border-radius: 50%;
+    background: rgba(255, 250, 238, .16); color: #fff; font-size: 18px; cursor: pointer;
+    transition: background .2s;
+  }
+  .nav button:hover { background: rgba(255, 250, 238, .32); }
+  .nav .counter { min-width: 68px; text-align: center; letter-spacing: .08em; opacity: .85; }
+  .hint { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); color: #f3e6d0; font-size: 13px; opacity: .55; transition: opacity .6s; }
+  .hint.hide { opacity: 0; }
+
+  @media print {
+    @page { size: 1792px 1344px; margin: 0; }
+    html, body { overflow: visible; background: #fff; height: auto; }
+    #stage { position: static; display: block; padding: 0; }
+    .book { width: 1792px; height: auto; aspect-ratio: auto; box-shadow: none; overflow: visible; }
+    .page {
+      position: relative; inset: auto;
+      width: 1792px; height: 1344px;
+      opacity: 1; visibility: visible;
+      break-after: page; page-break-after: always;
+    }
+    .page:last-child { break-after: auto; page-break-after: auto; }
+    .nav, .hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="book" id="book">
+    <section class="page active">
+      <div class="cover">
+        <div class="side">
+          <div class="zh">我们一起走</div>
+          <div class="note">中英对照版</div>
+        </div>
+        <img src="images/00_cover.jpg" alt="《我们一起走》封面。 Front cover of Walking Together.">
+        <div class="side"></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/01.jpg" alt="妈妈和小女儿离开她们的圆屋。 A mother and her young daughter walk away from their rondawel."></div>
+      <div class="band">
+        <div class="en"><p>When we go walking and the road is long, we’ll walk together singing a song.</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>我们一起出门去，路儿长又长，我们并肩走，一路把歌唱。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/02.jpg" alt="她们沿着路走了很远，朝着山的方向走。 They walk far down the road. They walk towards the hills."></div>
+      <div class="band">
+        <div class="en"><p>I am with you and you are with me.</p><p>A journey is fun with our family.</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>我陪着你，你陪着我。</p><p>和家人一起赶路，真快乐。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/03.jpg" alt="她们看见一只母鸡，翅膀下护着一只小鸡。 They see a mother hen with a chick under her wing."></div>
+      <div class="band">
+        <div class="en"><p>I’ll keep you cosy like a mother hen.</p><p>She keeps her chicks warm under her wing.</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>我会像母鸡一样，让你暖暖和和。</p><p>她把小鸡护在翅膀下，暖着它们。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/04.jpg" alt="她们看见一个人在雨里走。他戴着一顶传统的草帽。 They see a man walking in the rain. He wears a traditional straw hat."></div>
+      <div class="band">
+        <div class="en"><p>If the rain starts to fall down from the sky, like that good hat I’ll keep your face dry.</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>要是天上下起了雨，我就像那顶好帽子，替你把脸遮干。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/05.jpg" alt="妈妈和孩子站在一块岩石下面，看着雨落下来。 The mother and child stand under a rock and watch the rain fall."></div>
+      <div class="band">
+        <div class="en"><p>If storm clouds get angry and grumble and moan, be brave, why cry?</p><p>You’re not alone.</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>要是乌云发起脾气，轰隆隆地抱怨，别怕，为什么要哭呢？</p><p>你不是一个人。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/06.jpg" alt="她们看见一个大瀑布。 They see a big waterfall."></div>
+      <div class="band">
+        <div class="en"><p>We’re walking together so we never get bored.</p><p>Look up! Look around!</p><p>See where we’ve explored!</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>我们一路走在一起，一点也不觉得闷。</p><p>抬头看！四下看！</p><p>看我们走过多少地方！</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/07.jpg" alt="她们看见一头驴，背上驮着柴火。它也戴着一顶传统的草帽！ They see a donkey carrying sticks on its back. It also wears a traditional straw hat!"></div>
+      <div class="band">
+        <div class="en"><p>If you see something that’s funny to see, I don’t want to miss it.</p><p>Please share it with me!</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>要是你看见什么好玩的东西，我可不想错过。</p><p>快跟我讲讲吧！</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/08.jpg" alt="她们到了诊所门口。 They arrive at the clinic building."></div>
+      <div class="band">
+        <div class="en"><p>If your feet start to hurt from the distance we’ve passed, don’t worry, we’ve made it!</p><p>Here’s the clinic at last.</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>走了这么远，脚要是疼了，别担心，我们到了！</p><p>诊所就在这儿。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/09.jpg" alt="诊所的护士检查女孩的心跳、耳朵和嗓子。 The clinic sister check&#x27;s the girl&#x27;s heart, ears and throat."></div>
+      <div class="band">
+        <div class="en"><p>We all need to check our throat, lungs and ears.</p><p>Get strong as you grow, it’s no reason for tears.</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>我们都要检查嗓子、肺和耳朵。</p><p>长身体的时候要健健康康，用不着掉眼泪。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/10.jpg" alt="诊所的护士给妈妈量血压。 The clinic sister checks her mother&#x27;s blood pressure."></div>
+      <div class="band">
+        <div class="en"><p>Do you think it’s scary?</p><p>Here, hold my hand.</p><p>She’ll check your blood pressure with this clever armband.</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>你觉得害怕吗？</p><p>来，握着我的手。</p><p>她会用一个聪明的小臂带，给你量血压。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/11.jpg" alt="妈妈和女儿离开诊所。妈妈提着一袋药。她们都在笑。 The mother and daughter leave the clinic. Mother is carrying a bag of medicine. They are both smiling."></div>
+      <div class="band">
+        <div class="en"><p>They give us our medicine, tell us what we should know, to keep us all healthy.</p><p>Now back home we go.</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>他们给我们药，告诉我们该知道的事，让我们都健健康康。</p><p>现在，我们回家去。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/12.jpg" alt="夜里。妈妈把小女孩盖好被子。 It is night time. Mother tucks the little girl into her bed."></div>
+      <div class="band">
+        <div class="en"><p>It’s okay to be tired, there’s so much we’ve seen.</p><p>Now it’s your bedtime.</p><p>Sleep well and sweet dreams.</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>累了也没关系，我们今天看了那么多。</p><p>现在，该睡觉了。</p><p>睡个好觉，做个甜甜的梦。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="back">
+        <img src="images/logo.jpg" alt="Book Dash">
+        <div class="t1">Walking Together · 我们一起走</div>
+        <div class="t2">Created by Jade Mathieson, Louwrisa Blaauw, Bianca de Jong · 作者：Jade Mathieson、Louwrisa Blaauw、Bianca de Jong</div>
+        <div class="t3">This work is licensed under a Creative Commons Attribution 4.0 International License. This means you are free to share (copy and redistribute the material in any medium or format) and adapt (remix, transform, and build upon the material) for any purpose, even commercially, as long as you give appropriate credit, with a link to your source, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.</div>
+        <div class="t3">本作品采用知识共享 署名 4.0 国际许可协议（CC BY 4.0）授权。你可以自由地分享（以任何媒介或格式复制、再分发本材料）和改编（对本材料进行混编、转换或再创作），用于任何用途，包括商业用途；只需注明出处、附上来源链接，并说明是否做过改动。你可以以任何合理的方式这样做，但不得暗示许可方为你或你的使用背书。</div>
+        <div class="t3">Changes made in this edition: the artwork was cut from the publisher&#x27;s high-resolution interior spreads, resampled to 896 px high and otherwise untouched; 3 pages fell back to the web illustration and were upscaled. Each page was re-laid out with the artwork above a band carrying the English verse over the Chinese translation, and the whole book was translated into Chinese.</div>
+        <div class="t3">本版改动：插图取自出版方高清内页对开图，重采样到 896 像素高，未作其他改动；其中 3 页未能匹配高清图，改用网页插图放大。每页重新排版，插图在上，下方文字带中英文诗句在上、中文译文在下；全书译为中文。</div>
+        <div class="t3">Source / 来源：<a href="https://bookdash.github.io/bookdash-books/walking-together/en/">https://bookdash.github.io/bookdash-books/walking-together/en/</a></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="hint" id="hint">Click the picture or press &#8592; &#8594; to turn the page</div>
+<div class="nav">
+  <button id="prev" aria-label="Previous page">&#8249;</button>
+  <span class="counter" id="counter">1 / 14</span>
+  <button id="next" aria-label="Next page">&#8250;</button>
+</div>
+
+<script>
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const counter = document.getElementById('counter');
+  const hint = document.getElementById('hint');
+
+  function show(n) {
+    const i = Math.max(0, Math.min(pages.length - 1, n));
+    pages.forEach((p, k) => p.classList.toggle('active', k === i));
+    counter.textContent = (i + 1) + ' / ' + pages.length;
+    hint.classList.add('hide');
+    return i;
+  }
+  let idx = 0;
+  document.getElementById('prev').addEventListener('click', () => { idx = show(idx - 1); });
+  document.getElementById('next').addEventListener('click', () => { idx = show(idx + 1); });
+  document.getElementById('book').addEventListener('click', (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    idx = show(e.clientX - r.left < r.width / 2 ? idx - 1 : idx + 1);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); idx = show(idx + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); idx = show(idx - 1); }
+    if (e.key === 'Home') idx = show(0);
+    if (e.key === 'End') idx = show(pages.length - 1);
+  });
+
+  pages.forEach((p) => { const im = p.querySelector('img'); if (im) { const pre = new Image(); pre.src = im.src; } });
+  const start = parseInt(location.hash.replace('#p=', ''), 10);
+  idx = show(isNaN(start) ? 0 : start - 1);
+</script>
+</body>
+</html>

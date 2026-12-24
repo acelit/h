@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grandpa&#x27;s Gold · 爷爷的金子</title>
+<style>
+  :root { --ink: #2f241c; --paper: #ffffff; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: #2b2018;
+    overflow: hidden;
+    font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage { position: fixed; inset: 0; display: grid; place-items: center; padding-bottom: 76px; }
+  .book {
+    position: relative;
+    width: min(100vw, calc((100vh - 76px) * 1792 / 1216));
+    aspect-ratio: 1792 / 1216;
+    container-type: inline-size;
+    background: var(--paper);
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+  }
+  .page { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .45s ease; }
+  .page.active { opacity: 1; visibility: visible; }
+
+  .art { position: absolute; left: 0; top: 0; width: 100%; height: 73.684211%; overflow: hidden; }
+  .art img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .page.solo .art { top: 13.157895%; }
+  .band {
+    position: absolute; left: 0; right: 0; top: 73.684211%; bottom: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0 4.0cqw;
+    color: var(--ink);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .en { font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", sans-serif; font-size: 1.900cqw; line-height: 1.32; }
+  .zh { font-family: "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 2.000cqw; line-height: 1.42; }
+  .en p, .zh p { margin: 0; }
+  .en p + p, .zh p + p { margin-top: 0.42em; }
+  .rule { width: 8cqw; height: 1px; background: rgba(47, 36, 28, .22); margin: 0.75em 0; }
+
+  .cover { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr auto 1fr;
+           align-items: center; }
+  .cover img { height: min(100%, 50cqw); width: auto; display: block; }
+  .cover .side { padding: 0 2cqw; text-align: center; color: var(--ink); }
+  .cover .side .zh { font-family: "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 3.1cqw; line-height: 1.4; }
+  .cover .side .note { margin-top: 1.4cqw; font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+                       font-size: 1.5cqw; letter-spacing: .1em; opacity: .55; }
+
+  .back {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0 11cqw;
+    color: var(--ink);
+    text-align: center;
+    font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  .back img { width: 13cqw; height: auto; display: block; }
+  .back .t1 { margin-top: 2.2cqw; font-size: 3.0cqw; font-style: italic; }
+  .back .t2 { margin-top: .7cqw; font-size: 1.8cqw; }
+  .back .t3 { margin-top: 1.5cqw; font-size: 1.2cqw; line-height: 1.45; }
+  .back a { color: inherit; }
+
+  .nav {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 14px;
+    color: #f3e6d0; font-size: 14px; user-select: none;
+  }
+  .nav button {
+    width: 38px; height: 38px; border: none; border-radius: 50%;
+    background: rgba(255, 250, 238, .16); color: #fff; font-size: 18px; cursor: pointer;
+    transition: background .2s;
+  }
+  .nav button:hover { background: rgba(255, 250, 238, .32); }
+  .nav .counter { min-width: 68px; text-align: center; letter-spacing: .08em; opacity: .85; }
+  .hint { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); color: #f3e6d0; font-size: 13px; opacity: .55; transition: opacity .6s; }
+  .hint.hide { opacity: 0; }
+
+  @media print {
+    @page { size: 1792px 1216px; margin: 0; }
+    html, body { overflow: visible; background: #fff; height: auto; }
+    #stage { position: static; display: block; padding: 0; }
+    .book { width: 1792px; height: auto; aspect-ratio: auto; box-shadow: none; overflow: visible; }
+    .page {
+      position: relative; inset: auto;
+      width: 1792px; height: 1216px;
+      opacity: 1; visibility: visible;
+      break-after: page; page-break-after: always;
+    }
+    .page:last-child { break-after: auto; page-break-after: auto; }
+    .nav, .hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="book" id="book">
+    <section class="page active">
+      <div class="cover">
+        <div class="side">
+          <div class="zh">爷爷的金子</div>
+          <div class="note">中英对照版</div>
+        </div>
+        <img src="images/00_cover.jpg" alt="《爷爷的金子》封面。 Front cover of Grandpa&#x27;s Gold.">
+        <div class="side"></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/01.jpg" alt="大象、长颈鹿、山羊、猎豹和猴子在聊自己的爷爷。 Elephant, Giraffe, Mountain Goat, Cheetah and Monkey are discussing their grandpas."></div>
+      <div class="band">
+        <div class="zh"><p>孩子们在聊自己的爷爷。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/02.jpg" alt="长颈鹿爷爷用砖头搭了一座碰到云的高塔。 Grandpa Giraffe builds a tower of bricks that touches the clouds."></div>
+      <div class="band">
+        <div class="zh"><p>“我爷爷能盖一座通到天上的塔，”长颈鹿说。</p><p>有一回，他给国王盖了一座摩天大楼。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/03.jpg" alt="猎豹爷爷拿着鱼竿，站在浴缸里的一头鲸鱼旁边。 Grandpa Cheetah holds a fishing rod. He stands next to a whale in a bath."></div>
+      <div class="band">
+        <div class="zh"><p>“我爷爷能钓到海里的任何东西，”猎豹说。</p><p>有一回，他钓到一头鲸鱼，还把它养在浴缸里。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/04.jpg" alt="山羊爷爷自豪地站在山顶。 Grandpa Mountain Goat proudly stands at the peak of a mountain."></div>
+      <div class="band">
+        <div class="zh"><p>“我爷爷能爬到天上的云里，”山羊说。</p><p>他只用了四个小时，就爬上了世界上最高的山。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/05.jpg" alt="大象爷爷戴着厨师帽，端着果冻、拿着打蛋器、茶巾和一座蛋糕塔。周围飘着彩色气球。 Grandpa Elephant wears a chef&#x27;s cap. He holds a plate of jelly, a whisk, a tea towel and a tower of cakes. Colourful balloons float all around him."></div>
+      <div class="band">
+        <div class="zh"><p>“我爷爷能做一大桌好菜，”大象说。</p><p>有一回，总统的生日宴会是他一个人做的。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/06.jpg" alt="猴子指着自己的牙，跟朋友们讲他爷爷的事。 Monkey points to his teeth and tells his friends about his Grandpa."></div>
+      <div class="band">
+        <div class="en"><p>Well my Grandpa doesn’t build or fish or climb or cook, said Monkey. But he owns gold!</p><p>He hides it in his mouth. And at night he soaks it in a glass of water.</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>“嗯，我爷爷不盖房子、不钓鱼、不爬山、也不做饭，”猴子说，“可他有金子！”</p><p>他把金子藏在嘴里。到了晚上，还把金子泡在一杯水里。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/07.jpg" alt="动物们吵了起来。 The animals fight."></div>
+      <div class="band">
+        <div class="en"><p>No, he doesn’t! Yes, he does! No, he doesn’t!</p><p>Well, come and see if you don’t believe me, said Monkey.</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>“他才没有呢！”“他有！”“他没有！”</p><p>“哼，你们不信就来看看，”猴子说。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/08.jpg" alt="孩子们跟着猴子去找他的爷爷。 The children follow Monkey to go and find his Grandpa."></div>
+      <div class="band">
+        <div class="zh"><p>于是，孩子们跟着猴子去看他的爷爷。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/09.jpg" alt="猴子的爷爷坐在扶手椅上，有几颗牙是金的。 Monkey&#x27;s Grandpa sits in an armchair. Some of his teeth are gold."></div>
+      <div class="band">
+        <div class="zh"><p>“看见了吧？”猴子说，“而且他还能把它们取出来。”</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/10.jpg" alt="孩子们围在猴子爷爷身边。 The childen crowd around Grandpa Monkey."></div>
+      <div class="band">
+        <div class="zh"><p>“他不能！”动物们大叫。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/11.jpg" alt="猴子爷爷吐着舌头，把假牙举在空中。 Grandpa, tongue hanging out his mouth, holds his false teeth up in the air."></div>
+      <div class="band">
+        <div class="zh"><p>“哇——！”猴子爷爷说，“而且还有多的……”</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/12.jpg" alt="孩子们都笑了……嘴里都有金牙。 The children all smile... with gold teeth in their mouths."></div>
+      <div class="band">
+        <div class="zh"><p>……给每个人！</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="back">
+        <img src="images/logo.jpg" alt="Book Dash">
+        <div class="t1">Grandpa&#x27;s Gold · 爷爷的金子</div>
+        <div class="t2">Created by Kerry Saadien-Raad, Elsabé Milandri, Mathilde de Blois · 作者：Kerry Saadien-Raad、Elsabé Milandri、Mathilde de Blois</div>
+        <div class="t3">This work is licensed under a Creative Commons Attribution 4.0 International License. This means you are free to share (copy and redistribute the material in any medium or format) and adapt (remix, transform, and build upon the material) for any purpose, even commercially, as long as you give appropriate credit, with a link to your source, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.</div>
+        <div class="t3">本作品采用知识共享 署名 4.0 国际许可协议（CC BY 4.0）授权。你可以自由地分享（以任何媒介或格式复制、再分发本材料）和改编（对本材料进行混编、转换或再创作），用于任何用途，包括商业用途；只需注明出处、附上来源链接，并说明是否做过改动。你可以以任何合理的方式这样做，但不得暗示许可方为你或你的使用背书。</div>
+        <div class="t3">Changes made in this edition: the artwork was cut from the publisher&#x27;s high-resolution interior spreads, resampled to 896 px high and otherwise untouched; 2 pages fell back to the web illustration and were upscaled, so on the 10 pages where the publisher printed the English across the artwork that typesetting is the publisher&#x27;s own; those pages carry the Chinese translation alone in the band under the picture. The other 2 pages have the English text above the Chinese translation there, and the whole book was translated into Chinese.</div>
+        <div class="t3">本版改动：插图取自出版方高清内页对开图，重采样到 896 像素高，未作其他改动；其中 2 页未能匹配高清图，改用网页插图放大；其中 10 页出版方把英文印在了插图上，那部分排版为出版方原有，这些页的插图下方文字带只放中文译文。另外 2 页在文字带中英文原文在上、中文译文在下；全书译为中文。</div>
+        <div class="t3">Source / 来源：<a href="https://bookdash.github.io/bookdash-books/grandpas-gold/en/">https://bookdash.github.io/bookdash-books/grandpas-gold/en/</a></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="hint" id="hint">Click the picture or press &#8592; &#8594; to turn the page</div>
+<div class="nav">
+  <button id="prev" aria-label="Previous page">&#8249;</button>
+  <span class="counter" id="counter">1 / 14</span>
+  <button id="next" aria-label="Next page">&#8250;</button>
+</div>
+
+<script>
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const counter = document.getElementById('counter');
+  const hint = document.getElementById('hint');
+
+  function show(n) {
+    const i = Math.max(0, Math.min(pages.length - 1, n));
+    pages.forEach((p, k) => p.classList.toggle('active', k === i));
+    counter.textContent = (i + 1) + ' / ' + pages.length;
+    hint.classList.add('hide');
+    return i;
+  }
+  let idx = 0;
+  document.getElementById('prev').addEventListener('click', () => { idx = show(idx - 1); });
+  document.getElementById('next').addEventListener('click', () => { idx = show(idx + 1); });
+  document.getElementById('book').addEventListener('click', (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    idx = show(e.clientX - r.left < r.width / 2 ? idx - 1 : idx + 1);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); idx = show(idx + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); idx = show(idx - 1); }
+    if (e.key === 'Home') idx = show(0);
+    if (e.key === 'End') idx = show(pages.length - 1);
+  });
+
+  pages.forEach((p) => { const im = p.querySelector('img'); if (im) { const pre = new Image(); pre.src = im.src; } });
+  const start = parseInt(location.hash.replace('#p=', ''), 10);
+  idx = show(isNaN(start) ? 0 : start - 1);
+</script>
+</body>
+</html>

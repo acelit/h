@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sima and Siza · 西马和西扎</title>
+<style>
+  :root { --ink: #2f241c; --paper: #fefefe; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: #2b2018;
+    overflow: hidden;
+    font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage { position: fixed; inset: 0; display: grid; place-items: center; padding-bottom: 76px; }
+  .book {
+    position: relative;
+    width: min(100vw, calc((100vh - 76px) * 1792 / 896));
+    aspect-ratio: 1792 / 896;
+    container-type: inline-size;
+    background: var(--paper);
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+  }
+  .page { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .45s ease;
+          display: grid; grid-template-columns: 1fr 1fr; }
+  .page.active { opacity: 1; visibility: visible; }
+  .page.wide { grid-template-columns: 1fr; }
+  .art { position: relative; overflow: hidden; }
+  .art img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .text {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 56px 4.2cqw;
+    color: var(--ink);
+  }
+  .en { font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", sans-serif; font-size: 1.950cqw; line-height: 1.32; }
+  .zh { font-family: "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 2.050cqw; line-height: 1.42; }
+  .en p, .zh p { margin: 0; }
+  .en p + p, .zh p + p { margin-top: 0.42em; }
+  .verse { white-space: nowrap; }
+  .verse p + p { margin-top: 0; }
+  .verse p.gap { height: 0.55em; }
+  .rule { width: 6cqw; height: 1px; background: rgba(47, 36, 28, .28);
+          margin: 0.75em 0; }
+
+  .cover { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr auto 1fr;
+           align-items: center; }
+  .cover img { height: 100%; width: auto; display: block; }
+  .cover .side { padding: 0 3cqw; text-align: center; color: var(--ink); }
+  .cover .side .zh { font-family: "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 3.4cqw; line-height: 1.4; }
+  .cover .side .note { margin-top: 1.4cqw; font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+                       font-size: 1.5cqw; letter-spacing: .1em; opacity: .55; }
+
+  .back {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0 11cqw;
+    color: var(--ink);
+    text-align: center;
+    font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  .back img { width: 13cqw; height: auto; display: block; }
+  .back .t1 { margin-top: 2.2cqw; font-size: 3.0cqw; font-style: italic; }
+  .back .t2 { margin-top: .7cqw; font-size: 1.8cqw; }
+  .back .t3 { margin-top: 1.5cqw; font-size: 1.2cqw; line-height: 1.45; }
+  .back a { color: inherit; }
+
+  .nav {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 14px;
+    color: #f3e6d0; font-size: 14px; user-select: none;
+  }
+  .nav button {
+    width: 38px; height: 38px; border: none; border-radius: 50%;
+    background: rgba(255, 250, 238, .16); color: #fff; font-size: 18px; cursor: pointer;
+    transition: background .2s;
+  }
+  .nav button:hover { background: rgba(255, 250, 238, .32); }
+  .nav .counter { min-width: 68px; text-align: center; letter-spacing: .08em; opacity: .85; }
+  .hint { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); color: #f3e6d0; font-size: 13px; opacity: .55; transition: opacity .6s; }
+  .hint.hide { opacity: 0; }
+
+  @media print {
+    @page { size: 1792px 896px; margin: 0; }
+    html, body { overflow: visible; background: #fff; height: auto; }
+    #stage { position: static; display: block; padding: 0; }
+    .book { width: 1792px; height: auto; aspect-ratio: auto; box-shadow: none; overflow: visible; }
+    .page {
+      position: relative; inset: auto;
+      width: 1792px; height: 896px;
+      opacity: 1; visibility: visible;
+      break-after: page; page-break-after: always;
+    }
+    .page:last-child { break-after: auto; page-break-after: auto; }
+    .nav, .hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="book" id="book">
+    <section class="page active">
+      <div class="cover">
+        <div class="side">
+          <div class="zh">西马和西扎</div>
+          <div class="note">中英对照版</div>
+        </div>
+        <img src="images/00_cover.jpg" alt="《西马和西扎》封面。 Front cover of Sima and Siza.">
+        <div class="side"></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>Simamkele loves dolls. Mama buys him lots. They keep his loneliness away. Sima’s favourite doll is Siza. Sima wants to be a nurse when he grows up.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>西马姆凯莱喜欢洋娃娃。妈妈给他买了好多。有了它们，他就不那么孤单了。西马最喜欢的娃娃是西扎。西马长大了想当一名护士。</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/01.jpg" alt="一个男孩和他的娃娃在喝下午茶。别的玩具在一旁看着。 A boy has a tea party with his doll. The rest of the toys watch."></div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>He loves to put on Mama’s skirt, and twirl. Like magic, he suddenly becomes Sima the nurse. He plays hospital-hospital and makes sickly Siza and all his dolls better.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>他喜欢把妈妈的裙子围在身上，转圈圈。像变魔术一样，他一下子变成了护士西马。他玩“医院游戏”，把生病的西扎和所有的娃娃都治好。</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/02.jpg" alt="西马把妈妈的白裙子围在脖子上。西扎在一旁看着。 Sima puts Mama&#x27;s white skirt around his neck. Siza watches."></div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>Wherever Sima is, Siza is there too.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>西马在哪儿，西扎也在哪儿。</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/03.jpg" alt="西马带西扎去上学。别的孩子指指点点，窃窃私语。 Sima takes Siza to school. The other children point and whisper."></div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>But Sima’s friends do not like Siza. One day, they took him away and stuck his head in the toilet.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>可是西马的朋友们不喜欢西扎。有一天，他们把西扎抢走，还把他的头按进了马桶。</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/04.jpg" alt="一个男孩把西扎塞进马桶。西马吓坏了，在一旁看着。 A boy sticks Siza in the toilet. Sima watches with horror."></div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>When Papa came home, Sima was nursing Siza.</p>
+          <p>‘What are you doing?’ asked Papa.</p>
+          <p>‘I’m being a nurse,’ said Sima. ‘Will you play with me?’</p>
+          <p>‘Yes. But we will go to the park and play soccer,’ said Papa.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>爸爸回家的时候，西马正在照顾西扎。</p>
+          <p>“你在干什么？”爸爸问。</p>
+          <p>“我在当护士，”西马说，“你陪我玩好吗？”</p>
+          <p>“好啊。不过我们去公园踢足球，”爸爸说。</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/05.jpg" alt="西马和西扎在台阶上玩。爸爸站在他们面前，一手叉腰。 Sima plays with Siza on the step. Papa stands over them with his hand on his hip."></div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>His friends saw Sima and Papa playing soccer. They joined in. Sima and Papa often play soccer now. But they still haven’t played with dolls.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>朋友们看见西马和爸爸在踢足球，也加入了进来。现在西马和爸爸常常一起踢足球。可是他们还是没一起玩过娃娃。</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/06.jpg" alt="爸爸、西马和他的朋友们一起踢足球。 Papa, Sima and his friends play soccer."></div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>One day, Sima was playing hospital-hospital with his dolls. He heard Mama shout. ‘Sima! Run! Papa is waiting to play with you at the park.’</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>有一天，西马正在和娃娃们玩医院游戏。他听见妈妈大喊：“西马！快跑！爸爸在公园等着和你玩呢。”</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/07.jpg" alt="西马穿着护士服，朝房子跑去。 Sima wears his nurse outfit. He runs to the house."></div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>‘Why on earth are you wearing a dress?’ said Papa in an angry voice. Just then a ball flew out of nowhere and …</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>“你到底为什么穿着裙子？”爸爸生气地说。就在这时，一个球不知从哪儿飞了过来，然后……</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/08.jpg" alt="爸爸对着西马大喊。一颗网球在空中飞过。 Papa shouts at Sima. A tennis ball flies through the air."></div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>… knocked Papa down. Everyone panicked. Except Sima. He knelt and tied his blanket around Papa’s bleeding head.</p>
+          <p>‘Call an ambulance!’ he shouted.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>……把爸爸撞倒了。所有人都慌了，只有西马没有。他跪下来，用自己的小毯子包住爸爸流血的脑袋。</p>
+          <p>“叫救护车！”他大喊。</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/09.jpg" alt="爸爸坐在地上，受了伤。西马的毯子缠在他的头上。 Papa sits on the ground. He is injured. Sima&#x27;s blanket is tied around his head."></div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>‘He needs stitches in his head. You did just the right thing,’ said the nurse. Sima was proud.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>“他的头需要缝针。你做得完全正确，”护士说。西马很自豪。</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/10.jpg" alt="一位男护士把爸爸抬上救护车。他和西马说话。 A male nurse loads Papa into the ambulance. He talks to Sima."></div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>‘You’re a hero. You’ll make a great doctor one day.’ ‘But I want to be a nurse, just like you,’ said Sima.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>“你是个小英雄。将来你一定会是个好医生。”“可我想当护士，就像你一样，”西马说。</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/11.jpg" alt="西马和那位男护士击掌。 Sima and the male nurse high-five each other."></div>
+    </section>
+    <section class="page">
+      <div class="text">
+        <div class="en">
+          <p>‘Thank you, Nurse Sima,’ said Papa.</p>
+          <p>Now Sima and Papa play hospital-hospital and soccer – and his friends do too.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="zh">
+          <p>“谢谢你，西马护士，”爸爸说。</p>
+          <p>现在，西马和爸爸既玩医院游戏，也踢足球——他的朋友们也一样。</p>
+        </div>
+      </div>
+      <div class="art"><img src="images/12.jpg" alt="爸爸加入了西马和西扎的下午茶。 Papa joins Sima and Siza&#x27;s tea party."></div>
+    </section>
+    <section class="page wide">
+      <div class="back">
+        <img src="images/logo.jpg" alt="Book Dash">
+        <div class="t1">Sima and Siza · 西马和西扎</div>
+        <div class="t2">Created by Lwando Xaso, CClaire Ingram · 作者：Lwando Xaso、Claire Ingram</div>
+        <div class="t3">This work is licensed under a Creative Commons Attribution 4.0 International License. This means you are free to share (copy and redistribute the material in any medium or format) and adapt (remix, transform, and build upon the material) for any purpose, even commercially, as long as you give appropriate credit, with a link to your source, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.</div>
+        <div class="t3">本作品采用知识共享 署名 4.0 国际许可协议（CC BY 4.0）授权。你可以自由地分享（以任何媒介或格式复制、再分发本材料）和改编（对本材料进行混编、转换或再创作），用于任何用途，包括商业用途；只需注明出处、附上来源链接，并说明是否做过改动。你可以以任何合理的方式这样做，但不得暗示许可方为你或你的使用背书。</div>
+        <div class="t3">Changes made in this edition: the artwork was cut from the publisher&#x27;s high-resolution interior spreads, resampled to 896 px high and otherwise untouched, each spread was re-laid out with the English text above the Chinese translation on the left page, and the whole book was translated into Chinese.</div>
+        <div class="t3">本版改动：插图取自出版方高清内页对开图，重采样到 896 像素高，未作其他改动；每个对开重新排版，左页英文原文在上、中文译文在下；全书译为中文。</div>
+        <div class="t3">Source / 来源：<a href="https://bookdash.github.io/bookdash-books/sima-and-siza/en/">https://bookdash.github.io/bookdash-books/sima-and-siza/en/</a></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="hint" id="hint">Click the picture or press &#8592; &#8594; to turn the page</div>
+<div class="nav">
+  <button id="prev" aria-label="Previous page">&#8249;</button>
+  <span class="counter" id="counter">1 / 14</span>
+  <button id="next" aria-label="Next page">&#8250;</button>
+</div>
+
+<script>
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const counter = document.getElementById('counter');
+  const hint = document.getElementById('hint');
+
+  function show(n) {
+    const i = Math.max(0, Math.min(pages.length - 1, n));
+    pages.forEach((p, k) => p.classList.toggle('active', k === i));
+    counter.textContent = (i + 1) + ' / ' + pages.length;
+    hint.classList.add('hide');
+    return i;
+  }
+  let idx = 0;
+  document.getElementById('prev').addEventListener('click', () => { idx = show(idx - 1); });
+  document.getElementById('next').addEventListener('click', () => { idx = show(idx + 1); });
+  document.getElementById('book').addEventListener('click', (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    idx = show(e.clientX - r.left < r.width / 2 ? idx - 1 : idx + 1);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); idx = show(idx + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); idx = show(idx - 1); }
+    if (e.key === 'Home') idx = show(0);
+    if (e.key === 'End') idx = show(pages.length - 1);
+  });
+
+  pages.forEach((p) => { const im = p.querySelector('img'); if (im) { const pre = new Image(); pre.src = im.src; } });
+  const start = parseInt(location.hash.replace('#p=', ''), 10);
+  idx = show(isNaN(start) ? 0 : start - 1);
+</script>
+</body>
+</html>

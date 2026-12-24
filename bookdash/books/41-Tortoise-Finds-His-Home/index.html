@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tortoise Finds His Home · 乌龟找到了家</title>
+<style>
+  :root { --ink: #2f241c; --paper: #e8dbd2; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: #2b2018;
+    overflow: hidden;
+    font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage { position: fixed; inset: 0; display: grid; place-items: center; padding-bottom: 76px; }
+  .book {
+    position: relative;
+    width: min(100vw, calc((100vh - 76px) * 1792 / 1472));
+    aspect-ratio: 1792 / 1472;
+    container-type: inline-size;
+    background: var(--paper);
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+  }
+  .page { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .45s ease; }
+  .page.active { opacity: 1; visibility: visible; }
+
+  .art { position: absolute; left: 0; top: 0; width: 100%; height: 60.869565%; overflow: hidden; }
+  .art img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .page.solo .art { top: 19.565217%; }
+  .band {
+    position: absolute; left: 0; right: 0; top: 60.869565%; bottom: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0 4.0cqw;
+    color: var(--ink);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .en { font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", sans-serif; font-size: 1.748cqw; line-height: 1.32; }
+  .zh { font-family: "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 1.840cqw; line-height: 1.42; }
+  .en p, .zh p { margin: 0; }
+  .en p + p, .zh p + p { margin-top: 0.42em; }
+  .rule { width: 8cqw; height: 1px; background: rgba(47, 36, 28, .22); margin: 0.75em 0; }
+
+  .cover { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr auto 1fr;
+           align-items: center; }
+  .cover img { height: min(100%, 50cqw); width: auto; display: block; }
+  .cover .side { padding: 0 2cqw; text-align: center; color: var(--ink); }
+  .cover .side .zh { font-family: "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 3.1cqw; line-height: 1.4; }
+  .cover .side .note { margin-top: 1.4cqw; font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+                       font-size: 1.5cqw; letter-spacing: .1em; opacity: .55; }
+
+  .back {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0 11cqw;
+    color: var(--ink);
+    text-align: center;
+    font-family: "Chalkboard SE", "Avenir Next", "Gill Sans", "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  .back img { width: 13cqw; height: auto; display: block; }
+  .back .t1 { margin-top: 2.2cqw; font-size: 3.0cqw; font-style: italic; }
+  .back .t2 { margin-top: .7cqw; font-size: 1.8cqw; }
+  .back .t3 { margin-top: 1.5cqw; font-size: 1.2cqw; line-height: 1.45; }
+  .back a { color: inherit; }
+
+  .nav {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 14px;
+    color: #f3e6d0; font-size: 14px; user-select: none;
+  }
+  .nav button {
+    width: 38px; height: 38px; border: none; border-radius: 50%;
+    background: rgba(255, 250, 238, .16); color: #fff; font-size: 18px; cursor: pointer;
+    transition: background .2s;
+  }
+  .nav button:hover { background: rgba(255, 250, 238, .32); }
+  .nav .counter { min-width: 68px; text-align: center; letter-spacing: .08em; opacity: .85; }
+  .hint { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); color: #f3e6d0; font-size: 13px; opacity: .55; transition: opacity .6s; }
+  .hint.hide { opacity: 0; }
+
+  @media print {
+    @page { size: 1792px 1472px; margin: 0; }
+    html, body { overflow: visible; background: #fff; height: auto; }
+    #stage { position: static; display: block; padding: 0; }
+    .book { width: 1792px; height: auto; aspect-ratio: auto; box-shadow: none; overflow: visible; }
+    .page {
+      position: relative; inset: auto;
+      width: 1792px; height: 1472px;
+      opacity: 1; visibility: visible;
+      break-after: page; page-break-after: always;
+    }
+    .page:last-child { break-after: auto; page-break-after: auto; }
+    .nav, .hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="book" id="book">
+    <section class="page active">
+      <div class="cover">
+        <div class="side">
+          <div class="zh">乌龟找到了家</div>
+          <div class="note">中英对照版</div>
+        </div>
+        <img src="images/00_cover.jpg" alt="《乌龟找到了家》封面。 Front cover of Tortoise Finds His Home.">
+        <div class="side"></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/01.jpg" alt="乌龟在草原上走过蜗牛身边。 Tortoise passes Snail in the veld."></div>
+      <div class="band">
+        <div class="zh"><p>有一天，乌龟走在草原上。</p><p>他找呀找。他望向远方，眯起眼睛看着草丛。</p><p>“你在找什么吗？”蜗牛问。</p><p>“是的，我在找我的房子。你看见过吗？”</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/02.jpg" alt="蜗牛坐在乌龟的背上赶路。 Snail travels on Tortoise&#x27;s back."></div>
+      <div class="band">
+        <div class="zh"><p>“没有，不过我帮你一起找！”</p><p>她爬到乌龟的壳上。乌龟驮着蜗牛继续走。</p><p>他们找呀找，可是一点房子的影子都没有。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/03.jpg" alt="麻雀站在树枝上。乌龟和蜗牛从他身边走过。 Sparrow perches on a branch. Tortoise and Snail pass him."></div>
+      <div class="band">
+        <div class="zh"><p>“你们在找什么吗？”麻雀问。</p><p>“是的，我们在找乌龟的房子。你看见过吗？”</p><p>“没有，不过我帮你们一起找！”</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/04.jpg" alt="蜗牛坐在乌龟背上。麻雀飞在他们前面。远处的蒲公英上停着一只瓢虫。 Snail sits on Tortoise&#x27;s back. Sparrow flies ahead of them. There is a ladybird on a dandelion in the distance."></div>
+      <div class="band">
+        <div class="zh"><p>麻雀扇扇翅膀，嗖地飞走了。</p><p>“你飞得太快了！”乌龟喊道。</p><p>“好吧，那我也跳上来。”</p><p>乌龟驮着蜗牛和麻雀继续走。他们找呀找，可是一点房子的影子都没有。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/05.jpg" alt="瓢虫停在蒲公英的茎上。乌龟、蜗牛和麻雀从他身边走过。 Ladybird sits on a dandelion stem. Tortoise, Snail and Sparrow pass him."></div>
+      <div class="band">
+        <div class="zh"><p>“你们在找什么吗？”瓢虫问。</p><p>“是的，我们在找乌龟的房子。你看见过吗？”</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/06.jpg" alt="蜗牛、麻雀和瓢虫坐在乌龟的背上赶路。 Snail, Sparrow and Ladybird travel on Snail&#x27;s back."></div>
+      <div class="band">
+        <div class="en"><p>“No, I haven’t, but I’ll help you look!”</p><p>Ladybird hopped onto Tortoise’s shell. Tortoise walked on with Snail and Sparrow and Ladybird sitting on his back.</p><p>They looked and looked, but there was no sign of a house.</p><p>A breeze started to blow.</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>“没有，不过我帮你们一起找！”</p><p>瓢虫跳到乌龟的壳上。乌龟驮着蜗牛、麻雀和瓢虫继续走。</p><p>他们找呀找，可是一点房子的影子都没有。</p><p>这时，起风了。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/07.jpg" alt="动物们找到了老鼠。他正在编一条雏菊花环。 The animals find Mouse. He is making a daisy chain."></div>
+      <div class="band">
+        <div class="zh"><p>“你们在找什么吗？”老鼠问。</p><p>“是的，老鼠，我在找我的房子。你看见过吗？”</p><p>“没有，不过我帮你们一起找！”</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/08.jpg" alt="老鼠和其他动物一起爬到乌龟背上。风吹起了树叶和雏菊花环。 Mouse climbs on Tortoise&#x27;s back with the others. The wind blows the leaves and the daisy chain."></div>
+      <div class="band">
+        <div class="en"><p>Mouse jumped onto Tortoise’s back.</p><p>Tortoise walked on with Snail and Sparrow and Ladybird and Mouse on his back.</p><p>They looked and looked, but there was no sign of a house.</p><p>The wind swept the leaves off the ground and swirled them around Tortoise.</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>老鼠跳到乌龟的背上。</p><p>乌龟驮着蜗牛、麻雀、瓢虫和老鼠继续走。</p><p>他们找呀找，可是一点房子的影子都没有。</p><p>风把树叶从地上卷起来，围着乌龟打转。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/09.jpg" alt="乌龟驮着老鼠、蜗牛、麻雀和瓢虫往前走。 Tortoise walks with Mouse, Snail, Sparrow and Ladybird on his back."></div>
+      <div class="band">
+        <div class="en"><p>The wind got stronger and stronger. The sky turned dark.</p><p>“Oh, where is my house?” Tortoise sighed.</p><p>Thunder roared in the hills. Lightning flashed in the distance. Drip, drip came the rain.</p><p>“Oh, where is Tortoise’s house?” asked Snail and Sparrow and Ladybird and Mouse.</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>风越刮越大。天变黑了。</p><p>“唉，我的房子在哪儿呢？”乌龟叹气说。</p><p>山间雷声隆隆。远处闪电一亮一亮。滴答，滴答，下雨了。</p><p>“唉，乌龟的房子在哪儿呢？”蜗牛、麻雀、瓢虫和老鼠问。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/10.jpg" alt="风越刮越大。雨就要来了。动物们全都从乌龟背上飞了出去。 The wind gets stronger. The rain threatens. The animals all fly off Tortoise&#x27;s back."></div>
+      <div class="band">
+        <div class="zh"><p>风打着旋、抽打着，把蜗牛、麻雀、瓢虫和老鼠全都从乌龟背上吹了下去。</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/11.jpg" alt="下冰雹了。乌龟缩进壳里。别的动物站在旁边。 The hail comes down. Tortoise curls up in his shell. The other animals stand nearby."></div>
+      <div class="band">
+        <div class="zh"><p>“呀！”乌龟吓得尖叫一声，缩回了壳里。</p><p>壳里又暖和又舒服。</p><p>“啊，我的房子在这儿！”</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="art"><img src="images/12.jpg" alt="老鼠、瓢虫、蜗牛和麻雀都躲到乌龟的壳下面。 Mouse, Ladybird, Snail and Sparrow take shelter underneath Tortoise&#x27;s shell."></div>
+      <div class="band">
+        <div class="en"><p>“Oh, here is Tortoise’s house!”</p></div>
+        <div class="rule"></div>
+        <div class="zh"><p>“啊，乌龟的房子在这儿！”</p></div>
+      </div>
+    </section>
+    <section class="page">
+      <div class="back">
+        <img src="images/logo.jpg" alt="Book Dash">
+        <div class="t1">Tortoise Finds His Home · 乌龟找到了家</div>
+        <div class="t2">Created by Maya Fowler, Katrin Coetzer, Damian Gibbs · 作者：Maya Fowler、Katrin Coetzer、Damian Gibbs</div>
+        <div class="t3">This work is licensed under a Creative Commons Attribution 4.0 International License. This means you are free to share (copy and redistribute the material in any medium or format) and adapt (remix, transform, and build upon the material) for any purpose, even commercially, as long as you give appropriate credit, with a link to your source, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.</div>
+        <div class="t3">本作品采用知识共享 署名 4.0 国际许可协议（CC BY 4.0）授权。你可以自由地分享（以任何媒介或格式复制、再分发本材料）和改编（对本材料进行混编、转换或再创作），用于任何用途，包括商业用途；只需注明出处、附上来源链接，并说明是否做过改动。你可以以任何合理的方式这样做，但不得暗示许可方为你或你的使用背书。</div>
+        <div class="t3">Changes made in this edition: the artwork was cut from the publisher&#x27;s high-resolution interior spreads, resampled to 896 px high and otherwise untouched; 1 page fell back to the web illustration and was upscaled, so on the 8 pages where the publisher printed the English across the artwork that typesetting is the publisher&#x27;s own; those pages carry the Chinese translation alone in the band under the picture. The other 4 pages have the English text above the Chinese translation there, and the whole book was translated into Chinese.</div>
+        <div class="t3">本版改动：插图取自出版方高清内页对开图，重采样到 896 像素高，未作其他改动；其中 1 页未能匹配高清图，改用网页插图放大；其中 8 页出版方把英文印在了插图上，那部分排版为出版方原有，这些页的插图下方文字带只放中文译文。另外 4 页在文字带中英文原文在上、中文译文在下；全书译为中文。</div>
+        <div class="t3">Source / 来源：<a href="https://bookdash.github.io/bookdash-books/tortoise-finds-his-home/en/">https://bookdash.github.io/bookdash-books/tortoise-finds-his-home/en/</a></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="hint" id="hint">Click the picture or press &#8592; &#8594; to turn the page</div>
+<div class="nav">
+  <button id="prev" aria-label="Previous page">&#8249;</button>
+  <span class="counter" id="counter">1 / 14</span>
+  <button id="next" aria-label="Next page">&#8250;</button>
+</div>
+
+<script>
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const counter = document.getElementById('counter');
+  const hint = document.getElementById('hint');
+
+  function show(n) {
+    const i = Math.max(0, Math.min(pages.length - 1, n));
+    pages.forEach((p, k) => p.classList.toggle('active', k === i));
+    counter.textContent = (i + 1) + ' / ' + pages.length;
+    hint.classList.add('hide');
+    return i;
+  }
+  let idx = 0;
+  document.getElementById('prev').addEventListener('click', () => { idx = show(idx - 1); });
+  document.getElementById('next').addEventListener('click', () => { idx = show(idx + 1); });
+  document.getElementById('book').addEventListener('click', (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    idx = show(e.clientX - r.left < r.width / 2 ? idx - 1 : idx + 1);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); idx = show(idx + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); idx = show(idx - 1); }
+    if (e.key === 'Home') idx = show(0);
+    if (e.key === 'End') idx = show(pages.length - 1);
+  });
+
+  pages.forEach((p) => { const im = p.querySelector('img'); if (im) { const pre = new Image(); pre.src = im.src; } });
+  const start = parseInt(location.hash.replace('#p=', ''), 10);
+  idx = show(isNaN(start) ? 0 : start - 1);
+</script>
+</body>
+</html>
