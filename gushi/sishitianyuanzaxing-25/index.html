@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四时田园杂兴（其二十五）</title>
+<style>
+  :root { --ink: #2b2723; --ink-soft: #5a534a; --paper: #f4f0e8; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: #2b2018;
+    overflow: hidden;
+    font-family: "Kaiti SC", "STKaiti", "Songti SC", "PingFang SC", serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage { position: fixed; inset: 0; display: grid; place-items: center; padding-bottom: 76px; }
+  .book {
+    position: relative;
+    width: min(100vw, calc((100vh - 76px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+    container-type: inline-size;
+    background: var(--paper);
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+  }
+  .page { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .45s ease; }
+  .page.active { opacity: 1; visibility: visible; }
+  .page img {
+    position: absolute; left: 0; top: 0;
+    width: 100%; height: 88.2812%;
+    object-fit: cover; object-position: 50% 50%;
+    display: block;
+  }
+  .page.full img { height: 100%; }
+
+  .band {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    height: 11.7188%;
+    padding: 0 6cqw;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: var(--paper);
+    border-top: 1px solid rgba(43, 39, 35, .10);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .band .zh {
+    font-size: 2.2cqw;
+    line-height: 1.3;
+    letter-spacing: .06em;
+    color: var(--ink);
+  }
+  .band .en {
+    margin-top: .35cqw;
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+    font-style: italic;
+    font-size: 1.4cqw;
+    line-height: 1.35;
+    color: var(--ink-soft);
+  }
+  .pageno {
+    position: absolute;
+    right: 2.4cqw;
+    bottom: 1.1cqw;
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+    font-size: 1.4cqw;
+    color: rgba(43, 39, 35, .38);
+    letter-spacing: .06em;
+  }
+
+  /* cover: the poem sits in the empty paper on the left of the artwork */
+  .poem { position: absolute; left: 4.2cqw; top: 10.5cqw; }
+  .poem-zh {
+    writing-mode: vertical-rl;
+    height: 21cqw;
+    color: var(--ink);
+  }
+  .poem-zh .t { font-size: 4.6cqw; line-height: 1.22; letter-spacing: .14em; }
+  .poem-zh .a { font-size: 1.9cqw; line-height: 1.6; letter-spacing: .1em; color: var(--ink-soft); }
+  .poem-zh .l { font-size: 3.1cqw; line-height: 1.55; letter-spacing: .08em; }
+  .poem-rule {
+    width: 5cqw; height: 1px;
+    margin: 2cqw 0 1.6cqw;
+    background: rgba(43, 39, 35, .3);
+  }
+  .poem-en {
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+    font-style: italic;
+    font-size: 1.5cqw;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .nav {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #f3e6d0;
+    font-size: 14px;
+    user-select: none;
+  }
+  .nav button {
+    width: 38px; height: 38px;
+    border: none; border-radius: 50%;
+    background: rgba(255, 250, 238, .16);
+    color: #fff; font-size: 18px; cursor: pointer;
+    transition: background .2s;
+  }
+  .nav button:hover { background: rgba(255, 250, 238, .32); }
+  .nav .counter { min-width: 68px; text-align: center; letter-spacing: .08em; opacity: .85; }
+  .hint { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); color: #f3e6d0; font-size: 13px; opacity: .55; transition: opacity .6s; }
+  .hint.hide { opacity: 0; }
+
+  @media print {
+    @page { size: 1792px 1024px; margin: 0; }
+    html, body { overflow: visible; background: #fff; height: auto; }
+    #stage { position: static; display: block; padding: 0; }
+    .book { width: 1792px; height: auto; aspect-ratio: auto; box-shadow: none; overflow: visible; }
+    .page {
+      position: relative;
+      inset: auto;
+      width: 1792px; height: 1024px;
+      opacity: 1; visibility: visible;
+      break-after: page; page-break-after: always;
+    }
+    .page:last-child { break-after: auto; page-break-after: auto; }
+    .nav, .hint { display: none; }
+  }
+</style>
+<style>
+  .poem-zh { height: 32.04cqw; }
+  .poem-zh .t { font-size: 2.34cqw; white-space: nowrap; }
+  .poem-zh .a { font-size: 1.9cqw; white-space: nowrap; }
+  .poem-zh .l { font-size: 3.1cqw; white-space: nowrap; }
+  /* 封面左侧压一层宣纸渐隐，保证竖排诗文和英文压在淡墨上也清楚 */
+  .page.full:first-of-type::after {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(to right, rgba(244,240,232,.94) 0%,
+      rgba(244,240,232,.80) 22%, rgba(244,240,232,.38) 34%, rgba(244,240,232,0) 44%);
+  }
+  .poem { z-index: 2; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="book" id="book">
+    <section class="page full active">
+      <img src="images/00_cover.jpg" alt="初夏的村舍旁，梅树挂着金黄的梅子，杏树挂着圆胖的杏子，麦田开着雪白的麦花，篱笆边小女孩站在小路上，蜻蜓和蝴蝶飞过">
+      <div class="poem">
+        <div class="poem-zh"><div class="t">四时田园杂兴（其二十五）</div><div class="a">〔宋〕范成大</div><div class="l">梅子金黄杏子肥，</div><div class="l">麦花雪白菜花稀。</div><div class="l">日长篱落无人过，</div><div class="l">惟有蜻蜓蛱蝶飞。</div></div>
+        <div class="poem-rule"></div>
+        <div class="poem-en"><div>The plums are golden, the apricots are plump;</div><div>Wheat flowers are snow-white, rape flowers are few.</div><div>The day is long, and no one passes the fence;</div><div>Only dragonflies and butterflies fly.</div></div>
+      </div>
+    </section>
+    <section class="page">
+      <img src="images/01.jpg" alt="初夏的村舍前，小女孩推开木门走出来，屋旁是梅树和杏树">
+      <div class="band"><div class="zh">初夏到了，小女孩走出家门。</div><div class="en">Early summer has come, and a little girl steps out of her house.</div></div>
+      <div class="pageno">1</div>
+    </section>
+    <section class="page">
+      <img src="images/02.jpg" alt="小女孩站在梅树下抬头看，枝头挂满金黄的梅子">
+      <div class="band"><div class="zh">她抬头一看，梅子黄了。</div><div class="en">She looks up: the plums have turned golden.</div></div>
+      <div class="pageno">2</div>
+    </section>
+    <section class="page">
+      <img src="images/03.jpg" alt="小女孩踮起脚去够杏树枝，枝头的杏子又圆又胖">
+      <div class="band"><div class="zh">杏子也变得胖胖的。</div><div class="en">The apricots have grown round and plump too.</div></div>
+      <div class="pageno">3</div>
+    </section>
+    <section class="page">
+      <img src="images/04.jpg" alt="小女孩沿着田埂跑，田里的麦花雪白一片">
+      <div class="band"><div class="zh">她跑到田边，麦花白白的。</div><div class="en">She runs to the field, where the wheat flowers are white.</div></div>
+      <div class="pageno">4</div>
+    </section>
+    <section class="page">
+      <img src="images/05.jpg" alt="菜地里只剩几朵黄色的菜花，小女孩弯腰看着">
+      <div class="band"><div class="zh">菜花只剩下几朵了。</div><div class="en">Only a few rape flowers are left.</div></div>
+      <div class="pageno">5</div>
+    </section>
+    <section class="page">
+      <img src="images/06.jpg" alt="太阳升得高高的，小女孩站在田埂上伸懒腰，影子短短的">
+      <div class="band"><div class="zh">太阳升起来，白天变长了。</div><div class="en">The sun climbs high, and the day grows long.</div></div>
+      <div class="pageno">6</div>
+    </section>
+    <section class="page">
+      <img src="images/07.jpg" alt="远处的田里大人们弯着腰干活，小女孩站在村口望着">
+      <div class="band"><div class="zh">大人们都去田里干活了。</div><div class="en">The grown-ups have all gone to work in the fields.</div></div>
+      <div class="pageno">7</div>
+    </section>
+    <section class="page">
+      <img src="images/08.jpg" alt="村舍旁的小路空空的没有一个人，小女孩站在门口看着">
+      <div class="band"><div class="zh">小路上没有人走过。</div><div class="en">No one walks along the village path.</div></div>
+      <div class="pageno">8</div>
+    </section>
+    <section class="page">
+      <img src="images/09.jpg" alt="长长的竹篱笆边静悄悄的，小女孩慢慢走过去">
+      <div class="band"><div class="zh">篱笆边静悄悄的。</div><div class="en">It is quiet beside the fence.</div></div>
+      <div class="pageno">9</div>
+    </section>
+    <section class="page">
+      <img src="images/10.jpg" alt="小女孩坐在篱笆旁的石头上，托着腮望向远处">
+      <div class="band"><div class="zh">她坐在篱笆边等朋友。</div><div class="en">She sits by the fence, waiting for a friend.</div></div>
+      <div class="pageno">10</div>
+    </section>
+    <section class="page">
+      <img src="images/11.jpg" alt="一只蜻蜓从麦田那边飞来，小女孩抬起头看着">
+      <div class="band"><div class="zh">忽然，一只蜻蜓飞来了。</div><div class="en">Suddenly, a dragonfly comes flying over.</div></div>
+      <div class="pageno">11</div>
+    </section>
+    <section class="page">
+      <img src="images/12.jpg" alt="蜻蜓停在竹篱笆上，小女孩凑近去看">
+      <div class="band"><div class="zh">蜻蜓轻轻停在篱笆上。</div><div class="en">The dragonfly lands gently on the fence.</div></div>
+      <div class="pageno">12</div>
+    </section>
+    <section class="page">
+      <img src="images/13.jpg" alt="一只黄蝴蝶扇着翅膀飞来，小女孩伸出手掌">
+      <div class="band"><div class="zh">不一会儿，蝴蝶也飞来了。</div><div class="en">Soon a butterfly comes too.</div></div>
+      <div class="pageno">13</div>
+    </section>
+    <section class="page">
+      <img src="images/14.jpg" alt="蝴蝶在剩下的几朵菜花上飞来飞去，小女孩在旁边看">
+      <div class="band"><div class="zh">蝴蝶在菜花上跳舞。</div><div class="en">The butterfly dances over the rape flowers.</div></div>
+      <div class="pageno">14</div>
+    </section>
+    <section class="page">
+      <img src="images/15.jpg" alt="蜻蜓和蝴蝶在篱笆上空飞，小女孩追着它们跑">
+      <div class="band"><div class="zh">她追着蜻蜓和蝴蝶跑。</div><div class="en">She runs after the dragonfly and the butterfly.</div></div>
+      <div class="pageno">15</div>
+    </section>
+    <section class="page">
+      <img src="images/16.jpg" alt="安静的篱笆边，蜻蜓和蝴蝶还在飞，小女孩站在篱笆旁笑着看">
+      <div class="band"><div class="zh">篱笆边，只有蜻蜓和蝴蝶在飞。</div><div class="en">By the fence, only dragonflies and butterflies fly.</div></div>
+      <div class="pageno">16</div>
+    </section>
+    <section class="page full">
+      <img src="images/17_back.jpg" alt="傍晚的村舍和篱笆，小女孩走回家去，蜻蜓和蝴蝶还在麦田上飞">
+    </section>
+  </div>
+</div>
+
+<div class="hint" id="hint">点击画面或按 ← → 翻页</div>
+<div class="nav">
+  <button id="prev" aria-label="上一页">‹</button>
+  <span class="counter" id="counter">1 / 18</span>
+  <button id="next" aria-label="下一页">›</button>
+</div>
+
+<script>
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const counter = document.getElementById('counter');
+  const hint = document.getElementById('hint');
+  let idx = 0;
+
+  function show(n) {
+    idx = Math.max(0, Math.min(pages.length - 1, n));
+    pages.forEach((p, i) => p.classList.toggle('active', i === idx));
+    counter.textContent = (idx + 1) + ' / ' + pages.length;
+    hint.classList.add('hide');
+  }
+
+  document.getElementById('prev').addEventListener('click', () => show(idx - 1));
+  document.getElementById('next').addEventListener('click', () => show(idx + 1));
+  document.getElementById('book').addEventListener('click', (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    show(e.clientX - r.left < r.width / 2 ? idx - 1 : idx + 1);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(idx + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(idx - 1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(pages.length - 1);
+  });
+
+  pages.forEach((p) => { const im = p.querySelector('img'); if (im) { const pre = new Image(); pre.src = im.src; } });
+  const start = parseInt(location.hash.replace('#p=', ''), 10);
+  show(isNaN(start) ? 0 : start - 1);
+</script>
+</body>
+</html>
