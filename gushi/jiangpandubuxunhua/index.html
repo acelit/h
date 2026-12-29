@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>江畔独步寻花</title>
+<style>
+  :root { --ink: #2b2723; --ink-soft: #5a534a; --paper: #f4f0e8; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: #2b2018;
+    overflow: hidden;
+    font-family: "Kaiti SC", "STKaiti", "Songti SC", "PingFang SC", serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage { position: fixed; inset: 0; display: grid; place-items: center; padding-bottom: 76px; }
+  .book {
+    position: relative;
+    width: min(100vw, calc((100vh - 76px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+    container-type: inline-size;
+    background: var(--paper);
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+  }
+  .page { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .45s ease; }
+  .page.active { opacity: 1; visibility: visible; }
+  .page img {
+    position: absolute; left: 0; top: 0;
+    width: 100%; height: 88.2812%;
+    object-fit: cover; object-position: 50% 50%;
+    display: block;
+  }
+  .page.full img { height: 100%; }
+
+  .band {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    height: 11.7188%;
+    padding: 0 6cqw;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: var(--paper);
+    border-top: 1px solid rgba(43, 39, 35, .10);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .band .zh {
+    font-size: 2.2cqw;
+    line-height: 1.3;
+    letter-spacing: .06em;
+    color: var(--ink);
+  }
+  .band .en {
+    margin-top: .35cqw;
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+    font-style: italic;
+    font-size: 1.4cqw;
+    line-height: 1.35;
+    color: var(--ink-soft);
+  }
+  .pageno {
+    position: absolute;
+    right: 2.4cqw;
+    bottom: 1.1cqw;
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+    font-size: 1.4cqw;
+    color: rgba(43, 39, 35, .38);
+    letter-spacing: .06em;
+  }
+
+  /* cover: the poem sits in the empty paper on the left of the artwork */
+  .poem { position: absolute; left: 4.2cqw; top: 10.5cqw; }
+  .poem-zh {
+    writing-mode: vertical-rl;
+    height: 21cqw;
+    color: var(--ink);
+  }
+  .poem-zh .t { font-size: 4.6cqw; line-height: 1.22; letter-spacing: .14em; }
+  .poem-zh .a { font-size: 1.9cqw; line-height: 1.6; letter-spacing: .1em; color: var(--ink-soft); }
+  .poem-zh .l { font-size: 3.1cqw; line-height: 1.55; letter-spacing: .08em; }
+  .poem-rule {
+    width: 5cqw; height: 1px;
+    margin: 2cqw 0 1.6cqw;
+    background: rgba(43, 39, 35, .3);
+  }
+  .poem-en {
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+    font-style: italic;
+    font-size: 1.5cqw;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .nav {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #f3e6d0;
+    font-size: 14px;
+    user-select: none;
+  }
+  .nav button {
+    width: 38px; height: 38px;
+    border: none; border-radius: 50%;
+    background: rgba(255, 250, 238, .16);
+    color: #fff; font-size: 18px; cursor: pointer;
+    transition: background .2s;
+  }
+  .nav button:hover { background: rgba(255, 250, 238, .32); }
+  .nav .counter { min-width: 68px; text-align: center; letter-spacing: .08em; opacity: .85; }
+  .hint { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); color: #f3e6d0; font-size: 13px; opacity: .55; transition: opacity .6s; }
+  .hint.hide { opacity: 0; }
+
+  @media print {
+    @page { size: 1792px 1024px; margin: 0; }
+    html, body { overflow: visible; background: #fff; height: auto; }
+    #stage { position: static; display: block; padding: 0; }
+    .book { width: 1792px; height: auto; aspect-ratio: auto; box-shadow: none; overflow: visible; }
+    .page {
+      position: relative;
+      inset: auto;
+      width: 1792px; height: 1024px;
+      opacity: 1; visibility: visible;
+      break-after: page; page-break-after: always;
+    }
+    .page:last-child { break-after: auto; page-break-after: auto; }
+    .nav, .hint { display: none; }
+  }
+</style>
+<style>
+  .poem-zh { height: 31.46cqw; }
+  .poem-zh .t { font-size: 4.6cqw; white-space: nowrap; }
+  .poem-zh .a { font-size: 1.9cqw; white-space: nowrap; }
+  .poem-zh .l { font-size: 3.1cqw; white-space: nowrap; }
+  /* 封面左侧压一层宣纸渐隐，保证竖排诗文和英文压在淡墨上也清楚 */
+  .page.full:first-of-type::after {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(to right, rgba(244,240,232,.94) 0%,
+      rgba(244,240,232,.80) 22%, rgba(244,240,232,.38) 34%, rgba(244,240,232,0) 44%);
+  }
+  .poem { z-index: 2; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="book" id="book">
+    <section class="page full active">
+      <img src="images/00_cover.jpg" alt="春天的江边，老诗人独自走在开满桃花的岸上，远处是黄师塔，江水向东流">
+      <div class="poem">
+        <div class="poem-zh"><div class="t">江畔独步寻花</div><div class="a">〔唐〕杜甫</div><div class="l">黄师塔前江水东，</div><div class="l">春光懒困倚微风。</div><div class="l">桃花一簇开无主，</div><div class="l">可爱深红爱浅红？</div></div>
+        <div class="poem-rule"></div>
+        <div class="poem-en"><div>Before the Yellow Pagoda, the river flows east,</div><div>Spring light makes me lazy in the gentle breeze.</div><div>A cluster of peach blossoms blooms with no owner,</div><div>Do you love the deep red, or the pale red?</div></div>
+      </div>
+    </section>
+    <section class="page">
+      <img src="images/01.jpg" alt="春天的早晨，老诗人推开木门，从江边的小屋走出来">
+      <div class="band"><div class="zh">春天来了，老诗人走出家门。</div><div class="en">Spring has come, and the old poet steps out of his door.</div></div>
+      <div class="pageno">1</div>
+    </section>
+    <section class="page">
+      <img src="images/02.jpg" alt="老诗人一个人走在江边的小路上，双手背在身后">
+      <div class="band"><div class="zh">他一个人走在江边。</div><div class="en">He walks along the river, all alone.</div></div>
+      <div class="pageno">2</div>
+    </section>
+    <section class="page">
+      <img src="images/03.jpg" alt="老诗人站在柳树下，抬手碰了碰垂到水面的柳枝">
+      <div class="band"><div class="zh">柳树的枝条垂到水面上。</div><div class="en">Willow branches hang down to the water.</div></div>
+      <div class="pageno">3</div>
+    </section>
+    <section class="page">
+      <img src="images/04.jpg" alt="老诗人站在江岸上，看着江水向东流">
+      <div class="band"><div class="zh">江水哗哗地向东流。</div><div class="en">The river flows east, splash and splash.</div></div>
+      <div class="pageno">4</div>
+    </section>
+    <section class="page">
+      <img src="images/05.jpg" alt="老诗人站在小路上，手搭在额前，望见远处的黄师塔">
+      <div class="band"><div class="zh">前面有一座黄师塔。</div><div class="en">Ahead stands the Yellow Master Pagoda.</div></div>
+      <div class="pageno">5</div>
+    </section>
+    <section class="page">
+      <img src="images/06.jpg" alt="老诗人走到黄师塔下，抬头看着塔顶">
+      <div class="band"><div class="zh">他走到塔前，抬头看。</div><div class="en">He walks to the pagoda and looks up.</div></div>
+      <div class="pageno">6</div>
+    </section>
+    <section class="page">
+      <img src="images/07.jpg" alt="塔前的大石头旁，老诗人慢慢坐下">
+      <div class="band"><div class="zh">塔前有块大石头，他坐了下来。</div><div class="en">There is a big rock, and he sits down.</div></div>
+      <div class="pageno">7</div>
+    </section>
+    <section class="page">
+      <img src="images/08.jpg" alt="暖洋洋的春光里，坐在石头上的老诗人伸着懒腰打哈欠">
+      <div class="band"><div class="zh">春天的阳光真暖和。</div><div class="en">The spring sunshine is so warm.</div></div>
+      <div class="pageno">8</div>
+    </section>
+    <section class="page">
+      <img src="images/09.jpg" alt="老诗人靠着大石头，闭上眼睛打盹">
+      <div class="band"><div class="zh">他闭上眼睛，歇一会儿。</div><div class="en">He closes his eyes and rests a while.</div></div>
+      <div class="pageno">9</div>
+    </section>
+    <section class="page">
+      <img src="images/10.jpg" alt="微风吹过，老诗人的衣袖和胡须轻轻飘动，树叶沙沙作响">
+      <div class="band"><div class="zh">微风吹过，树叶沙沙响。</div><div class="en">A soft breeze blows, and the leaves rustle.</div></div>
+      <div class="pageno">10</div>
+    </section>
+    <section class="page">
+      <img src="images/11.jpg" alt="一片粉红的花瓣落在老诗人的胡子上">
+      <div class="band"><div class="zh">一片花瓣落在他的胡子上。</div><div class="en">A petal lands on his beard.</div></div>
+      <div class="pageno">11</div>
+    </section>
+    <section class="page">
+      <img src="images/12.jpg" alt="老诗人睁开眼睛，转头看见塔旁的一丛桃花">
+      <div class="band"><div class="zh">他睁开眼，看见一丛桃花。</div><div class="en">He opens his eyes and sees peach blossoms.</div></div>
+      <div class="pageno">12</div>
+    </section>
+    <section class="page">
+      <img src="images/13.jpg" alt="老诗人站在桃花丛旁，仰头看着枝头一簇一簇的桃花">
+      <div class="band"><div class="zh">桃花一簇一簇地开了。</div><div class="en">The peach blossoms open, cluster by cluster.</div></div>
+      <div class="pageno">13</div>
+    </section>
+    <section class="page">
+      <img src="images/14.jpg" alt="老诗人绕着路边的野桃花丛慢慢走，蝴蝶和蜜蜂飞来飞去">
+      <div class="band"><div class="zh">桃花没有主人，开得真热闹。</div><div class="en">No one owns them, yet they bloom so gaily.</div></div>
+      <div class="pageno">14</div>
+    </section>
+    <section class="page">
+      <img src="images/15.jpg" alt="老诗人凑近花枝，用手指点着深红和浅红的桃花">
+      <div class="band"><div class="zh">有深红的花，也有浅红的花。</div><div class="en">Some are deep red, and some are pale.</div></div>
+      <div class="pageno">15</div>
+    </section>
+    <section class="page">
+      <img src="images/16.jpg" alt="老诗人笑着看一只停在桃花上的蝴蝶，像在问它">
+      <div class="band"><div class="zh">你爱深红，还是爱浅红？</div><div class="en">Do you love the deep red or the pale?</div></div>
+      <div class="pageno">16</div>
+    </section>
+    <section class="page full">
+      <img src="images/17_back.jpg" alt="春天的江岸，黄师塔和盛开的桃花丛，老诗人沿着江边慢慢走远">
+    </section>
+  </div>
+</div>
+
+<div class="hint" id="hint">点击画面或按 ← → 翻页</div>
+<div class="nav">
+  <button id="prev" aria-label="上一页">‹</button>
+  <span class="counter" id="counter">1 / 18</span>
+  <button id="next" aria-label="下一页">›</button>
+</div>
+
+<script>
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const counter = document.getElementById('counter');
+  const hint = document.getElementById('hint');
+  let idx = 0;
+
+  function show(n) {
+    idx = Math.max(0, Math.min(pages.length - 1, n));
+    pages.forEach((p, i) => p.classList.toggle('active', i === idx));
+    counter.textContent = (idx + 1) + ' / ' + pages.length;
+    hint.classList.add('hide');
+  }
+
+  document.getElementById('prev').addEventListener('click', () => show(idx - 1));
+  document.getElementById('next').addEventListener('click', () => show(idx + 1));
+  document.getElementById('book').addEventListener('click', (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    show(e.clientX - r.left < r.width / 2 ? idx - 1 : idx + 1);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(idx + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(idx - 1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(pages.length - 1);
+  });
+
+  pages.forEach((p) => { const im = p.querySelector('img'); if (im) { const pre = new Image(); pre.src = im.src; } });
+  const start = parseInt(location.hash.replace('#p=', ''), 10);
+  show(isNaN(start) ? 0 : start - 1);
+</script>
+</body>
+</html>
