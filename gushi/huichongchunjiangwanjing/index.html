@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>惠崇春江晚景</title>
+<style>
+  :root { --ink: #2b2723; --ink-soft: #5a534a; --paper: #f4f0e8; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: #2b2018;
+    overflow: hidden;
+    font-family: "Kaiti SC", "STKaiti", "Songti SC", "PingFang SC", serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage { position: fixed; inset: 0; display: grid; place-items: center; padding-bottom: 76px; }
+  .book {
+    position: relative;
+    width: min(100vw, calc((100vh - 76px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+    container-type: inline-size;
+    background: var(--paper);
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+  }
+  .page { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .45s ease; }
+  .page.active { opacity: 1; visibility: visible; }
+  .page img {
+    position: absolute; left: 0; top: 0;
+    width: 100%; height: 88.2812%;
+    object-fit: cover; object-position: 50% 50%;
+    display: block;
+  }
+  .page.full img { height: 100%; }
+
+  .band {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    height: 11.7188%;
+    padding: 0 6cqw;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: var(--paper);
+    border-top: 1px solid rgba(43, 39, 35, .10);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .band .zh {
+    font-size: 2.2cqw;
+    line-height: 1.3;
+    letter-spacing: .06em;
+    color: var(--ink);
+  }
+  .band .en {
+    margin-top: .35cqw;
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+    font-style: italic;
+    font-size: 1.4cqw;
+    line-height: 1.35;
+    color: var(--ink-soft);
+  }
+  .pageno {
+    position: absolute;
+    right: 2.4cqw;
+    bottom: 1.1cqw;
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+    font-size: 1.4cqw;
+    color: rgba(43, 39, 35, .38);
+    letter-spacing: .06em;
+  }
+
+  /* cover: the poem sits in the empty paper on the left of the artwork */
+  .poem { position: absolute; left: 4.2cqw; top: 10.5cqw; }
+  .poem-zh {
+    writing-mode: vertical-rl;
+    height: 28cqw;
+    color: var(--ink);
+  }
+  .poem-zh .t { font-size: 4.6cqw; line-height: 1.22; letter-spacing: .14em; }
+  .poem-zh .a { font-size: 1.9cqw; line-height: 1.6; letter-spacing: .1em; color: var(--ink-soft); }
+  .poem-zh .l { font-size: 3.1cqw; line-height: 1.55; letter-spacing: .08em; }
+  .poem-rule {
+    width: 5cqw; height: 1px;
+    margin: 2cqw 0 1.6cqw;
+    background: rgba(43, 39, 35, .3);
+  }
+  .poem-en {
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+    font-style: italic;
+    font-size: 1.5cqw;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .nav {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #f3e6d0;
+    font-size: 14px;
+    user-select: none;
+  }
+  .nav button {
+    width: 38px; height: 38px;
+    border: none; border-radius: 50%;
+    background: rgba(255, 250, 238, .16);
+    color: #fff; font-size: 18px; cursor: pointer;
+    transition: background .2s;
+  }
+  .nav button:hover { background: rgba(255, 250, 238, .32); }
+  .nav .counter { min-width: 68px; text-align: center; letter-spacing: .08em; opacity: .85; }
+  .hint { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); color: #f3e6d0; font-size: 13px; opacity: .55; transition: opacity .6s; }
+  .hint.hide { opacity: 0; }
+
+  @media print {
+    @page { size: 1792px 1024px; margin: 0; }
+    html, body { overflow: visible; background: #fff; height: auto; }
+    #stage { position: static; display: block; padding: 0; }
+    .book { width: 1792px; height: auto; aspect-ratio: auto; box-shadow: none; overflow: visible; }
+    .page {
+      position: relative;
+      inset: auto;
+      width: 1792px; height: 1024px;
+      opacity: 1; visibility: visible;
+      break-after: page; page-break-after: always;
+    }
+    .page:last-child { break-after: auto; page-break-after: auto; }
+    .nav, .hint { display: none; }
+  }
+</style>
+<style>
+  .poem-zh { height: 31.46cqw; }
+  .poem-zh .t { font-size: 4.6cqw; white-space: nowrap; }
+  .poem-zh .a { font-size: 1.9cqw; white-space: nowrap; }
+  .poem-zh .l { font-size: 3.1cqw; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="book" id="book">
+    <section class="page full active">
+      <img src="images/00_cover.jpg" alt="春天的江边，竹林外桃花盛开，鸭子在江水里游">
+      <div class="poem">
+        <div class="poem-zh"><div class="t">惠崇春江晚景</div><div class="a">〔宋〕苏轼</div><div class="l">竹外桃花三两枝，</div><div class="l">春江水暖鸭先知。</div><div class="l">蒌蒿满地芦芽短，</div><div class="l">正是河豚欲上时。</div></div>
+        <div class="poem-rule"></div>
+        <div class="poem-en"><div>Two or three peach branches beyond the bamboo,</div><div>The ducks know first that the spring river has warmed.</div><div>Mugwort covers the ground, the reed shoots are short,</div><div>It is just when the pufferfish are about to come up.</div></div>
+      </div>
+    </section>
+    <section class="page">
+      <img src="images/01.jpg" alt="春天的江边一片绿">
+      <div class="band"><div class="zh">春天来了，江边一片绿。</div><div class="en">Spring has come, and the river bank is green.</div></div>
+      <div class="pageno">1</div>
+    </section>
+    <section class="page">
+      <img src="images/02.jpg" alt="小男孩在屋里看一幅画">
+      <div class="band"><div class="zh">小苏轼在屋里看一幅画。</div><div class="en">Little Su Shi looks at a painting indoors.</div></div>
+      <div class="pageno">2</div>
+    </section>
+    <section class="page">
+      <img src="images/03.jpg" alt="画的是春天的江边">
+      <div class="band"><div class="zh">画的是春天的江边。</div><div class="en">It shows a river bank in spring.</div></div>
+      <div class="pageno">3</div>
+    </section>
+    <section class="page">
+      <img src="images/04.jpg" alt="竹林外开了两三枝桃花">
+      <div class="band"><div class="zh">竹林外开了两三枝桃花。</div><div class="en">Two or three peach branches bloom outside the bamboo.</div></div>
+      <div class="pageno">4</div>
+    </section>
+    <section class="page">
+      <img src="images/05.jpg" alt="粉红的桃花">
+      <div class="band"><div class="zh">桃花粉粉的，真好看。</div><div class="en">The peach blossoms are pink and lovely.</div></div>
+      <div class="pageno">5</div>
+    </section>
+    <section class="page">
+      <img src="images/06.jpg" alt="江水慢慢流着">
+      <div class="band"><div class="zh">江水慢慢流。</div><div class="en">The river water flows slowly.</div></div>
+      <div class="pageno">6</div>
+    </section>
+    <section class="page">
+      <img src="images/07.jpg" alt="一群鸭子游过来">
+      <div class="band"><div class="zh">一群鸭子游过来。</div><div class="en">A flock of ducks swims over.</div></div>
+      <div class="pageno">7</div>
+    </section>
+    <section class="page">
+      <img src="images/08.jpg" alt="鸭子在温暖的江水里">
+      <div class="band"><div class="zh">鸭子最先知道水暖了。</div><div class="en">The ducks are the first to know the water is warm.</div></div>
+      <div class="pageno">8</div>
+    </section>
+    <section class="page">
+      <img src="images/09.jpg" alt="鸭子在水里快活地游">
+      <div class="band"><div class="zh">它们在水里快活极了。</div><div class="en">They swim happily in the water.</div></div>
+      <div class="pageno">9</div>
+    </section>
+    <section class="page">
+      <img src="images/10.jpg" alt="岸上都是蒌蒿">
+      <div class="band"><div class="zh">岸上都是蒌蒿。</div><div class="en">The bank is covered with mugwort.</div></div>
+      <div class="pageno">10</div>
+    </section>
+    <section class="page">
+      <img src="images/11.jpg" alt="芦苇冒出了短短的芽">
+      <div class="band"><div class="zh">芦苇也冒出了短短的芽。</div><div class="en">The reeds have sent up short shoots too.</div></div>
+      <div class="pageno">11</div>
+    </section>
+    <section class="page">
+      <img src="images/12.jpg" alt="小男孩看着画笑了">
+      <div class="band"><div class="zh">小苏轼看了画，笑了。</div><div class="en">Little Su Shi looks at the painting and smiles.</div></div>
+      <div class="pageno">12</div>
+    </section>
+    <section class="page">
+      <img src="images/13.jpg" alt="小男孩在想河豚">
+      <div class="band"><div class="zh">他想：河豚也要游上来了吧。</div><div class="en">He thinks: the pufferfish must be coming up too.</div></div>
+      <div class="pageno">13</div>
+    </section>
+    <section class="page">
+      <img src="images/14.jpg" alt="江上春水涨起来">
+      <div class="band"><div class="zh">江上的春水越来越多。</div><div class="en">The spring water is rising on the river.</div></div>
+      <div class="pageno">14</div>
+    </section>
+    <section class="page">
+      <img src="images/15.jpg" alt="小男孩提起笔在画上写诗">
+      <div class="band"><div class="zh">他提起笔，把诗写在画上。</div><div class="en">He picks up a brush and writes the poem on the painting.</div></div>
+      <div class="pageno">15</div>
+    </section>
+    <section class="page">
+      <img src="images/16.jpg" alt="画上有了诗">
+      <div class="band"><div class="zh">这幅画从此有了诗。</div><div class="en">From then on the painting has its poem.</div></div>
+      <div class="pageno">16</div>
+    </section>
+    <section class="page full">
+      <img src="images/17_back.jpg" alt="安静的春江岸边，竹林和江水">
+    </section>
+  </div>
+</div>
+
+<div class="hint" id="hint">点击画面或按 ← → 翻页</div>
+<div class="nav">
+  <button id="prev" aria-label="上一页">‹</button>
+  <span class="counter" id="counter">1 / 18</span>
+  <button id="next" aria-label="下一页">›</button>
+</div>
+
+<script>
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const counter = document.getElementById('counter');
+  const hint = document.getElementById('hint');
+  let idx = 0;
+
+  function show(n) {
+    idx = Math.max(0, Math.min(pages.length - 1, n));
+    pages.forEach((p, i) => p.classList.toggle('active', i === idx));
+    counter.textContent = (idx + 1) + ' / ' + pages.length;
+    hint.classList.add('hide');
+  }
+
+  document.getElementById('prev').addEventListener('click', () => show(idx - 1));
+  document.getElementById('next').addEventListener('click', () => show(idx + 1));
+  document.getElementById('book').addEventListener('click', (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    show(e.clientX - r.left < r.width / 2 ? idx - 1 : idx + 1);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(idx + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(idx - 1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(pages.length - 1);
+  });
+
+  pages.forEach((p) => { const im = p.querySelector('img'); if (im) { const pre = new Image(); pre.src = im.src; } });
+  const start = parseInt(location.hash.replace('#p=', ''), 10);
+  show(isNaN(start) ? 0 : start - 1);
+</script>
+</body>
+</html>
