@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>嫦娥</title>
+<style>
+  :root { --ink: #2b2723; --ink-soft: #5a534a; --paper: #f4f0e8; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: #2b2018;
+    overflow: hidden;
+    font-family: "Kaiti SC", "STKaiti", "Songti SC", "PingFang SC", serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage { position: fixed; inset: 0; display: grid; place-items: center; padding-bottom: 76px; }
+  .book {
+    position: relative;
+    width: min(100vw, calc((100vh - 76px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+    container-type: inline-size;
+    background: var(--paper);
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+  }
+  .page { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .45s ease; }
+  .page.active { opacity: 1; visibility: visible; }
+  .page img {
+    position: absolute; left: 0; top: 0;
+    width: 100%; height: 88.2812%;
+    object-fit: cover; object-position: 50% 50%;
+    display: block;
+  }
+  .page.full img { height: 100%; }
+
+  .band {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    height: 11.7188%;
+    padding: 0 6cqw;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: var(--paper);
+    border-top: 1px solid rgba(43, 39, 35, .10);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .band .zh {
+    font-size: 2.2cqw;
+    line-height: 1.3;
+    letter-spacing: .06em;
+    color: var(--ink);
+  }
+  .band .en {
+    margin-top: .35cqw;
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+    font-style: italic;
+    font-size: 1.4cqw;
+    line-height: 1.35;
+    color: var(--ink-soft);
+  }
+  .pageno {
+    position: absolute;
+    right: 2.4cqw;
+    bottom: 1.1cqw;
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+    font-size: 1.4cqw;
+    color: rgba(43, 39, 35, .38);
+    letter-spacing: .06em;
+  }
+
+  /* cover: the poem sits in the empty paper on the left of the artwork */
+  .poem { position: absolute; left: 4.2cqw; top: 10.5cqw; }
+  .poem-zh {
+    writing-mode: vertical-rl;
+    height: 21cqw;
+    color: var(--ink);
+  }
+  .poem-zh .t { font-size: 4.6cqw; line-height: 1.22; letter-spacing: .14em; }
+  .poem-zh .a { font-size: 1.9cqw; line-height: 1.6; letter-spacing: .1em; color: var(--ink-soft); }
+  .poem-zh .l { font-size: 3.1cqw; line-height: 1.55; letter-spacing: .08em; }
+  .poem-rule {
+    width: 5cqw; height: 1px;
+    margin: 2cqw 0 1.6cqw;
+    background: rgba(43, 39, 35, .3);
+  }
+  .poem-en {
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+    font-style: italic;
+    font-size: 1.5cqw;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .nav {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #f3e6d0;
+    font-size: 14px;
+    user-select: none;
+  }
+  .nav button {
+    width: 38px; height: 38px;
+    border: none; border-radius: 50%;
+    background: rgba(255, 250, 238, .16);
+    color: #fff; font-size: 18px; cursor: pointer;
+    transition: background .2s;
+  }
+  .nav button:hover { background: rgba(255, 250, 238, .32); }
+  .nav .counter { min-width: 68px; text-align: center; letter-spacing: .08em; opacity: .85; }
+  .hint { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); color: #f3e6d0; font-size: 13px; opacity: .55; transition: opacity .6s; }
+  .hint.hide { opacity: 0; }
+
+  @media print {
+    @page { size: 1792px 1024px; margin: 0; }
+    html, body { overflow: visible; background: #fff; height: auto; }
+    #stage { position: static; display: block; padding: 0; }
+    .book { width: 1792px; height: auto; aspect-ratio: auto; box-shadow: none; overflow: visible; }
+    .page {
+      position: relative;
+      inset: auto;
+      width: 1792px; height: 1024px;
+      opacity: 1; visibility: visible;
+      break-after: page; page-break-after: always;
+    }
+    .page:last-child { break-after: auto; page-break-after: auto; }
+    .nav, .hint { display: none; }
+  }
+</style>
+<style>
+  .poem-zh { height: 26.78cqw; }
+  .poem-zh .t { font-size: 4.6cqw; white-space: nowrap; }
+  .poem-zh .a { font-size: 1.9cqw; white-space: nowrap; }
+  .poem-zh .l { font-size: 3.1cqw; white-space: nowrap; }
+  /* 封面左侧压一层宣纸渐隐，保证竖排诗文和英文压在淡墨上也清楚 */
+  .page.full:first-of-type::after {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(to right, rgba(244,240,232,.94) 0%,
+      rgba(244,240,232,.80) 22%, rgba(244,240,232,.38) 34%, rgba(244,240,232,0) 44%);
+  }
+  .poem { z-index: 2; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="book" id="book">
+    <section class="page full active">
+      <img src="images/00_cover.jpg" alt="月宫里，嫦娥站在云母屏风旁，手捧一支蜡烛，小玉兔蹲在她脚边，窗外银河横贯夜空">
+      <div class="poem">
+        <div class="poem-zh"><div class="t">嫦娥</div><div class="a">〔唐〕李商隐</div><div class="l">云母屏风烛影深，</div><div class="l">长河渐落晓星沉。</div><div class="l">嫦娥应悔偷灵药，</div><div class="l">碧海青天夜夜心。</div></div>
+        <div class="poem-rule"></div>
+        <div class="poem-en"><div>Deep falls the candle&#x27;s shadow on the mica screen,</div><div>The Milky Way sinks slowly, the morning stars go down.</div><div>Chang&#x27;e must regret stealing the magic elixir,</div><div>Blue sea and blue sky, night after night, her heart.</div></div>
+      </div>
+    </section>
+    <section class="page">
+      <img src="images/01.jpg" alt="黄昏的小屋前，嫦娥站在院子里，抬头望着天上圆圆的月亮">
+      <div class="band"><div class="zh">很久以前，嫦娥住在人间。</div><div class="en">Long, long ago, Chang&#x27;e lived on the earth.</div></div>
+      <div class="pageno">1</div>
+    </section>
+    <section class="page">
+      <img src="images/02.jpg" alt="小屋里，嫦娥伸手轻轻摸着那扇闪着珠光的云母屏风">
+      <div class="band"><div class="zh">小屋里有一扇亮亮的云母屏风。</div><div class="en">In her little house stood a shiny mica screen.</div></div>
+      <div class="pageno">2</div>
+    </section>
+    <section class="page">
+      <img src="images/03.jpg" alt="夜里，嫦娥在屏风前弯下腰，点亮矮桌上的一支蜡烛">
+      <div class="band"><div class="zh">夜里，她点亮了一支蜡烛。</div><div class="en">At night she lights a candle.</div></div>
+      <div class="pageno">3</div>
+    </section>
+    <section class="page">
+      <img src="images/04.jpg" alt="蜡烛的影子长长地落在云母屏风上，嫦娥坐在旁边静静地看着">
+      <div class="band"><div class="zh">蜡烛的影子落在屏风上。</div><div class="en">The candle&#x27;s shadow falls on the screen.</div></div>
+      <div class="pageno">4</div>
+    </section>
+    <section class="page">
+      <img src="images/05.jpg" alt="一位白胡子神仙从云端飘下来，把一颗发光的灵药递给嫦娥">
+      <div class="band"><div class="zh">有一天，神仙送来一颗灵药。</div><div class="en">One day an immortal brings her a magic pill.</div></div>
+      <div class="pageno">5</div>
+    </section>
+    <section class="page">
+      <img src="images/06.jpg" alt="嫦娥用手指把发光的灵药送到嘴边">
+      <div class="band"><div class="zh">嫦娥吃下了灵药。</div><div class="en">Chang&#x27;e takes the pill.</div></div>
+      <div class="pageno">6</div>
+    </section>
+    <section class="page">
+      <img src="images/07.jpg" alt="嫦娥的双脚离开了地面，衣带飘起，身体轻轻浮在空中">
+      <div class="band"><div class="zh">她的身体轻轻飘了起来。</div><div class="en">Her body begins to float up.</div></div>
+      <div class="pageno">7</div>
+    </section>
+    <section class="page">
+      <img src="images/08.jpg" alt="嫦娥飘过小屋的屋顶和院子里的树梢，一只手指向前方">
+      <div class="band"><div class="zh">她飞过屋顶，飞过树林。</div><div class="en">She flies over the roof and the trees.</div></div>
+      <div class="pageno">8</div>
+    </section>
+    <section class="page">
+      <img src="images/09.jpg" alt="嫦娥越飞越高，穿过厚厚的云层，衣带在身后飘动">
+      <div class="band"><div class="zh">她越飞越高，飞进了云里。</div><div class="en">Higher and higher, she flies into the clouds.</div></div>
+      <div class="pageno">9</div>
+    </section>
+    <section class="page">
+      <img src="images/10.jpg" alt="嫦娥轻轻落在又大又圆的月亮上，低头看着脚下的月面">
+      <div class="band"><div class="zh">她飞到了月亮上。</div><div class="en">At last she reaches the moon.</div></div>
+      <div class="pageno">10</div>
+    </section>
+    <section class="page">
+      <img src="images/11.jpg" alt="嫦娥站在月宫前，抬头望着那座亮亮的、屋檐弯弯的月宫">
+      <div class="band"><div class="zh">月亮上有一座月宫。</div><div class="en">On the moon there is a moon palace.</div></div>
+      <div class="pageno">11</div>
+    </section>
+    <section class="page">
+      <img src="images/12.jpg" alt="月宫门口，一只长耳朵的小玉兔蹦出来看着嫦娥，嫦娥弯下腰">
+      <div class="band"><div class="zh">月宫里有一只小玉兔。</div><div class="en">In the palace lives a little jade rabbit.</div></div>
+      <div class="pageno">12</div>
+    </section>
+    <section class="page">
+      <img src="images/13.jpg" alt="嫦娥坐在月宫的台阶上，小玉兔偎在她身边">
+      <div class="band"><div class="zh">她和小玉兔住在一起。</div><div class="en">She and the jade rabbit live together.</div></div>
+      <div class="pageno">13</div>
+    </section>
+    <section class="page">
+      <img src="images/14.jpg" alt="夜深了，嫦娥站在月宫门口，天上的银河慢慢落向天边">
+      <div class="band"><div class="zh">夜深了，银河慢慢往下落。</div><div class="en">Late at night the Milky Way slowly sinks.</div></div>
+      <div class="pageno">14</div>
+    </section>
+    <section class="page">
+      <img src="images/15.jpg" alt="天边几颗晨星一颗一颗沉下去，嫦娥抬头望着">
+      <div class="band"><div class="zh">晨星一颗一颗沉下去。</div><div class="en">The morning stars sink down, one by one.</div></div>
+      <div class="pageno">15</div>
+    </section>
+    <section class="page">
+      <img src="images/16.jpg" alt="嫦娥和小玉兔坐在月宫门口，望着脚下的蓝色云海和头上的青天">
+      <div class="band"><div class="zh">每到夜里，她望着碧海青天。</div><div class="en">Every night she gazes at the blue sea and sky.</div></div>
+      <div class="pageno">16</div>
+    </section>
+    <section class="page full">
+      <img src="images/17_back.jpg" alt="月亮上的月宫，嫦娥和小玉兔站在宫门前，脚下是蓝色云海，头顶是银河和青天">
+    </section>
+  </div>
+</div>
+
+<div class="hint" id="hint">点击画面或按 ← → 翻页</div>
+<div class="nav">
+  <button id="prev" aria-label="上一页">‹</button>
+  <span class="counter" id="counter">1 / 18</span>
+  <button id="next" aria-label="下一页">›</button>
+</div>
+
+<script>
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const counter = document.getElementById('counter');
+  const hint = document.getElementById('hint');
+  let idx = 0;
+
+  function show(n) {
+    idx = Math.max(0, Math.min(pages.length - 1, n));
+    pages.forEach((p, i) => p.classList.toggle('active', i === idx));
+    counter.textContent = (idx + 1) + ' / ' + pages.length;
+    hint.classList.add('hide');
+  }
+
+  document.getElementById('prev').addEventListener('click', () => show(idx - 1));
+  document.getElementById('next').addEventListener('click', () => show(idx + 1));
+  document.getElementById('book').addEventListener('click', (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    show(e.clientX - r.left < r.width / 2 ? idx - 1 : idx + 1);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(idx + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(idx - 1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(pages.length - 1);
+  });
+
+  pages.forEach((p) => { const im = p.querySelector('img'); if (im) { const pre = new Image(); pre.src = im.src; } });
+  const start = parseInt(location.hash.replace('#p=', ''), 10);
+  show(isNaN(start) ? 0 : start - 1);
+</script>
+</body>
+</html>
