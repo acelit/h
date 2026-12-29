@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>凉州词</title>
+<style>
+  :root { --ink: #2b2723; --ink-soft: #5a534a; --paper: #f4f0e8; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: #2b2018;
+    overflow: hidden;
+    font-family: "Kaiti SC", "STKaiti", "Songti SC", "PingFang SC", serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage { position: fixed; inset: 0; display: grid; place-items: center; padding-bottom: 76px; }
+  .book {
+    position: relative;
+    width: min(100vw, calc((100vh - 76px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+    container-type: inline-size;
+    background: var(--paper);
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+  }
+  .page { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .45s ease; }
+  .page.active { opacity: 1; visibility: visible; }
+  .page img {
+    position: absolute; left: 0; top: 0;
+    width: 100%; height: 88.2812%;
+    object-fit: cover; object-position: 50% 50%;
+    display: block;
+  }
+  .page.full img { height: 100%; }
+
+  .band {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    height: 11.7188%;
+    padding: 0 6cqw;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: var(--paper);
+    border-top: 1px solid rgba(43, 39, 35, .10);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .band .zh {
+    font-size: 2.2cqw;
+    line-height: 1.3;
+    letter-spacing: .06em;
+    color: var(--ink);
+  }
+  .band .en {
+    margin-top: .35cqw;
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+    font-style: italic;
+    font-size: 1.4cqw;
+    line-height: 1.35;
+    color: var(--ink-soft);
+  }
+  .pageno {
+    position: absolute;
+    right: 2.4cqw;
+    bottom: 1.1cqw;
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+    font-size: 1.4cqw;
+    color: rgba(43, 39, 35, .38);
+    letter-spacing: .06em;
+  }
+
+  /* cover: the poem sits in the empty paper on the left of the artwork */
+  .poem { position: absolute; left: 4.2cqw; top: 10.5cqw; }
+  .poem-zh {
+    writing-mode: vertical-rl;
+    height: 21cqw;
+    color: var(--ink);
+  }
+  .poem-zh .t { font-size: 4.6cqw; line-height: 1.22; letter-spacing: .14em; }
+  .poem-zh .a { font-size: 1.9cqw; line-height: 1.6; letter-spacing: .1em; color: var(--ink-soft); }
+  .poem-zh .l { font-size: 3.1cqw; line-height: 1.55; letter-spacing: .08em; }
+  .poem-rule {
+    width: 5cqw; height: 1px;
+    margin: 2cqw 0 1.6cqw;
+    background: rgba(43, 39, 35, .3);
+  }
+  .poem-en {
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+    font-style: italic;
+    font-size: 1.5cqw;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .nav {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #f3e6d0;
+    font-size: 14px;
+    user-select: none;
+  }
+  .nav button {
+    width: 38px; height: 38px;
+    border: none; border-radius: 50%;
+    background: rgba(255, 250, 238, .16);
+    color: #fff; font-size: 18px; cursor: pointer;
+    transition: background .2s;
+  }
+  .nav button:hover { background: rgba(255, 250, 238, .32); }
+  .nav .counter { min-width: 68px; text-align: center; letter-spacing: .08em; opacity: .85; }
+  .hint { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); color: #f3e6d0; font-size: 13px; opacity: .55; transition: opacity .6s; }
+  .hint.hide { opacity: 0; }
+
+  @media print {
+    @page { size: 1792px 1024px; margin: 0; }
+    html, body { overflow: visible; background: #fff; height: auto; }
+    #stage { position: static; display: block; padding: 0; }
+    .book { width: 1792px; height: auto; aspect-ratio: auto; box-shadow: none; overflow: visible; }
+    .page {
+      position: relative;
+      inset: auto;
+      width: 1792px; height: 1024px;
+      opacity: 1; visibility: visible;
+      break-after: page; page-break-after: always;
+    }
+    .page:last-child { break-after: auto; page-break-after: auto; }
+    .nav, .hint { display: none; }
+  }
+</style>
+<style>
+  .poem-zh { height: 26.78cqw; }
+  .poem-zh .t { font-size: 4.6cqw; white-space: nowrap; }
+  .poem-zh .a { font-size: 1.9cqw; white-space: nowrap; }
+  .poem-zh .l { font-size: 3.1cqw; white-space: nowrap; }
+  /* 封面左侧压一层宣纸渐隐，保证竖排诗文和英文压在淡墨上也清楚 */
+  .page.full:first-of-type::after {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(to right, rgba(244,240,232,.94) 0%,
+      rgba(244,240,232,.80) 22%, rgba(244,240,232,.38) 34%, rgba(244,240,232,0) 44%);
+  }
+  .poem { z-index: 2; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="book" id="book">
+    <section class="page full active">
+      <img src="images/00_cover.jpg" alt="边关傍晚的营帐前，一个年轻的小兵举着发亮的玉杯，远处有人骑在马上弹琵琶">
+      <div class="poem">
+        <div class="poem-zh"><div class="t">凉州词</div><div class="a">〔唐〕王翰</div><div class="l">葡萄美酒夜光杯，</div><div class="l">欲饮琵琶马上催。</div><div class="l">醉卧沙场君莫笑，</div><div class="l">古来征战几人回？</div></div>
+        <div class="poem-rule"></div>
+        <div class="poem-en"><div>Fine grape wine in a cup that glows at night,</div><div>Just as we raise it, the pipa on horseback calls.</div><div>If I lie drunk on the sand, do not laugh at me,</div><div>Since ancient times, how many soldiers have come home?</div></div>
+      </div>
+    </section>
+    <section class="page">
+      <img src="images/01.jpg" alt="傍晚的边关营地，小兵站在一排营帐前，手搭凉棚望着落日">
+      <div class="band"><div class="zh">太阳落山了，边关的营帐亮起来。</div><div class="en">The sun sets, and the frontier tents light up.</div></div>
+      <div class="pageno">1</div>
+    </section>
+    <section class="page">
+      <img src="images/02.jpg" alt="小兵抱着膝盖坐在营帐门口，望着远处的沙丘">
+      <div class="band"><div class="zh">营帐门口，坐着一个小兵。</div><div class="en">A young soldier sits at the door of his tent.</div></div>
+      <div class="pageno">2</div>
+    </section>
+    <section class="page">
+      <img src="images/03.jpg" alt="几个士兵围着火堆坐下，小兵也在中间伸手烤火">
+      <div class="band"><div class="zh">士兵们围着火堆坐下。</div><div class="en">The soldiers sit around the fire.</div></div>
+      <div class="pageno">3</div>
+    </section>
+    <section class="page">
+      <img src="images/04.jpg" alt="一位高个子士兵把一大罐葡萄酒递给小兵，小兵双手去接">
+      <div class="band"><div class="zh">有人抱来一罐葡萄酒。</div><div class="en">Someone brings a jar of grape wine.</div></div>
+      <div class="pageno">4</div>
+    </section>
+    <section class="page">
+      <img src="images/05.jpg" alt="小兵把葡萄酒倒进一只微微发亮的玉杯里，火光照着他的脸">
+      <div class="band"><div class="zh">酒装进夜光杯，杯子亮晶晶。</div><div class="en">The wine goes into a cup that glows.</div></div>
+      <div class="pageno">5</div>
+    </section>
+    <section class="page">
+      <img src="images/06.jpg" alt="小兵和士兵们一起举起玉杯，正要喝">
+      <div class="band"><div class="zh">大家举起杯子，正要喝。</div><div class="en">Everyone raises a cup, about to drink.</div></div>
+      <div class="pageno">6</div>
+    </section>
+    <section class="page">
+      <img src="images/07.jpg" alt="小兵手里还端着杯子，转过头朝远处听">
+      <div class="band"><div class="zh">忽然，远处传来琵琶声。</div><div class="en">Suddenly, a pipa sounds far away.</div></div>
+      <div class="pageno">7</div>
+    </section>
+    <section class="page">
+      <img src="images/08.jpg" alt="营地边上，一位琴师骑在棕色马上弹琵琶，小兵在近处看着">
+      <div class="band"><div class="zh">一位琴师骑在马上弹琵琶。</div><div class="en">A musician plays the pipa on horseback.</div></div>
+      <div class="pageno">8</div>
+    </section>
+    <section class="page">
+      <img src="images/09.jpg" alt="小兵把玉杯放到矮桌上站起来，旁边的士兵们也站了起来">
+      <div class="band"><div class="zh">琵琶声又急又响，大家站了起来。</div><div class="en">The music is fast and loud; everyone stands up.</div></div>
+      <div class="pageno">9</div>
+    </section>
+    <section class="page">
+      <img src="images/10.jpg" alt="小兵在沙地上跑向自己的栗色马，马回头看着他">
+      <div class="band"><div class="zh">小兵跑到自己的马儿身边。</div><div class="en">The young soldier runs to his horse.</div></div>
+      <div class="pageno">10</div>
+    </section>
+    <section class="page">
+      <img src="images/11.jpg" alt="小兵扶着马鞍爬到马背上">
+      <div class="band"><div class="zh">他跳上了马背。</div><div class="en">He hops onto the horse&#x27;s back.</div></div>
+      <div class="pageno">11</div>
+    </section>
+    <section class="page">
+      <img src="images/12.jpg" alt="小兵骑着栗色马走在最前面，后面跟着一队骑马的士兵">
+      <div class="band"><div class="zh">马儿排成一队，出发了。</div><div class="en">The horses line up and set off.</div></div>
+      <div class="pageno">12</div>
+    </section>
+    <section class="page">
+      <img src="images/13.jpg" alt="一个骑白马的士兵笑着说，小兵在旁边也笑了">
+      <div class="band"><div class="zh">有个士兵笑着说：喝醉了别笑话我！</div><div class="en">A soldier laughs: don&#x27;t laugh if I get drunk!</div></div>
+      <div class="pageno">13</div>
+    </section>
+    <section class="page">
+      <img src="images/14.jpg" alt="小兵在马背上回头，望着远处营帐里点点暖黄的灯火">
+      <div class="band"><div class="zh">小兵回头望了望营帐的灯火。</div><div class="en">He looks back at the lights of the camp.</div></div>
+      <div class="pageno">14</div>
+    </section>
+    <section class="page">
+      <img src="images/15.jpg" alt="小兵骑在马上抬头看星星，天边远处有几间小屋">
+      <div class="band"><div class="zh">他想起了远方的家。</div><div class="en">He thinks of his home far away.</div></div>
+      <div class="pageno">15</div>
+    </section>
+    <section class="page">
+      <img src="images/16.jpg" alt="月亮升起来，照着一队骑马的人慢慢往前走">
+      <div class="band"><div class="zh">月亮升起来，照着他们往前走。</div><div class="en">The moon rises and lights their way forward.</div></div>
+      <div class="pageno">16</div>
+    </section>
+    <section class="page full">
+      <img src="images/17_back.jpg" alt="夜色里的大沙漠，一队骑马的人朝着月亮慢慢走远">
+    </section>
+  </div>
+</div>
+
+<div class="hint" id="hint">点击画面或按 ← → 翻页</div>
+<div class="nav">
+  <button id="prev" aria-label="上一页">‹</button>
+  <span class="counter" id="counter">1 / 18</span>
+  <button id="next" aria-label="下一页">›</button>
+</div>
+
+<script>
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const counter = document.getElementById('counter');
+  const hint = document.getElementById('hint');
+  let idx = 0;
+
+  function show(n) {
+    idx = Math.max(0, Math.min(pages.length - 1, n));
+    pages.forEach((p, i) => p.classList.toggle('active', i === idx));
+    counter.textContent = (idx + 1) + ' / ' + pages.length;
+    hint.classList.add('hide');
+  }
+
+  document.getElementById('prev').addEventListener('click', () => show(idx - 1));
+  document.getElementById('next').addEventListener('click', () => show(idx + 1));
+  document.getElementById('book').addEventListener('click', (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    show(e.clientX - r.left < r.width / 2 ? idx - 1 : idx + 1);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(idx + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(idx - 1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(pages.length - 1);
+  });
+
+  pages.forEach((p) => { const im = p.querySelector('img'); if (im) { const pre = new Image(); pre.src = im.src; } });
+  const start = parseInt(location.hash.replace('#p=', ''), 10);
+  show(isNaN(start) ? 0 : start - 1);
+</script>
+</body>
+</html>
