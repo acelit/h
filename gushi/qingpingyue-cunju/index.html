@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>清平乐·村居</title>
+<style>
+  :root { --ink: #2b2723; --ink-soft: #5a534a; --paper: #f4f0e8; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: #2b2018;
+    overflow: hidden;
+    font-family: "Kaiti SC", "STKaiti", "Songti SC", "PingFang SC", serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage { position: fixed; inset: 0; display: grid; place-items: center; padding-bottom: 76px; }
+  .book {
+    position: relative;
+    width: min(100vw, calc((100vh - 76px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+    container-type: inline-size;
+    background: var(--paper);
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+  }
+  .page { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .45s ease; }
+  .page.active { opacity: 1; visibility: visible; }
+  .page img {
+    position: absolute; left: 0; top: 0;
+    width: 100%; height: 88.2812%;
+    object-fit: cover; object-position: 50% 50%;
+    display: block;
+  }
+  .page.full img { height: 100%; }
+
+  .band {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    height: 11.7188%;
+    padding: 0 6cqw;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: var(--paper);
+    border-top: 1px solid rgba(43, 39, 35, .10);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .band .zh {
+    font-size: 2.2cqw;
+    line-height: 1.3;
+    letter-spacing: .06em;
+    color: var(--ink);
+  }
+  .band .en {
+    margin-top: .35cqw;
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+    font-style: italic;
+    font-size: 1.4cqw;
+    line-height: 1.35;
+    color: var(--ink-soft);
+  }
+  .pageno {
+    position: absolute;
+    right: 2.4cqw;
+    bottom: 1.1cqw;
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+    font-size: 1.4cqw;
+    color: rgba(43, 39, 35, .38);
+    letter-spacing: .06em;
+  }
+
+  /* cover: the poem sits in the empty paper on the left of the artwork */
+  .poem { position: absolute; left: 3.2cqw; top: 6cqw; }
+  .poem-zh {
+    writing-mode: vertical-rl;
+    height: 25cqw;
+    color: var(--ink);
+  }
+  .poem-zh .t { font-size: 3.4cqw; line-height: 1.2; letter-spacing: .12em; }
+  .poem-zh .a { font-size: 1.5cqw; line-height: 1.6; letter-spacing: .1em; color: var(--ink-soft); }
+  .poem-zh .l { font-size: 2.3cqw; line-height: 1.42; letter-spacing: .05em; }
+  .poem-rule {
+    width: 5cqw; height: 1px;
+    margin: 1.6cqw 0 1.2cqw;
+    background: rgba(43, 39, 35, .3);
+  }
+  .poem-en {
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+    font-style: italic;
+    font-size: 1.25cqw;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .nav {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #f3e6d0;
+    font-size: 14px;
+    user-select: none;
+  }
+  .nav button {
+    width: 38px; height: 38px;
+    border: none; border-radius: 50%;
+    background: rgba(255, 250, 238, .16);
+    color: #fff; font-size: 18px; cursor: pointer;
+    transition: background .2s;
+  }
+  .nav button:hover { background: rgba(255, 250, 238, .32); }
+  .nav .counter { min-width: 68px; text-align: center; letter-spacing: .08em; opacity: .85; }
+  .hint { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); color: #f3e6d0; font-size: 13px; opacity: .55; transition: opacity .6s; }
+  .hint.hide { opacity: 0; }
+
+  @media print {
+    @page { size: 1792px 1024px; margin: 0; }
+    html, body { overflow: visible; background: #fff; height: auto; }
+    #stage { position: static; display: block; padding: 0; }
+    .book { width: 1792px; height: auto; aspect-ratio: auto; box-shadow: none; overflow: visible; }
+    .page {
+      position: relative;
+      inset: auto;
+      width: 1792px; height: 1024px;
+      opacity: 1; visibility: visible;
+      break-after: page; page-break-after: always;
+    }
+    .page:last-child { break-after: auto; page-break-after: auto; }
+    .nav, .hint { display: none; }
+  }
+</style>
+<style>
+  .poem-zh { height: 22.85cqw; }
+  .poem-zh .t { font-size: 3.4cqw; white-space: nowrap; }
+  .poem-zh .a { font-size: 1.5cqw; white-space: nowrap; }
+  .poem-zh .l { font-size: 2.3cqw; white-space: nowrap; }
+  /* 封面左侧压一层宣纸渐隐，保证竖排诗文和英文压在淡墨上也清楚 */
+  .page.full:first-of-type::after {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(to right, rgba(244,240,232,.94) 0%,
+      rgba(244,240,232,.80) 22%, rgba(244,240,232,.38) 34%, rgba(244,240,232,0) 44%);
+  }
+  .poem { z-index: 2; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="book" id="book">
+    <section class="page full active">
+      <img src="images/00_cover.jpg" alt="午后的小溪边，茅屋前一家人闲坐">
+      <div class="poem">
+        <div class="poem-zh"><div class="t">清平乐·村居</div><div class="a">〔宋〕辛弃疾</div><div class="l">茅檐低小，</div><div class="l">溪上青青草。</div><div class="l">醉里吴音相媚好，</div><div class="l">白发谁家翁媪？</div><div class="l">大儿锄豆溪东，</div><div class="l">中儿正织鸡笼。</div><div class="l">最喜小儿亡赖，</div><div class="l">溪头卧剥莲蓬。</div></div>
+        <div class="poem-rule"></div>
+        <div class="poem-en"><div>The thatched eave is low and small,</div><div>Green, green grass along the stream.</div><div>Tipsy, they speak fondly in the Wu tongue,</div><div>Whose white-haired old couple are they?</div><div>The eldest son hoes beans east of the stream,</div><div>The second son weaves a chicken coop.</div><div>Dearest is the naughty youngest boy,</div><div>Who lies by the stream peeling lotus pods.</div></div>
+      </div>
+    </section>
+    <section class="page">
+      <img src="images/01.jpg" alt="午后的小村子，小溪绕着茅屋流过">
+      <div class="band"><div class="zh">午后，太阳照着小村子。</div><div class="en">The afternoon sun shines on the village.</div></div>
+      <div class="pageno">1</div>
+    </section>
+    <section class="page">
+      <img src="images/02.jpg" alt="小男孩站在又低又小的茅草屋前">
+      <div class="band"><div class="zh">小茅屋又低又小。</div><div class="en">The thatched cottage is low and small.</div></div>
+      <div class="pageno">2</div>
+    </section>
+    <section class="page">
+      <img src="images/03.jpg" alt="小男孩蹲在溪边摸青草">
+      <div class="band"><div class="zh">溪边长满了青青的草。</div><div class="en">Green grass grows along the stream.</div></div>
+      <div class="pageno">3</div>
+    </section>
+    <section class="page">
+      <img src="images/04.jpg" alt="老爷爷坐在屋檐下端着酒碗">
+      <div class="band"><div class="zh">老爷爷喝了一口酒。</div><div class="en">Grandpa takes a sip of wine.</div></div>
+      <div class="pageno">4</div>
+    </section>
+    <section class="page">
+      <img src="images/05.jpg" alt="老奶奶坐在老爷爷旁边，两人笑着说话">
+      <div class="band"><div class="zh">爷爷奶奶用吴地的方言说话。</div><div class="en">They chat in the soft Wu dialect.</div></div>
+      <div class="pageno">5</div>
+    </section>
+    <section class="page">
+      <img src="images/06.jpg" alt="白发的老爷爷和老奶奶并肩坐在门口">
+      <div class="band"><div class="zh">这是谁家的白发老爷爷和老奶奶呀？</div><div class="en">Whose white-haired grandpa and grandma are they?</div></div>
+      <div class="pageno">6</div>
+    </section>
+    <section class="page">
+      <img src="images/07.jpg" alt="大儿子扛着锄头走向溪东的豆田">
+      <div class="band"><div class="zh">大儿子扛着锄头去溪东。</div><div class="en">The eldest son carries his hoe east of the stream.</div></div>
+      <div class="pageno">7</div>
+    </section>
+    <section class="page">
+      <img src="images/08.jpg" alt="大儿子在豆田里锄草">
+      <div class="band"><div class="zh">他在豆田里一下一下地锄。</div><div class="en">He hoes the bean field, stroke by stroke.</div></div>
+      <div class="pageno">8</div>
+    </section>
+    <section class="page">
+      <img src="images/09.jpg" alt="二儿子坐在屋门口编竹鸡笼">
+      <div class="band"><div class="zh">二儿子坐在门口编鸡笼。</div><div class="en">The second son sits at the door weaving a chicken coop.</div></div>
+      <div class="pageno">9</div>
+    </section>
+    <section class="page">
+      <img src="images/10.jpg" alt="二儿子举起编好的鸡笼，小鸡围过来">
+      <div class="band"><div class="zh">他举起鸡笼给小鸡看。</div><div class="en">He lifts the coop to show the chicks.</div></div>
+      <div class="pageno">10</div>
+    </section>
+    <section class="page">
+      <img src="images/11.jpg" alt="最小的弟弟跑出屋门，吐着舌头">
+      <div class="band"><div class="zh">最小的弟弟最顽皮。</div><div class="en">The littlest boy is the naughtiest one.</div></div>
+      <div class="pageno">11</div>
+    </section>
+    <section class="page">
+      <img src="images/12.jpg" alt="小弟弟跑到溪边，躺在草地上">
+      <div class="band"><div class="zh">他跑到溪边，躺在草地上。</div><div class="en">He runs to the stream and flops down on the grass.</div></div>
+      <div class="pageno">12</div>
+    </section>
+    <section class="page">
+      <img src="images/13.jpg" alt="小弟弟伸手从溪里摘莲蓬">
+      <div class="band"><div class="zh">他摘下一个大莲蓬。</div><div class="en">He picks a big lotus pod.</div></div>
+      <div class="pageno">13</div>
+    </section>
+    <section class="page">
+      <img src="images/14.jpg" alt="小弟弟趴在溪边剥莲蓬">
+      <div class="band"><div class="zh">他躺着剥莲蓬吃。</div><div class="en">Lying down, he shells the lotus seeds.</div></div>
+      <div class="pageno">14</div>
+    </section>
+    <section class="page">
+      <img src="images/15.jpg" alt="两个哥哥在远处看着弟弟笑">
+      <div class="band"><div class="zh">哥哥们都看着他笑。</div><div class="en">His brothers watch him and laugh.</div></div>
+      <div class="pageno">15</div>
+    </section>
+    <section class="page">
+      <img src="images/16.jpg" alt="一家人坐在茅屋前，夕阳西下">
+      <div class="band"><div class="zh">一家人在一起真快活。</div><div class="en">The whole family is happy together.</div></div>
+      <div class="pageno">16</div>
+    </section>
+    <section class="page full">
+      <img src="images/17_back.jpg" alt="傍晚的小溪和茅屋，炊烟升起">
+    </section>
+  </div>
+</div>
+
+<div class="hint" id="hint">点击画面或按 ← → 翻页</div>
+<div class="nav">
+  <button id="prev" aria-label="上一页">‹</button>
+  <span class="counter" id="counter">1 / 18</span>
+  <button id="next" aria-label="下一页">›</button>
+</div>
+
+<script>
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const counter = document.getElementById('counter');
+  const hint = document.getElementById('hint');
+  let idx = 0;
+
+  function show(n) {
+    idx = Math.max(0, Math.min(pages.length - 1, n));
+    pages.forEach((p, i) => p.classList.toggle('active', i === idx));
+    counter.textContent = (idx + 1) + ' / ' + pages.length;
+    hint.classList.add('hide');
+  }
+
+  document.getElementById('prev').addEventListener('click', () => show(idx - 1));
+  document.getElementById('next').addEventListener('click', () => show(idx + 1));
+  document.getElementById('book').addEventListener('click', (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    show(e.clientX - r.left < r.width / 2 ? idx - 1 : idx + 1);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(idx + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(idx - 1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(pages.length - 1);
+  });
+
+  pages.forEach((p) => { const im = p.querySelector('img'); if (im) { const pre = new Image(); pre.src = im.src; } });
+  const start = parseInt(location.hash.replace('#p=', ''), 10);
+  show(isNaN(start) ? 0 : start - 1);
+</script>
+</body>
+</html>
